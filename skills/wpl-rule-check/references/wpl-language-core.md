@@ -268,6 +268,19 @@ rule main { (json(chars@data)) }
 rule raw_event { (chars\0) }
 ```
 
+### late 注解
+
+声明该 rule 仍参与 `parse_event` 自动匹配，但固定排在普通 rule 之后。用于兜底规则，避免它因命中面广、命中次数高而被命中率排序提升到具体规则之前。
+
+```wpl
+#[late]
+rule catch_all { (chars\0) }
+```
+
+- `late` 层内部仍按命中次数降序；`late` 与普通规则之间不跨层提升
+- 可写在 rule 或 package 上（整包继承）
+- 与 `#[no_match]` 同时声明时，`no_match` 优先
+
 原始字符串（避免转义）：
 
 ```wpl
