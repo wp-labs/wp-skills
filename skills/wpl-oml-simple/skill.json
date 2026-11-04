@@ -1,0 +1,71 @@
+{
+  "name": "wpl-oml-simple",
+  "version": "1.0.0",
+  "display_name": "WPL 解析与简单 OML（客户版）",
+  "description": "给定原始日志，写出 WPL 解析规则和简单的 OML 字段映射（不含地理位置、资产富化），并用 wpl-check 离线验证。适用于粘贴日志说「帮我解析」「帮我写规则」「这个日志怎么取字段」「规则匹配不上」。",
+  "author": "wp-labs",
+  "license": "MIT",
+  "platforms": [
+    "codex",
+    "claude-code"
+  ],
+  "categories": [
+    "log-parsing",
+    "wpl",
+    "oml",
+    "rule-authoring"
+  ],
+  "triggers": {
+    "keywords": [
+      "WPL",
+      "OML",
+      "写规则",
+      "解析规则",
+      "parse.wpl",
+      "rule.wpl",
+      "wpl-check",
+      "富化",
+      "enrichment",
+      "日志样本",
+      "sample"
+    ],
+    "patterns": [
+      "怎么写.*WPL",
+      "WPL.*语法",
+      "帮我写.*规则",
+      "解析.*样本",
+      "样本.*解析",
+      "OML.*怎么写",
+      "富化.*规则",
+      "wpl-check.*验证"
+    ]
+  },
+  "dependencies": {
+    "optional": [
+      {
+        "name": "wpl-check",
+        "description": "WPL 规则离线验证工具",
+        "url": "https://github.com/wp-labs/wpl-check"
+      },
+      {
+        "name": "wproj",
+        "description": "WarpParse 工程管理工具（用于集成验证）",
+        "url": "https://get.warpparse.ai"
+      }
+    ]
+  },
+  "resources": {
+    "docs": "https://docs.warpparse.ai",
+    "editor": "https://editor.warpparse.ai",
+    "github": "https://github.com/wp-labs"
+  },
+  "files": {
+    "skill": "SKILL.md",
+    "agents": {
+      "openai": "agents/openai.yaml"
+    },
+    "references": [
+      "references/form-recipes.md"
+    ]
+  }
+}
