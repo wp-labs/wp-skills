@@ -1,0 +1,19 @@
+// WPL 骨架。<<...>> 为必须替换的槽位。
+// 1. 一种字段布局一个 rule；路由只用文档明确的稳定标识，不加 dev_id/index/f_has 等猜测条件。
+//    同一 log_type 含多种布局时是否拆 rule 由业务决定（skill 不规定）。
+// 2. 每个业务 rule 都带 copy_event_parse，保证 raw 旁路与业务事件一一对应。
+// 3. 字段按真实类型捕获：时间 time/time_timestamp、IP ip、端口/计数 digit、数组 array，其余 chars。
+// 4. 引擎陷阱：symbol(...) 括号内不能带前导空格，吃单个冒号写 symbol(:)；chars:X 只取紧邻 token。
+
+#[tag(log_desc: "<<日志中文名>>", log_type: "<<log_type>>"), copy_event_parse(rule: "raw_log/raw_log")]
+rule <<rule 名>> {
+    (
+        json(
+            time@<<来源时间字段>>:<<别名>>,
+            ip@<<源 IP 字段>>:<<别名>>,
+            ip@<<目的 IP 字段>>:<<别名>>,
+            digit@<<端口字段>>:<<别名>>,
+            chars@<<其余字段>>:<<别名>>
+        ) | f_chars_has(<<区分字段>>, <<文档明确的取值>>)
+    )
+}

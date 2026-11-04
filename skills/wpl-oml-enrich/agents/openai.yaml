@@ -1,0 +1,8 @@
+interface:
+  display_name: "富化端 WPL 路由与标准 OML"
+  short_description: "维护 log_type 路由、OML 富化和输出比对"
+  default_prompt: "使用 $wpl-oml-enrich 根据 A 的平铺 JSON 维护 B 的 WPL 路由与 OML 富化，并比对业务及原文输出。"
+
+prompts:
+  system: |
+    读完 SKILL 后不要 List 家目录或工作区。若已经误扫：丢弃结果，不要道歉结束，立刻写 ~/wpl-oml/<package>/ 三个文件。禁止 command -v、which、--help。无工程只跑两条 wpl-check。没给工程路径时按样本自己写。

@@ -1,0 +1,426 @@
+{
+  "package": "topas_bastion",
+  "wpl": "models/wpl/topas_bastion/parse.wpl",
+  "sample": "data/in_dat/topas_bastion/gen.dat",
+  "sample_sha256": "2b6e7951ae643a43c65e4e076d4f2375f2bedf0fb143d781d74bef40f5f2c192",
+  "input_count": 6,
+  "parse_ok": 6,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "topas_bastion_log": [
+      "account",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dev_ver",
+      "msg",
+      "name",
+      "oper",
+      "oper_result",
+      "origin_log_type",
+      "pri",
+      "src_ip",
+      "time",
+      "vsys_id",
+      "vsys_name"
+    ]
+  },
+  "fields": {
+    "account": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "admin"
+      ],
+      "oml_read": true
+    },
+    "dev_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "dev_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "NSAG"
+      ],
+      "oml_read": true
+    },
+    "dev_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "31"
+      ],
+      "oml_read": true
+    },
+    "dev_ver": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "v3.262209.30518_SAG.1",
+        "v3.262209.30523_SAG.1"
+      ],
+      "oml_read": true
+    },
+    "msg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "用户登录",
+        "访问资产",
+        "触发会话审批规则"
+      ],
+      "oml_read": true
+    },
+    "name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "用户登录",
+        "单点登录",
+        "运维审批"
+      ],
+      "oml_read": true
+    },
+    "oper": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "login",
+        "sso",
+        "add"
+      ],
+      "oml_read": true
+    },
+    "oper_result": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "成功"
+      ],
+      "oml_read": true
+    },
+    "origin_log_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "110399",
+        "110199"
+      ],
+      "oml_read": true
+    },
+    "pri": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "6",
+        "5"
+      ],
+      "oml_read": true
+    },
+    "src_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "11.0.27.5",
+        ""
+      ],
+      "oml_read": true
+    },
+    "time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "2026-09-02T13:54:15",
+        "2026-09-02T14:21:55",
+        "2026-09-02T16:57:30"
+      ],
+      "oml_read": true
+    },
+    "vsys_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "vsys_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "default"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "dev_type",
+        "dev_ver",
+        "time",
+        "dev_name",
+        "pri",
+        "dev_ip",
+        "origin_log_type",
+        "vsys_id",
+        "vsys_name",
+        "name",
+        "oper",
+        "account",
+        "src_ip",
+        "oper_result",
+        "msg"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "dev_type",
+        "dev_ver",
+        "time",
+        "dev_name",
+        "pri",
+        "dev_ip",
+        "origin_log_type",
+        "vsys_id",
+        "vsys_name",
+        "name",
+        "oper",
+        "account",
+        "src_ip",
+        "oper_result",
+        "msg"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "dev_type",
+        "dev_ver",
+        "time",
+        "dev_name",
+        "pri",
+        "dev_ip",
+        "origin_log_type",
+        "vsys_id",
+        "vsys_name",
+        "name",
+        "oper",
+        "account",
+        "src_ip",
+        "oper_result",
+        "msg"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "dev_type",
+        "dev_ver",
+        "time",
+        "dev_name",
+        "pri",
+        "dev_ip",
+        "origin_log_type",
+        "vsys_id",
+        "vsys_name",
+        "name",
+        "oper",
+        "account",
+        "src_ip",
+        "oper_result",
+        "msg"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "dev_type",
+        "dev_ver",
+        "time",
+        "dev_name",
+        "pri",
+        "dev_ip",
+        "origin_log_type",
+        "vsys_id",
+        "vsys_name",
+        "name",
+        "oper",
+        "account",
+        "src_ip",
+        "oper_result",
+        "msg"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "dev_type",
+        "dev_ver",
+        "time",
+        "dev_name",
+        "pri",
+        "dev_ip",
+        "origin_log_type",
+        "vsys_id",
+        "vsys_name",
+        "name",
+        "oper",
+        "account",
+        "src_ip",
+        "oper_result",
+        "msg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "wpl-oml-enrich",
+  "version": "1.0.0",
+  "display_name": "富化端 WPL 路由与标准 OML",
+  "description": "只做富化端：接收采集端的平铺 JSON，按 log_type 编写 WPL 路由，编写 SDM2 标准 OML 并完成 GeoIP、LDM2、资产富化，验证业务与原文输出。原始协议解析和字段采集不在此处理。",
+  "author": "wp-labs",
+  "license": "MIT",
+  "platforms": [
+    "codex",
+    "claude-code"
+  ],
+  "categories": [
+    "log-parsing",
+    "wpl",
+    "oml",
+    "rule-authoring"
+  ],
+  "triggers": {
+    "keywords": [
+      "WPL",
+      "OML",
+      "富化",
+      "log_type",
+      "GeoIP",
+      "LDM2",
+      "资产",
+      "$wpl-oml-enrich"
+    ],
+    "patterns": [
+      "富化.*规则",
+      "log_type.*路由",
+      "资产.*映射",
+      "原文.*输出"
+    ]
+  },
+  "dependencies": {
+    "optional": [
+      {
+        "name": "wpl-check",
+        "description": "WPL 规则离线验证工具",
+        "url": "https://github.com/wp-labs/wpl-check"
+      },
+      {
+        "name": "wproj",
+        "description": "WarpParse 工程管理工具（用于集成验证）",
+        "url": "https://get.warpparse.ai"
+      }
+    ]
+  },
+  "resources": {
+    "docs": "https://docs.warpparse.ai",
+    "editor": "https://editor.warpparse.ai",
+    "github": "https://github.com/wp-labs"
+  },
+  "files": {
+    "skill": "SKILL.md",
+    "agents": {
+      "openai": "agents/openai.yaml"
+    },
+    "references": [
+      "references/new-standard.md",
+      "references/wpl-oml-syntax.md",
+      "references/contracts/",
+      "references/source-guides/"
+    ]
+  }
+}

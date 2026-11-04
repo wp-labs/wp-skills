@@ -1,0 +1,114 @@
+---
+name: wpl-oml-enrich
+description: 只做富化端：接收采集端的平铺 JSON，按 log_type 编写 WPL 路由，编写 SDM2 标准 OML 并完成 GeoIP、LDM2、资产富化，验证业务与原文输出。原始协议解析和字段采集不在此处理。
+---
+
+## 多个 skill 并存时
+
+本仓库按分支提供四种互不相同的 skill，正常情况下一个环境只安装其中一个：
+
+- `wpl-oml-standard`：一次完成 WPL 解析与 SDM2 标准 OML，含地理位置、资产富化
+- `wpl-oml-ingest`：只做采集端：来源 WPL、平铺 OML、业务与原文双路、传输给富化端
+- `wpl-oml-enrich`：只做富化端：接收平铺 JSON，做 log_type 路由与 SDM2 标准 OML 富化（本 skill）
+- `wpl-oml-simple`：面向客户：简单 WPL 解析加简单 OML 映射，不含地理位置与资产富化
+
+如果当前环境同时装了多个 `wpl-oml-*`，而用户没有点名使用哪一个，先问用户“这次用哪个 skill 生成规则”，得到答复后再继续；不要自行猜测。用户已经点名时直接使用被点名的 skill。
+
+## 硬性边界：只依赖本 skill 的资料，禁止扫描
+
+分析和写规则只依据：用户粘贴的平铺 JSON、用户**点名给出的单个文件路径**、本 skill 的 `SKILL.md` 和 `references/`。没有点名路径时，连当前工作区也不盘点。
+
+**禁止的操作：**
+- 列出或搜索家目录、工作区根、`/Users`、`$HOME`、`~`、当前用户名目录：`pwd`、`ls`、`rg`、`find`、List/Explore/Glob。
+- 把读 SKILL 和任何 `pwd`/`ls`/`rg` 写在同一条命令里。
+- `command -v`、`which`、`--help`；写 `work-log.md`。
+
+读完 SKILL 后直接写 `~/wpl-oml/<package>/` 三个文件，不要先探索工作区。**若已经误扫：** 丢掉结果，不要道歉结束，立刻写文件继续。
+
+## 最短路径（没有目标工程时，目标 2 分钟内完成）
+
+思考只做三步：看平铺 JSON → 写路由 WPL 和标准 OML → 验证。不要复述资料，不要列目录，不要写工作记录。
+
+1. WPL 用 `json(...)` 取已有平铺字段，`| f_chars_has(log_type, 值)` 路由。OML 按行为速查写 SDM2 信封。
+2. 只允许再读：`references/templates/oml-skeleton.oml`（形态拿不准再加 `references/form-recipes.md`），最多 2 个。
+3. 写入 `~/wpl-oml/<package>/`。`wpl-check` **不认** `#[tag]` / `#[copy_event_parse]`，检查时去掉注解。两条检查分开跑：
+   - `wpl-check syntax <去注解的wpl>`
+   - `wpl-check sample --print <去注解的wpl> sample.dat`
+4. 失败只改一处，最多 3 次。 第一次失败先对照 `references/form-recipes.md` 的分隔符、过滤边界、注解格式，不要自己猜转义。
+   - **格式**：WPL、OML 必须多行缩进，每个字段一行，4 空格缩进，禁止压成一行。
+   - 3 次仍失败：交付当前文件并写明卡在哪条报错，不要声称通过。
+   - 打印数据类型、目录、完整 WPL、完整 OML、验证结果。
+5. 工具预算：写文件 + 两次检查 + 至多 3 次修正。无工程不跑 `wpadm` / `batch`。
+
+### 形态速查（细节见 `references/form-recipes.md`）
+
+采集端已平铺时，WPL 固定为 `( json(逐行字段...) | f_chars_has(log_type, 传输值) )`。若用户给的仍是原始日志，按下表写，不要去别的工程找 A 的输出。
+
+| 样本特征 | 形态 | WPL |
+|---|---|---|
+| `{` 开头 | 纯 JSON | `( json(...) \| f_chars_has(log_type, 值) )` |
+| `k=v,k=v` | 逗号 KV | `( kvarr(...) )` |
+| `k="v" k="v"` | 空格/引号 KV | `( kvarr(...)\s )` |
+| `<n>` + RFC3339 + `k=v,` | Syslog + 逗号 KV | `_:pri<<,>>, time_3339, host, pid, kvarr(...)` |
+| `<n>` + 模块 + 空格 KV | Syslog + 空格 KV | `_:pri<<,>>, chars:info\:, kvarr(...)\s` |
+| `<n>` + `k=v\|k=v` | Syslog + 竖线 KV | `kvarr(...){\|(\S=)}` |
+| `<n>` + 头 + `{` | Syslog + JSON | `_:pri<<,>>, N*_, symbol(标记), json(...)` |
+| `<n>` + 类型词 + `[{` | Syslog + 类型 + JSON 数组 | `symbol(类型), (chars\[), json(...)` |
+| 外层 JSON 含 `log` 字符串 | 容器包原文 | `json(...) \| take(log) \| json_unescape() \| (内层)` |
+| `ip - - [时间] "GET` | 访问日志 | `ip:sip, 2*_, time:timestamp<[,]>, chars:request", ...` |
+| 文本里是 `\"` | 转义引号 | 规则体第一行 `\|unquote/unescape\|` |
+
+- 被遮盖或含 `xxx` 的地址用 `chars` / `array/chars`，不要用 `ip`，也不做 GeoIP。
+- 列表用 `array/chars`，不要用裸 `array`。
+
+### 行为速查
+
+| 样本 | category | layer / type / operation | outcome |
+|---|---|---|---|
+| 登录且 Success/成功 | auth | application / read / logon | allowed |
+| 登录失败、拒绝 | auth | application / read / logon | denied |
+| WAF/IDS 拦截、拒绝 | alert | application / read / detect | denied |
+| 访问日志、放行流量 | network | application / read 或 flow | observed |
+
+看不出结果用 `unknown`。认证成功走 `allowed`，不要用 `success`。
+
+## CLI 能力（已确认，禁止再探测）
+
+本机默认已有 `wpl-check`、`wparse`、`wpadm`。不要 `command -v`、`which`、`--help`。
+
+| 场景 | 命令 | 不要做 |
+|---|---|---|
+| 无目标工程 | 只跑两条 `wpl-check` | 不要 `wpadm`、不要 `wparse batch`、不要 `wproj init` |
+| 有目标工程 | 按本 skill 联调约定验证 | 不要先跑 `--help` |
+| 报 invalid keyword 且指向 `#` | 去掉注解再查 | 不要改 `--rule` / `--auto` 反复试 |
+| 独立目录 `wpadm check` 报 load engine config failed | 预期失败，忽略 | 不要为此初始化工程 |
+
+# B：路由、富化与输出
+
+此分支接收 A 通过 TCP JSON line 发送的业务消息和原文消息。只有用户点名了目标工程和 package 时，才读该仓库的 `readme.md`、`parse.wpl`、`adm.oml` 和平铺样本；否则只按用户粘贴的 JSON 和本 skill 资料编写。
+
+## 编写规则
+
+- WPL 中 `json(...)` 的字段清单始终逐项换行，每行一个字段；即使只有 `schema`、`agent`、`ts`、`seq`、`family`、`unit` 这类公共头字段，也不要写成行内清单。
+1. B 的 WPL 用 `json()` 直接提取 A 已提供的平铺字段。单个 `log_type` 用 `f_chars_has(log_type, ...)`，一条规则接收多个传输值时用 `f_chars_in`。不要按 `type` 或 `wpl_rule` 路由，也不要引入 `__ab_*` 字段。按实际输入字段选 `chars`、`digit`、`array`、`time` 或 `time_timestamp`；时间类型需与 OML 转换一致。字段从 A 的 JSON 直接读取，不为常规 JSON 再套 `json_unescape`；只有真实 HTTP 等样本证明存在额外转义时才针对该字段解码。
+2. 业务 OML 从 A 的字段生成目标业务事件，并在 B 完成 GeoIP、LDM2、资产等知识库富化。先按本文件行为速查确认语义；无工程时不要读 `source-guides/`。地址被遮盖时不做 GeoIP。没有字段或知识库证据时说明缺口，不伪造富化值。
+3. `event_id` 必须从 A 消息传递至 B 业务事件和原文事件；不能重新生成。`dev_ip` 是采集设备地址，不拿它代替行为主体或攻击者地址。原文消息按 `raw_log` 路由并保留 `raw_msg` 原值；B 的 `ignore` 只用于扩展与兜底。
+4. 数值 Unix 时间戳按其秒/毫秒单位转换，不附加本地时区；无时区的普通时间字符串按来源的本地时区解释。资产查询遇到同 IP 多条并列命中时需固定且有业务依据的排序，不能为了匹配某次旧输出而硬编码 IP。
+
+## A/B 路由命名
+
+- B 的 WPL package 与 A 的 package 对齐；主机 auditd 细类统一位于 `kernel_system_host` 包，`kernel_system_host_kernel` 放在 `kernel_system` 包；每条业务 rule 的名字和筛选的 A `log_type` 完全相同，不保留 `journald_json`、无具体含义的 `*_raw` 泛称，以及单独的 `auditd_marker` 或 `nftables_config_line` 等旧 package 命名；确实承载未结构化原文的规则可使用有明确语义的 `_raw` 后缀。相同 `log_type` 在 B 只能由一个目标业务规则接收。
+- 单规则 OML 的目录、`name` 与 WPL rule 名一致：`models/oml/<package>/<完整 rule 名>/adm.oml`，头部 `rule : <package>/<完整 rule 名>`。通配 OML 留在 package 根目录。改名后同步检查 sink 的 OML 选择列表、样本和文档，并清除迁移遗留的空目录及只含 `.DS_Store` 的目录。
+- `raw_log/raw_log` 是独立技术规则，不按业务包重命名；原文输出保留 A 的 `event_id` 和 `raw_msg` 字节语义，不增加一层 JSON 转义。
+
+B 的 WPL 匹配值、样本和输出路由必须与 A 同步；历史 `mapping_id` 是独立的稳定标识，不因传输 `log_type` 改名而重写。
+
+## 验证
+
+- A 的 `data/in_dat/gen.dat` 应包含全部 `models/wpl/**/sample.dat` 的完整非空原文。用这组输入验证 A→B 两路：业务和原文都能到 B，逐条关联的 `event_id` 完全相同，原文保持一致；按规则统计命中，确认没有漏掉新增类型。
+
+- 执行 `wpadm check --only-fail`，再用 A→B 的 `wparse daemon` 联调目标样本。检查业务条数、原文条数、ignore/default/miss/error、同一 `event_id`，以及原文内容无额外转义。
+- 与原项目 `data/out_dat` 按 package 和稳定业务键配对比较，不能依赖输出顺序。逐字段区分运行时字段（如 `ingest_time`）、转义差异、缺失与显式 `null`、知识库命中差异和其他实质差异；对无法一致的行保留可人工分析的样本定位与字段值。
+- 修改时间或富化规则时重点核对 `occur_time`、源 IP 与目标 IP 的资产/GeoIP 对应关系。已知旧输出可能因资产视图并列命中而不稳定；报告原因和数量，不能把它隐瞒为完全一致。
+
+旧的单仓 `check_pipeline.py` 假定直接接收原始日志并校验 `all.json/raw_log.json`，不作为本分支的唯一验收入口。当前本地输出见 `topology/sinks/business.d/parsed.toml` 与 `raw.toml`；生产 Doris sink 以实际部署配置为准。

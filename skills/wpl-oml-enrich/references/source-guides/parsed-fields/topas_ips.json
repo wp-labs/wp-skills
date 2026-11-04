@@ -1,0 +1,1788 @@
+{
+  "package": "topas_ips",
+  "wpl": "models/wpl/topas_ips/parse.wpl",
+  "sample": "data/in_dat/topas_ips/gen.dat",
+  "sample_sha256": "3f9e29189b41e3d2fe6e0d3ae6b8a56d47109ff267df79bdfaab679645bf262e",
+  "input_count": 9,
+  "parse_ok": 9,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "ignore": [],
+    "topas_ips_attack": [
+      "app",
+      "app_pro",
+      "appendix",
+      "client",
+      "cve",
+      "ddev",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dgeo",
+      "dip",
+      "dipv6",
+      "direction",
+      "dmac",
+      "dport",
+      "file",
+      "fingerprint",
+      "index",
+      "level",
+      "method",
+      "msg",
+      "op",
+      "proto",
+      "recorder",
+      "repeat",
+      "req_body",
+      "req_header",
+      "resp_body",
+      "resp_header",
+      "response_code",
+      "result",
+      "rule",
+      "sdev",
+      "server",
+      "sgeo",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "sport",
+      "sub_type",
+      "time",
+      "type",
+      "vendor",
+      "vid",
+      "x_forwarded_for",
+      "x_real_ip"
+    ],
+    "topas_ips_audit_db": [
+      "command",
+      "dbname",
+      "dbtype",
+      "ddev",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dip",
+      "dipv6",
+      "dmac",
+      "dport",
+      "index",
+      "password",
+      "proto",
+      "recorder",
+      "retcode",
+      "retmsg",
+      "sdev",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "sport",
+      "time",
+      "username",
+      "vendor",
+      "version",
+      "vid"
+    ],
+    "topas_ips_audit_file": [
+      "application",
+      "ddev",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dip",
+      "dipv6",
+      "direction",
+      "dmac",
+      "dport",
+      "file",
+      "filesize",
+      "filetype",
+      "index",
+      "md5",
+      "proto",
+      "recorder",
+      "sdev",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "sport",
+      "time",
+      "vendor",
+      "vid"
+    ],
+    "topas_ips_audit_ftp": [
+      "cmd",
+      "ddev",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dip",
+      "dipv6",
+      "dmac",
+      "dport",
+      "file",
+      "index",
+      "proto",
+      "recorder",
+      "ret",
+      "ret_code",
+      "sdev",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "sport",
+      "time",
+      "user",
+      "vendor",
+      "vid"
+    ],
+    "topas_ips_audit_ldap": [
+      "ddev",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dip",
+      "dipv6",
+      "dmac",
+      "dport",
+      "index",
+      "password",
+      "proto",
+      "recorder",
+      "sdev",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "sport",
+      "time",
+      "username",
+      "vendor",
+      "version",
+      "vid"
+    ],
+    "topas_ips_audit_nfs": [
+      "ddev",
+      "deal_size",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dip",
+      "dipv6",
+      "dmac",
+      "dport",
+      "file_name",
+      "file_size",
+      "index",
+      "nfs_op",
+      "nfs_proc",
+      "nfs_version",
+      "operation",
+      "proto",
+      "recorder",
+      "result",
+      "sdev",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "sport",
+      "time",
+      "vendor",
+      "vid"
+    ],
+    "topas_ips_audit_rdp": [
+      "ddev",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dip",
+      "dipv6",
+      "dmac",
+      "dport",
+      "index",
+      "password",
+      "proto",
+      "recorder",
+      "sdev",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "sport",
+      "time",
+      "username",
+      "vendor",
+      "vid"
+    ],
+    "topas_ips_audit_smb": [
+      "ddev",
+      "deal_size",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dip",
+      "dipv6",
+      "dmac",
+      "dport",
+      "file_name",
+      "file_size",
+      "host_name",
+      "index",
+      "operation",
+      "proto",
+      "recorder",
+      "result",
+      "sdev",
+      "session_id",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "smb_cmd",
+      "smb_version",
+      "sport",
+      "time",
+      "tree_id",
+      "user_name",
+      "vendor",
+      "vid"
+    ],
+    "topas_ips_virus": [
+      "app",
+      "app_pro",
+      "appendix",
+      "ddev",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dgeo",
+      "dip",
+      "dipv6",
+      "direction",
+      "dmac",
+      "dport",
+      "file",
+      "filesize",
+      "filetype",
+      "index",
+      "level",
+      "md5",
+      "method",
+      "msg",
+      "op",
+      "proto",
+      "recorder",
+      "repeat",
+      "rule",
+      "sdev",
+      "sgeo",
+      "sha1",
+      "sid",
+      "sip",
+      "sipv6",
+      "smac",
+      "sport",
+      "sub_type",
+      "time",
+      "type",
+      "vendor",
+      "vid"
+    ]
+  },
+  "fields": {
+    "app": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "HTTP",
+        "FTP"
+      ],
+      "oml_read": true
+    },
+    "app_pro": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "1",
+        "FTP"
+      ],
+      "oml_read": true
+    },
+    "appendix": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "(URL=http://www.example.com/admbook/write.php)",
+        ""
+      ],
+      "oml_read": true
+    },
+    "application": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "FTP"
+      ],
+      "oml_read": true
+    },
+    "client": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "unknown,sun-tzu"
+      ],
+      "oml_read": true
+    },
+    "cmd": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "RETR"
+      ],
+      "oml_read": true
+    },
+    "command": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "select current schema from sysibm.sysdummy1"
+      ],
+      "oml_read": true
+    },
+    "cve": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "dbname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "SAMPLE"
+      ],
+      "oml_read": true
+    },
+    "dbtype": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "db2"
+      ],
+      "oml_read": true
+    },
+    "ddev": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "",
+        "feth1"
+      ],
+      "oml_read": true
+    },
+    "deal_size": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        5,
+        6
+      ],
+      "sample_values": [
+        "68836",
+        "3691"
+      ],
+      "oml_read": true
+    },
+    "dev_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "dev_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "TopsecOS",
+        ""
+      ],
+      "oml_read": true
+    },
+    "dev_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "1",
+        "4"
+      ],
+      "oml_read": true
+    },
+    "dgeo": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "Private IP",
+        "美国"
+      ],
+      "oml_read": true
+    },
+    "dip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "dipv6": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "direction": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3
+      ],
+      "sample_values": [
+        "c2s",
+        "s2c"
+      ],
+      "oml_read": true
+    },
+    "dmac": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "00:00:00:00:00:02",
+        "00:90:0B:3E:C0:DA",
+        "00:0C:29:DC:86:60"
+      ],
+      "oml_read": true
+    },
+    "dport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "80",
+        "49946",
+        "54656"
+      ],
+      "oml_read": true
+    },
+    "file": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "",
+        "code哼red2.exe",
+        "04--csrss.exe"
+      ],
+      "oml_read": true
+    },
+    "file_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5,
+        6
+      ],
+      "sample_values": [
+        "SecureCRTPortable.exe",
+        "CVE__2013-4123__CVE 2013-4123 __1.1.181.233.pcap"
+      ],
+      "oml_read": true
+    },
+    "file_size": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        5,
+        6
+      ],
+      "sample_values": [
+        "68836",
+        "3691"
+      ],
+      "oml_read": true
+    },
+    "filesize": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2,
+        3
+      ],
+      "sample_values": [
+        "8192",
+        "104470784514048"
+      ],
+      "oml_read": true
+    },
+    "filetype": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        3
+      ],
+      "sample_values": [
+        "EXE"
+      ],
+      "oml_read": true
+    },
+    "fingerprint": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2,474554#"
+      ],
+      "oml_read": true
+    },
+    "host_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "10232-SSG"
+      ],
+      "oml_read": true
+    },
+    "index": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "301",
+        "302",
+        "404"
+      ],
+      "oml_read": true
+    },
+    "level": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "1",
+        "4"
+      ],
+      "oml_read": true
+    },
+    "md5": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        3
+      ],
+      "sample_values": [
+        "13296f528d570e126b7671639f21574",
+        "342271f6142e7c70805b8a81e1ba5f5c"
+      ],
+      "oml_read": true
+    },
+    "method": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "POST",
+        "STOR"
+      ],
+      "oml_read": true
+    },
+    "msg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "22222",
+        "13296f528d570e126b7671639f215745"
+      ],
+      "oml_read": true
+    },
+    "nfs_op": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "read"
+      ],
+      "oml_read": true
+    },
+    "nfs_proc": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "compound"
+      ],
+      "oml_read": true
+    },
+    "nfs_version": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "op": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "1",
+        "alert"
+      ],
+      "oml_read": true
+    },
+    "operation": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5,
+        6
+      ],
+      "sample_values": [
+        "1",
+        "0"
+      ],
+      "oml_read": true
+    },
+    "password": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "wky_send123456789wky_send123456",
+        "123456",
+        "iTZ9n9IW/b08tdYxrtHwXw=="
+      ],
+      "oml_read": true
+    },
+    "proto": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "2",
+        "TCP"
+      ],
+      "oml_read": true
+    },
+    "recorder": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "attack",
+        "virus",
+        "audit_file"
+      ],
+      "oml_read": true
+    },
+    "repeat": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "req_body": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "cGFnZT0xJm5hbWU9d2hvYW1pJnVybD0mZW1haWw9d2hvYW1pQFNVTlRaVS5DT00maWNxPSZtZXNzYWdlPUklMjBsb3ZlJTIwaXRhbGlhbiUyMGd1eXNl"
+      ],
+      "oml_read": true
+    },
+    "req_header": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "UE9TVCAvYWRtYm9vay93cml0ZS5waHAgSFRUUC8xLjENClJlZmVyZXI6IGh0dHA6Ly93d3cuc3RvbmVkY29kZXIub3JnL2FkbWJvb2svaW5kZXgucGhwDQpYLUZvcndhcmRlZC1Gb3I6IEdVRVNTX1dIQVQ6JztpZiAoaXNzZXQoJF9HRVR…"
+      ],
+      "oml_read": true
+    },
+    "resp_body": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "UHduVCE="
+      ],
+      "oml_read": true
+    },
+    "resp_header": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "SFRUUC8xLjEgMjAwIE9LDQpTZXJ2ZXI6IEFwYWNoZQ0KTGFzdC1Nb2RpZmllZDogTW9uLCAwMiBGZWIgMjAwNCAxMTozMjo0MSBHTVQNCkVUYWc6ICJhODQo="
+      ],
+      "oml_read": true
+    },
+    "response_code": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "200 OK"
+      ],
+      "oml_read": true
+    },
+    "result": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        5,
+        6
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "ret": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "Transfer complete"
+      ],
+      "oml_read": true
+    },
+    "ret_code": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "226"
+      ],
+      "oml_read": true
+    },
+    "retcode": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "NP01F"
+      ],
+      "oml_read": true
+    },
+    "retmsg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "rule": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "95000",
+        "0"
+      ],
+      "oml_read": true
+    },
+    "sdev": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "feth1",
+        "feth0"
+      ],
+      "oml_read": true
+    },
+    "server": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "unknown"
+      ],
+      "oml_read": true
+    },
+    "session_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "4398046511149"
+      ],
+      "oml_read": true
+    },
+    "sgeo": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "Private IP",
+        "美国"
+      ],
+      "oml_read": true
+    },
+    "sha1": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "sid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "427299216830932575",
+        "5d89e577000015f",
+        "5d81a5380026851"
+      ],
+      "oml_read": true
+    },
+    "sip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "sipv6": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "smac": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "00:00:00:00:00:01",
+        "00:0C:29:4D:04:B8",
+        "00:0C:29:05:1C:67"
+      ],
+      "oml_read": true
+    },
+    "smb_cmd": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "write"
+      ],
+      "oml_read": true
+    },
+    "smb_version": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": true
+    },
+    "sport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "53490",
+        "20",
+        "54454"
+      ],
+      "oml_read": true
+    },
+    "sub_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "",
+        "11.1"
+      ],
+      "oml_read": true
+    },
+    "time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "tree_id": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "9"
+      ],
+      "oml_read": true
+    },
+    "type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "17",
+        "11"
+      ],
+      "oml_read": true
+    },
+    "user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "anonymous"
+      ],
+      "oml_read": true
+    },
+    "user_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "topsec"
+      ],
+      "oml_read": true
+    },
+    "username": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "user1",
+        "liuludan",
+        "db2admin"
+      ],
+      "oml_read": true
+    },
+    "vendor": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "topsec"
+      ],
+      "oml_read": true
+    },
+    "version": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7,
+        9
+      ],
+      "sample_values": [
+        "3",
+        "SQL11011"
+      ],
+      "oml_read": true
+    },
+    "vid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "x_forwarded_for": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "GUESS_WHAT:';if(isset(_GET[CMD])){ECHO'Hi .Master!';INI_SET('max_execution_time',0);PASSTHRU(_GET[CMD]);DIE;}echo'"
+      ],
+      "oml_read": true
+    },
+    "x_real_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1::111"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "type",
+        "sub_type",
+        "level",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "op",
+        "rule",
+        "msg",
+        "repeat",
+        "cve",
+        "app_pro",
+        "app",
+        "method",
+        "appendix",
+        "response_code",
+        "file",
+        "client",
+        "server",
+        "sgeo",
+        "dgeo",
+        "result",
+        "x_forwarded_for",
+        "x_real_ip",
+        "direction",
+        "fingerprint",
+        "req_header",
+        "req_body",
+        "resp_header",
+        "resp_body"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "type",
+        "sub_type",
+        "level",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "op",
+        "rule",
+        "msg",
+        "repeat",
+        "file",
+        "filetype",
+        "filesize",
+        "md5",
+        "sha1",
+        "app_pro",
+        "app",
+        "method",
+        "appendix",
+        "direction",
+        "sgeo",
+        "dgeo"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "application",
+        "file",
+        "filesize",
+        "filetype",
+        "md5",
+        "direction"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "user",
+        "cmd",
+        "ret",
+        "ret_code",
+        "file"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "nfs_version",
+        "operation",
+        "result",
+        "nfs_proc",
+        "nfs_op",
+        "file_name",
+        "file_size",
+        "deal_size"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "smb_version",
+        "operation",
+        "result",
+        "smb_cmd",
+        "user_name",
+        "host_name",
+        "session_id",
+        "tree_id",
+        "file_name",
+        "file_size",
+        "deal_size"
+      ]
+    },
+    {
+      "line_no": 7,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "username",
+        "password",
+        "version"
+      ]
+    },
+    {
+      "line_no": 8,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "username",
+        "password"
+      ]
+    },
+    {
+      "line_no": 9,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "sid",
+        "proto",
+        "sip",
+        "sport",
+        "dip",
+        "dport",
+        "sipv6",
+        "dipv6",
+        "vid",
+        "sdev",
+        "ddev",
+        "smac",
+        "dmac",
+        "dbtype",
+        "version",
+        "username",
+        "password",
+        "dbname",
+        "command",
+        "retcode",
+        "retmsg"
+      ]
+    }
+  ]
+}

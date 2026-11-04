@@ -1,0 +1,500 @@
+{
+  "package": "topas_firewall",
+  "wpl": "models/wpl/topas_firewall/parse.wpl",
+  "sample": "data/in_dat/topas_firewall/gen.dat",
+  "sample_sha256": "ae66a78e362a4ed30d753b01f1b7a427c949e7cf60895d53f254098edf1450d7",
+  "input_count": 4,
+  "parse_ok": 4,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "topas_firewall_ac": [
+      "action",
+      "appname",
+      "dev",
+      "dport",
+      "dst",
+      "id",
+      "index",
+      "policyid",
+      "policyname",
+      "pri",
+      "protoname",
+      "recorder",
+      "sport",
+      "src",
+      "time",
+      "type",
+      "user",
+      "version",
+      "vsid",
+      "vsys_name"
+    ],
+    "topas_firewall_admin": [
+      "description",
+      "dev",
+      "id",
+      "index",
+      "method",
+      "op",
+      "pri",
+      "recorder",
+      "result",
+      "src",
+      "time",
+      "type",
+      "user",
+      "version",
+      "vsid"
+    ]
+  },
+  "fields": {
+    "action": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "accept",
+        "允许"
+      ],
+      "oml_read": true
+    },
+    "appname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "unknown"
+      ],
+      "oml_read": true
+    },
+    "description": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "login success",
+        "登录成功"
+      ],
+      "oml_read": true
+    },
+    "dev": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "TopsecOS",
+        "TopsecOS_180"
+      ],
+      "oml_read": true
+    },
+    "dport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "12222",
+        "1534"
+      ],
+      "oml_read": true
+    },
+    "dst": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "10.105.136.180",
+        "192.168.105.255"
+      ],
+      "oml_read": true
+    },
+    "id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "NGTOS"
+      ],
+      "oml_read": true
+    },
+    "index": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "2010",
+        "1050"
+      ],
+      "oml_read": true
+    },
+    "method": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "Serial",
+        "WEBUI"
+      ],
+      "oml_read": true
+    },
+    "op": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "local login",
+        "本地认证"
+      ],
+      "oml_read": true
+    },
+    "policyid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "15435"
+      ],
+      "oml_read": true
+    },
+    "policyname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "fw412144024"
+      ],
+      "oml_read": true
+    },
+    "pri": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "6"
+      ],
+      "oml_read": true
+    },
+    "protoname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "UDP"
+      ],
+      "oml_read": true
+    },
+    "recorder": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "admin",
+        "ac"
+      ],
+      "oml_read": true
+    },
+    "result": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "success",
+        "成功"
+      ],
+      "oml_read": true
+    },
+    "sport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "5246",
+        "1534"
+      ],
+      "oml_read": true
+    },
+    "src": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "127.0.0.1",
+        "192.168.105.156",
+        "192.168.105.176"
+      ],
+      "oml_read": true
+    },
+    "time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "admin",
+        "管理员日志",
+        "ac"
+      ],
+      "oml_read": true
+    },
+    "user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "superman",
+        "unknown"
+      ],
+      "oml_read": true
+    },
+    "version": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "V3.2294.23037_NGFW.1_R",
+        "V3.2294.23041_NGFW.1_R"
+      ],
+      "oml_read": true
+    },
+    "vsid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "vsys_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "root_vsys"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "time",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "index",
+        "vsid",
+        "user",
+        "src",
+        "op",
+        "method",
+        "result",
+        "description"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "time",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "index",
+        "vsid",
+        "user",
+        "src",
+        "op",
+        "method",
+        "result",
+        "description"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "time",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "index",
+        "vsid",
+        "vsys_name",
+        "policyid",
+        "policyname",
+        "protoname",
+        "src",
+        "sport",
+        "dst",
+        "dport",
+        "action",
+        "appname",
+        "user"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "time",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "index",
+        "vsid",
+        "vsys_name",
+        "policyid",
+        "policyname",
+        "protoname",
+        "src",
+        "sport",
+        "dst",
+        "dport",
+        "action",
+        "appname",
+        "user"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1403 @@
+{
+  "package": "topas_waf",
+  "wpl": "models/wpl/topas_waf/parse.wpl",
+  "sample": "data/in_dat/topas_waf/gen.dat",
+  "sample_sha256": "f8b328d2cc808956623257232a514525cb07bdc46c51a70906cac15a0b8d84ea",
+  "input_count": 8,
+  "parse_ok": 8,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "ignore": [],
+    "topas_waf_ads_attack": [
+      "action",
+      "attack_bytes",
+      "attack_msgs",
+      "attack_packets",
+      "attack_status",
+      "attack_type",
+      "cur_cfg_value",
+      "cur_time",
+      "defense_method",
+      "dev",
+      "hiredate",
+      "id",
+      "policy_name",
+      "pri",
+      "recorder",
+      "service",
+      "src_addr_list",
+      "total_bytes",
+      "total_packets",
+      "type",
+      "unit",
+      "version",
+      "vsid",
+      "zone_name"
+    ],
+    "topas_waf_attack": [
+      "action",
+      "action_data",
+      "client_ip",
+      "dev",
+      "dport",
+      "event_type",
+      "hiredate",
+      "host",
+      "http_args",
+      "http_detail",
+      "http_method",
+      "http_referer",
+      "http_status",
+      "http_useragent",
+      "id",
+      "msg",
+      "pri",
+      "protocol",
+      "real_ip",
+      "recorder",
+      "reqhdr",
+      "rsphdr",
+      "rule_id",
+      "server",
+      "server_ip",
+      "severity",
+      "sport",
+      "type",
+      "url",
+      "version",
+      "vsid"
+    ],
+    "topas_waf_attack_v2": [
+      "action",
+      "action_data",
+      "client_ip",
+      "dev",
+      "dport",
+      "event_type",
+      "host",
+      "http_args",
+      "http_detail",
+      "http_method",
+      "http_referer",
+      "http_status",
+      "http_useragent",
+      "id",
+      "msg",
+      "pri",
+      "protocol",
+      "real_ip",
+      "recorder",
+      "reqhdr",
+      "rsphdr",
+      "rule_id",
+      "server",
+      "server_ip",
+      "severity",
+      "sport",
+      "time",
+      "type",
+      "url",
+      "version",
+      "vsid"
+    ],
+    "topas_waf_pf": [
+      "dev_id",
+      "dev_ip",
+      "dev_name",
+      "dev_type",
+      "dmac",
+      "dport",
+      "dst",
+      "index",
+      "op",
+      "proto",
+      "recorder",
+      "sdev",
+      "smac",
+      "sport",
+      "src",
+      "time",
+      "vendor"
+    ],
+    "topas_waf_pf_v2": [
+      "dev",
+      "dmac",
+      "dport",
+      "dst",
+      "id",
+      "index",
+      "op",
+      "pri",
+      "proto",
+      "recorder",
+      "sdev",
+      "smac",
+      "sport",
+      "src",
+      "time",
+      "type",
+      "version",
+      "vsid"
+    ],
+    "topas_waf_tamper": [
+      "dev",
+      "domain",
+      "event",
+      "filename",
+      "hiredate",
+      "id",
+      "ip",
+      "pri",
+      "recorder",
+      "server_ip",
+      "type",
+      "version",
+      "vsid"
+    ],
+    "topas_waf_traffic": [
+      "client_ip",
+      "dev",
+      "downstream",
+      "dport",
+      "host",
+      "http_args",
+      "http_method",
+      "http_referer",
+      "http_status",
+      "http_useragent",
+      "id",
+      "pri",
+      "protocol",
+      "real_ip",
+      "recorder",
+      "server",
+      "server_ip",
+      "sport",
+      "time",
+      "type",
+      "upstream",
+      "url",
+      "version",
+      "vsid"
+    ],
+    "topas_waf_virus": [
+      "action",
+      "action_data",
+      "client_ip",
+      "dev",
+      "dport",
+      "filename",
+      "hiredate",
+      "host",
+      "http_args",
+      "http_method",
+      "http_referer",
+      "http_status",
+      "http_useragent",
+      "id",
+      "pri",
+      "protocol",
+      "real_ip",
+      "recorder",
+      "server",
+      "server_ip",
+      "sport",
+      "type",
+      "url",
+      "version",
+      "vsid"
+    ]
+  },
+  "fields": {
+    "action": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "sample_values": [
+        "deny",
+        "detect",
+        "alert"
+      ],
+      "oml_read": true
+    },
+    "action_data": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        7
+      ],
+      "sample_values": [
+        "-"
+      ],
+      "oml_read": true
+    },
+    "attack_bytes": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "attack_msgs": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "attack_packets": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "attack_status": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "continue"
+      ],
+      "oml_read": true
+    },
+    "attack_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "http concur connection flood"
+      ],
+      "oml_read": true
+    },
+    "client_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "cur_cfg_value": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": true
+    },
+    "cur_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "2026-09-02 11:00:00"
+      ],
+      "oml_read": true
+    },
+    "defense_method": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "dev": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "sample_values": [
+        "TopsecOS"
+      ],
+      "oml_read": true
+    },
+    "dev_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "Q2106085363"
+      ],
+      "oml_read": true
+    },
+    "dev_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "dev_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "TopsecOS"
+      ],
+      "oml_read": true
+    },
+    "dev_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "dmac": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        8
+      ],
+      "sample_values": [
+        "ff:ff:ff:ff:ff:ff"
+      ],
+      "oml_read": true
+    },
+    "domain": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "test"
+      ],
+      "oml_read": true
+    },
+    "downstream": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "5382"
+      ],
+      "oml_read": true
+    },
+    "dport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "80",
+        "443",
+        "1500"
+      ],
+      "oml_read": true
+    },
+    "dst": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        8
+      ],
+      "sample_values": [
+        "192.168.198.255",
+        "255.255.255.255"
+      ],
+      "oml_read": true
+    },
+    "event": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "event_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "3621224"
+      ],
+      "oml_read": false
+    },
+    "event_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        7
+      ],
+      "sample_values": [
+        "ATTACK_SQLI",
+        "ATTACK_LEAKAGE"
+      ],
+      "oml_read": true
+    },
+    "filename": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        3
+      ],
+      "sample_values": [
+        "/SE/waf/upload_cache/aaron.zip",
+        "/config"
+      ],
+      "oml_read": true
+    },
+    "hiredate": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "host": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "192.168.104.92",
+        "",
+        "mhssbc.shmh.gov.cn"
+      ],
+      "oml_read": true
+    },
+    "http_args": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "-"
+      ],
+      "oml_read": true
+    },
+    "http_detail": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        7
+      ],
+      "sample_values": [
+        "Matched Data:  http://192.168.104.92/ecshop/?and 1=(select count(*) from master.dbo.sysobjects where xtype = 'x' and name = '...",
+        "Matched Data: found within RESPONSE_HEADERS:Server: Apache-Coyote/1.1"
+      ],
+      "oml_read": true
+    },
+    "http_method": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "GET",
+        "POST"
+      ],
+      "oml_read": true
+    },
+    "http_referer": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "http://192.168.104.92/ecshop/?and%201=(select%20count(*)%20from%20master.dbo.sysobjects%20where%20xtype%20=%20%27x%27%20and%2...",
+        "http://172.15.85.1/upload.html",
+        "-"
+      ],
+      "oml_read": true
+    },
+    "http_status": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "403",
+        "200",
+        "404"
+      ],
+      "oml_read": true
+    },
+    "http_useragent": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "Mozilla/5.0 (Windows NT 6.1; WOW64; rv:48.0) Gecko/20100101 Firefox/48.0",
+        "Mozilla/5.0 (X11; Ubuntu; Linux i686; rv:11.0) Gecko/20100101 Firefox/11.0",
+        "curl/7.29.0"
+      ],
+      "oml_read": true
+    },
+    "id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "sample_values": [
+        "ngtos"
+      ],
+      "oml_read": true
+    },
+    "index": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        8
+      ],
+      "sample_values": [
+        "204",
+        "2460"
+      ],
+      "oml_read": true
+    },
+    "ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "msg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        7
+      ],
+      "sample_values": [
+        "SQL SELECT Statement Anomaly Detection Alert",
+        "\\\"HTTP Response Header Information Leakage\\\""
+      ],
+      "oml_read": true
+    },
+    "op": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        8
+      ],
+      "sample_values": [
+        "deny"
+      ],
+      "oml_read": true
+    },
+    "policy_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "12"
+      ],
+      "oml_read": true
+    },
+    "pri": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "sample_values": [
+        "warning",
+        "emergent"
+      ],
+      "oml_read": true
+    },
+    "proto": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        8
+      ],
+      "sample_values": [
+        "17"
+      ],
+      "oml_read": true
+    },
+    "protocol": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "http",
+        "https"
+      ],
+      "oml_read": true
+    },
+    "real_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "recorder": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "waf_attack",
+        "virus",
+        "waf_tamper"
+      ],
+      "oml_read": true
+    },
+    "reqhdr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        7
+      ],
+      "sample_values": [
+        "-"
+      ],
+      "oml_read": true
+    },
+    "rsphdr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        7
+      ],
+      "sample_values": [
+        "-"
+      ],
+      "oml_read": true
+    },
+    "rule_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        7
+      ],
+      "sample_values": [
+        "1040020",
+        "1060002"
+      ],
+      "oml_read": true
+    },
+    "sdev": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        8
+      ],
+      "sample_values": [
+        "feth0"
+      ],
+      "oml_read": true
+    },
+    "server": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "test",
+        "pro1",
+        "志愿献血者俱乐部"
+      ],
+      "oml_read": true
+    },
+    "server_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "service": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "severity": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        7
+      ],
+      "sample_values": [
+        "High",
+        "Medium"
+      ],
+      "oml_read": true
+    },
+    "smac": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        8
+      ],
+      "sample_values": [
+        "fc:73:fb:c8:bf:ff",
+        "fc:2f:ef:46:e3:25"
+      ],
+      "oml_read": true
+    },
+    "sport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "64544",
+        "36285",
+        "51954"
+      ],
+      "oml_read": true
+    },
+    "src": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        8
+      ],
+      "sample_values": [
+        "192.168.198.204",
+        "0.0.0.0"
+      ],
+      "oml_read": true
+    },
+    "src_addr_list": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "2026-09-02T16:00:17",
+        "2026-09-02T18:45:28",
+        "2026-09-02T19:16:43"
+      ],
+      "oml_read": true
+    },
+    "total_bytes": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "total_packets": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "22"
+      ],
+      "oml_read": true
+    },
+    "type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "sample_values": [
+        "waf",
+        "pf"
+      ],
+      "oml_read": true
+    },
+    "unit": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "conns"
+      ],
+      "oml_read": true
+    },
+    "upstream": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "181"
+      ],
+      "oml_read": true
+    },
+    "url": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5,
+        7
+      ],
+      "sample_values": [
+        "/ecshop/data/brandlogo/1240803412367015368.gif",
+        "/upload_file.php",
+        "/login.action"
+      ],
+      "oml_read": true
+    },
+    "vendor": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "topsec"
+      ],
+      "oml_read": true
+    },
+    "version": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "sample_values": [
+        "2.1"
+      ],
+      "oml_read": true
+    },
+    "vsid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "zone_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "test"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "hiredate",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "vsid",
+        "client_ip",
+        "sport",
+        "server_ip",
+        "dport",
+        "protocol",
+        "server",
+        "host",
+        "url",
+        "http_args",
+        "http_method",
+        "http_useragent",
+        "http_status",
+        "http_referer",
+        "real_ip",
+        "severity",
+        "event_type",
+        "rule_id",
+        "action",
+        "action_data",
+        "msg",
+        "http_detail",
+        "reqhdr",
+        "rsphdr"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "hiredate",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "vsid",
+        "client_ip",
+        "sport",
+        "server_ip",
+        "dport",
+        "protocol",
+        "server",
+        "host",
+        "url",
+        "http_args",
+        "http_method",
+        "http_useragent",
+        "http_status",
+        "http_referer",
+        "real_ip",
+        "action",
+        "action_data",
+        "filename"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "hiredate",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "vsid",
+        "event",
+        "domain",
+        "ip",
+        "filename"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "hiredate",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "vsid",
+        "cur_time",
+        "policy_name",
+        "zone_name",
+        "attack_type",
+        "attack_status",
+        "cur_cfg_value",
+        "unit",
+        "service",
+        "src_addr_list",
+        "total_packets",
+        "total_bytes",
+        "defense_method",
+        "attack_packets",
+        "attack_bytes",
+        "action",
+        "attack_msgs"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "time",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "vsid",
+        "client_ip",
+        "sport",
+        "server_ip",
+        "dport",
+        "protocol",
+        "server",
+        "host",
+        "url",
+        "http_args",
+        "http_method",
+        "http_useragent",
+        "http_status",
+        "http_referer",
+        "real_ip",
+        "upstream",
+        "downstream"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "vendor",
+        "dev_type",
+        "dev_name",
+        "dev_id",
+        "dev_ip",
+        "time",
+        "index",
+        "recorder",
+        "src",
+        "dst",
+        "sport",
+        "dport",
+        "proto",
+        "smac",
+        "dmac",
+        "sdev",
+        "op"
+      ]
+    },
+    {
+      "line_no": 7,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "time",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "vsid",
+        "client_ip",
+        "sport",
+        "server_ip",
+        "dport",
+        "protocol",
+        "server",
+        "host",
+        "url",
+        "http_args",
+        "http_method",
+        "http_useragent",
+        "http_status",
+        "http_referer",
+        "real_ip",
+        "event_id",
+        "severity",
+        "event_type",
+        "rule_id",
+        "action",
+        "action_data",
+        "msg",
+        "http_detail",
+        "reqhdr",
+        "rsphdr"
+      ]
+    },
+    {
+      "line_no": 8,
+      "status": "OK",
+      "fields": [
+        "id",
+        "version",
+        "time",
+        "dev",
+        "pri",
+        "type",
+        "recorder",
+        "index",
+        "vsid",
+        "src",
+        "dst",
+        "sport",
+        "dport",
+        "proto",
+        "smac",
+        "dmac",
+        "sdev",
+        "op"
+      ]
+    }
+  ]
+}

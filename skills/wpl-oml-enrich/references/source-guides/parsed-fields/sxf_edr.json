@@ -1,0 +1,5013 @@
+{
+  "package": "sxf_edr",
+  "wpl": "models/wpl/sxf_edr/parse.wpl",
+  "sample": "data/in_dat/sxf_edr/gen.dat",
+  "sample_sha256": "271f0a6a1e37c008a17254949a1381b6a6b8c2b58b9bfed24d624f5d55f773cd",
+  "input_count": 18,
+  "parse_ok": 18,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "cs_attack_alert_log/adv_threat_log": [
+      "alert_describe",
+      "alert_id",
+      "alert_level",
+      "current_process",
+      "details",
+      "found_time",
+      "host_name",
+      "iplist",
+      "parent_process",
+      "risk_type"
+    ],
+    "cs_attack_alert_log/anti_bfa": [
+      "_id",
+      "att_src",
+      "att_times",
+      "current_process",
+      "details",
+      "event_type",
+      "found_time",
+      "host_name",
+      "iplist",
+      "parent_process",
+      "serv_type",
+      "state",
+      "user"
+    ],
+    "cs_attack_alert_log/botnet": [
+      "_id",
+      "current_process",
+      "details",
+      "domain_name",
+      "event_risk_level",
+      "found_time",
+      "host_name",
+      "iplist",
+      "parent_process"
+    ],
+    "cs_attack_alert_log/nofile_attack": [
+      "_id",
+      "event_type",
+      "found_time",
+      "host_name",
+      "iplist",
+      "state",
+      "threat_name",
+      "threat_process",
+      "threat_process_params"
+    ],
+    "cs_attack_alert_log/webshell": [
+      "_id",
+      "event_type",
+      "file_md5",
+      "file_path",
+      "file_size",
+      "found_time",
+      "host_name",
+      "iplist",
+      "state",
+      "threat_file"
+    ],
+    "ignore": [],
+    "sip_atk_alarm_log": [
+      "alert_id",
+      "analyze_suggest",
+      "asset_direction",
+      "attack_asset_id",
+      "attack_branch_id",
+      "attack_branch_name",
+      "attack_classify1_id",
+      "attack_classify1_id_name",
+      "attack_classify_id",
+      "attack_country",
+      "attack_direction",
+      "attack_ip",
+      "attack_port",
+      "attack_province",
+      "attack_state",
+      "attack_type",
+      "attack_type_name",
+      "brief",
+      "count",
+      "created_at",
+      "damage",
+      "dev_id",
+      "dev_name_ori",
+      "emergency",
+      "engine",
+      "event_desc",
+      "event_evidence",
+      "first_time",
+      "hash_id",
+      "hole_ids",
+      "invasion_stage",
+      "ioc",
+      "is_read",
+      "is_white",
+      "last_time",
+      "linkage_status",
+      "log_ids",
+      "mining_stage",
+      "misreport",
+      "module_type",
+      "module_type_name",
+      "multi_deal_status",
+      "net_action",
+      "principle",
+      "record_date",
+      "relation",
+      "reliability",
+      "status_code",
+      "sub_attack_type",
+      "sub_attack_type_name",
+      "suffer_asset_id",
+      "suffer_branch_id",
+      "suffer_branch_name",
+      "suffer_classify1_id",
+      "suffer_classify1_id_name",
+      "suffer_classify_id",
+      "suffer_country",
+      "suffer_ip",
+      "suffer_port",
+      "suffer_province",
+      "suggest",
+      "tags",
+      "updated_at",
+      "url",
+      "x_forwarded_for"
+    ],
+    "sip_atk_alarm_log_v2": [
+      "alert_id",
+      "analyze_suggest",
+      "asset_direction",
+      "attack_asset_id",
+      "attack_branch_id",
+      "attack_branch_name",
+      "attack_classify1_id",
+      "attack_classify1_id_name",
+      "attack_classify_id",
+      "attack_country",
+      "attack_direction",
+      "attack_ip",
+      "attack_port",
+      "attack_province",
+      "attack_state",
+      "attack_type",
+      "attack_type_name",
+      "brief",
+      "count",
+      "created_at",
+      "damage",
+      "dev_id",
+      "dev_name_ori",
+      "emergency",
+      "engine",
+      "event_desc",
+      "event_evidence",
+      "first_time",
+      "hash_id",
+      "hole_ids",
+      "invasion_stage",
+      "ioc",
+      "is_read",
+      "is_white",
+      "last_time",
+      "linkage_status",
+      "log_ids",
+      "mining_stage",
+      "misreport",
+      "module_type",
+      "module_type_name",
+      "multi_deal_status",
+      "net_action",
+      "principle",
+      "record_date",
+      "relation",
+      "reliability",
+      "status_code",
+      "sub_attack_type",
+      "sub_attack_type_name",
+      "suffer_asset_id",
+      "suffer_branch_id",
+      "suffer_branch_name",
+      "suffer_classify1_id",
+      "suffer_classify1_id_name",
+      "suffer_classify_id",
+      "suffer_country",
+      "suffer_ip",
+      "suffer_port",
+      "suffer_province",
+      "suggest",
+      "tags",
+      "updated_at",
+      "url",
+      "x_forwarded_for"
+    ],
+    "sip_sec_event_log": [
+      "alert_ids",
+      "attack_state",
+      "branchId",
+      "branch_name",
+      "brief",
+      "classify1_id",
+      "classify_id",
+      "count",
+      "data_collection_time",
+      "dealStatus",
+      "detectEngine",
+      "dst_branch_id",
+      "dst_branch_name",
+      "dst_host",
+      "dst_ip",
+      "dst_mac_addr",
+      "dst_port",
+      "email_from",
+      "email_to",
+      "emergency",
+      "eventKey",
+      "eventType",
+      "event_content",
+      "event_evidence",
+      "hostName",
+      "hostRisk",
+      "ip",
+      "log_time",
+      "module_name",
+      "msg_sub_type",
+      "msg_type",
+      "multi_deal_status",
+      "principle",
+      "recordDate",
+      "role",
+      "ruleId",
+      "scan_count",
+      "server_sensative_directory",
+      "session_token",
+      "solution",
+      "src_branch_id",
+      "src_branch_name",
+      "src_host",
+      "src_ip",
+      "src_mac_addr",
+      "src_port",
+      "stage",
+      "sub_attack_name",
+      "sub_attack_type",
+      "sub_attack_type_name",
+      "suspect_level",
+      "tag",
+      "threat_level",
+      "url"
+    ],
+    "sip_sec_event_log_v2": [
+      "alert_ids",
+      "attack_state",
+      "branchId",
+      "branch_name",
+      "brief",
+      "classify1_id",
+      "classify_id",
+      "count",
+      "data_collection_time",
+      "dealStatus",
+      "detectEngine",
+      "dst_branch_id",
+      "dst_branch_name",
+      "dst_host",
+      "dst_ip",
+      "dst_mac_addr",
+      "dst_port",
+      "email_from",
+      "email_to",
+      "emergency",
+      "eventKey",
+      "eventType",
+      "event_content",
+      "event_evidence",
+      "hostName",
+      "hostRisk",
+      "ip",
+      "log_time",
+      "module_name",
+      "msg_sub_type",
+      "msg_type",
+      "multi_deal_status",
+      "principle",
+      "recordDate",
+      "role",
+      "ruleId",
+      "scan_count",
+      "server_sensative_directory",
+      "session_token",
+      "solution",
+      "src_branch_id",
+      "src_branch_name",
+      "src_host",
+      "src_ip",
+      "src_mac_addr",
+      "src_port",
+      "stage",
+      "sub_attack_name",
+      "sub_attack_type",
+      "sub_attack_type_name",
+      "suspect_level",
+      "tag",
+      "threat_level",
+      "url"
+    ],
+    "virus_event": [
+      "_id",
+      "agent_id",
+      "file_md5",
+      "file_path",
+      "file_size",
+      "found_time",
+      "host_name",
+      "iplist",
+      "risk_level",
+      "state",
+      "virus_name",
+      "virus_type"
+    ]
+  },
+  "fields": {
+    "_": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "FAKERTJLAT000287C1AECED5B15016763388204",
+        "FAKERTJLAT000287C1AECED5B15016763402140",
+        "6C941E33DDA773F19AEF2F21203863542E053D94"
+      ],
+      "oml_read": true
+    },
+    "_id/$oid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "63ea5df9e1382371fa79559f"
+      ],
+      "oml_read": false
+    },
+    "access_ip": {
+      "runtime_types": [
+        "ip"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": false
+    },
+    "access_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sample_values": [
+        "2026-09-02T04:04:09",
+        "2026-09-02T04:48:10",
+        "2026-09-02T04:29:11"
+      ],
+      "oml_read": true
+    },
+    "agent_id": {
+      "runtime_types": [
+        "chars",
+        "ignore"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "2684023760",
+        "3815169755",
+        "3358992609"
+      ],
+      "oml_read": true
+    },
+    "alert_describe": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "访问 lemonduck 挖矿的通信域名"
+      ],
+      "oml_read": true
+    },
+    "alert_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "94882787-9505-49d4-9024-20DC93AF579B",
+        "2141000061",
+        "217980004"
+      ],
+      "oml_read": true
+    },
+    "alert_ids[0]": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "217900011",
+        "217900001",
+        "217743007"
+      ],
+      "oml_read": false
+    },
+    "alert_level": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "4"
+      ],
+      "oml_read": true
+    },
+    "analyze_suggest": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "1.通过深信服威胁情报中心（https://sec.sangfor.com.cn/analysis-platform）查看情报详情。\\\\2.如已部署深信服终端安全产品（深信服>终端安全 EDR），推荐配置联动功能，EDR 产品病毒检测日志可上报到 SIP 平台进行处置响应，并可对终端下发联动扫描，https://edr.sangfor.com.cn/#/i…",
+        "",
+        "1. 查看数据包URL是否有明显的“..\\\\”字符串，排查是否为正常业务请求，如果存在非用户正常业务则为正报。"
+      ],
+      "oml_read": true
+    },
+    "asset_direction": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "asset_id": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "5"
+      ],
+      "oml_read": false
+    },
+    "att_src": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "10.99.0.4"
+      ],
+      "oml_read": true
+    },
+    "att_times": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "110"
+      ],
+      "oml_read": true
+    },
+    "attachment": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "attack_asset_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "attack_branch_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "attack_branch_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "attack_classify1_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0",
+        "5"
+      ],
+      "oml_read": true
+    },
+    "attack_classify1_id_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sample_values": [
+        "未知"
+      ],
+      "oml_read": true
+    },
+    "attack_classify_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0",
+        "50000"
+      ],
+      "oml_read": true
+    },
+    "attack_count": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "0",
+        ""
+      ],
+      "oml_read": false
+    },
+    "attack_country": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "未知",
+        "中国"
+      ],
+      "oml_read": true
+    },
+    "attack_direction": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "2",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "attack_ip": {
+      "runtime_types": [
+        "ip"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "attack_port": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0",
+        "43210"
+      ],
+      "oml_read": true
+    },
+    "attack_province": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "未知",
+        "山西省",
+        "河北省"
+      ],
+      "oml_read": true
+    },
+    "attack_state": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "3",
+        "0",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "attack_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "attack_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "2",
+        "3"
+      ],
+      "oml_read": true
+    },
+    "attack_type_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "账号爆破",
+        "网站扫描",
+        "爬虫工具"
+      ],
+      "oml_read": true
+    },
+    "attck_msg[0]/attck_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "TA0011.T1071.004"
+      ],
+      "oml_read": false
+    },
+    "attck_msg[0]/count": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": false
+    },
+    "branchId": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "17",
+        "2",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "branch_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "Asset1",
+        "DMZ区",
+        "内网IP范围"
+      ],
+      "oml_read": true
+    },
+    "brief": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "自定义威胁情报",
+        "主机访问了 Petya 勒索病毒通信域名",
+        "快速网站扫描探测"
+      ],
+      "oml_read": true
+    },
+    "chars": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "classify1_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "",
+        "1",
+        "2"
+      ],
+      "oml_read": true
+    },
+    "classify_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "",
+        "11300",
+        "10000"
+      ],
+      "oml_read": true
+    },
+    "count": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "1001",
+        "1",
+        "2"
+      ],
+      "oml_read": true
+    },
+    "create_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "1788333072"
+      ],
+      "oml_read": false
+    },
+    "created_at": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "1788315099",
+        "1788316746",
+        "1788281581"
+      ],
+      "oml_read": true
+    },
+    "current_process": {
+      "runtime_types": [
+        "{'array': 'obj'}"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "[{\"meta\":\"obj\",\"name\":\"obj\",\"value\":{\"Obj\":{\"ctime\":{\"meta\":\"digit\",\"name\":\"ctime\",\"value\":{\"Digit\":1788314614}},\"desc\":{\"meta\":\"chars\",\"name\":\"desc\",\"value\":{\"Chars\":\"\"}},\"md5\":{…"
+      ],
+      "oml_read": true
+    },
+    "damage": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "",
+        "攻击者可以利用扫描工具获取网站敏感信息以及安全漏洞。",
+        "攻击者在浏览器的请求连接中添加额外的 ../ , ..\\\\ 或者编码字符(如UTF-7或者Unicode字符)，可以访问到服务器上网站目录之外的目录"
+      ],
+      "oml_read": true
+    },
+    "data_collection_size": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "data_collection_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "dealStatus": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "",
+        "1",
+        "0"
+      ],
+      "oml_read": true
+    },
+    "detail[0]/att_times": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "103"
+      ],
+      "oml_read": false
+    },
+    "detail[0]/duration": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1380"
+      ],
+      "oml_read": false
+    },
+    "detail[0]/found_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1788313223"
+      ],
+      "oml_read": false
+    },
+    "detail[0]/freeze_user_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "30"
+      ],
+      "oml_read": false
+    },
+    "detail[0]/serv_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "SSH"
+      ],
+      "oml_read": false
+    },
+    "detail[0]/succ_freeze": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": false
+    },
+    "detail[0]/user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "faker_tjl"
+      ],
+      "oml_read": false
+    },
+    "detail[1]/att_times": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "102"
+      ],
+      "oml_read": false
+    },
+    "detail[1]/duration": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1380"
+      ],
+      "oml_read": false
+    },
+    "detail[1]/found_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1788313222"
+      ],
+      "oml_read": false
+    },
+    "detail[1]/freeze_user_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "30"
+      ],
+      "oml_read": false
+    },
+    "detail[1]/serv_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "SSH"
+      ],
+      "oml_read": false
+    },
+    "detail[1]/succ_freeze": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": false
+    },
+    "detail[1]/user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "faker_tjl"
+      ],
+      "oml_read": false
+    },
+    "detail[2]/att_times": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "101"
+      ],
+      "oml_read": false
+    },
+    "detail[2]/duration": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1380"
+      ],
+      "oml_read": false
+    },
+    "detail[2]/found_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1788313221"
+      ],
+      "oml_read": false
+    },
+    "detail[2]/freeze_user_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "30"
+      ],
+      "oml_read": false
+    },
+    "detail[2]/serv_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "SSH"
+      ],
+      "oml_read": false
+    },
+    "detail[2]/succ_freeze": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": false
+    },
+    "detail[2]/user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "faker_tjl"
+      ],
+      "oml_read": false
+    },
+    "detail[3]/att_times": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "100"
+      ],
+      "oml_read": false
+    },
+    "detail[3]/duration": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1380"
+      ],
+      "oml_read": false
+    },
+    "detail[3]/found_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1788313220"
+      ],
+      "oml_read": false
+    },
+    "detail[3]/freeze_user_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "30"
+      ],
+      "oml_read": false
+    },
+    "detail[3]/serv_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "SSH"
+      ],
+      "oml_read": false
+    },
+    "detail[3]/succ_freeze": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": false
+    },
+    "detail[3]/user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "faker_tjl"
+      ],
+      "oml_read": false
+    },
+    "details": {
+      "runtime_types": [
+        "{'array': 'obj'}"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "[{\"meta\":\"obj\",\"name\":\"obj\",\"value\":{\"Obj\":{\"action_time\":{\"meta\":\"digit\",\"name\":\"action_time\",\"value\":{\"Digit\":1788279003062}},\"alert_id\":{\"meta\":\"chars\",\"name\":\"alert_id\",\"value…"
+      ],
+      "oml_read": true
+    },
+    "detectEngine": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "安全日志分析引擎",
+        "攻击行为分析引擎"
+      ],
+      "oml_read": true
+    },
+    "detect_engine": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "dev_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "1740D4E7",
+        "74071984",
+        "93CD46E3"
+      ],
+      "oml_read": true
+    },
+    "dev_name_ori": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "感知平台数据构造平台(10.222.2.122)",
+        "SANGFOR STA(10.100.10.9)",
+        "数据区AF(10.100.10.103)"
+      ],
+      "oml_read": true
+    },
+    "directory_browsing": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "domain_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "faker.tjl.16763402140.com",
+        ""
+      ],
+      "oml_read": true
+    },
+    "downstream_traffic": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "dst_branch_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "0",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "dst_branch_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "Internet",
+        "内网IP范围"
+      ],
+      "oml_read": true
+    },
+    "dst_host": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "dst_ip": {
+      "runtime_types": [
+        "ip"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "dst_mac_addr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "dst_port": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "0",
+        ""
+      ],
+      "oml_read": true
+    },
+    "email_from": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "email_to": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "emergency": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "important",
+        "emergent",
+        "normal"
+      ],
+      "oml_read": true
+    },
+    "endpoint": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "engine": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "自定义威胁情报库",
+        "侦察检测模型库",
+        "攻击利用检测模型库"
+      ],
+      "oml_read": true
+    },
+    "eventKey": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "117830036",
+        "117900011",
+        "117900001"
+      ],
+      "oml_read": true
+    },
+    "eventType": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "1",
+        "0"
+      ],
+      "oml_read": true
+    },
+    "event_content": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "主机访问了 Petya 勒索病毒通信域名",
+        "中威胁病毒文件（aES-EDR）",
+        "高威胁病毒文件（aES-EDR）"
+      ],
+      "oml_read": true
+    },
+    "event_desc": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "命中自定义威胁情报指标",
+        "爬虫BaiduSpider扫描",
+        "YisouSpider网站恶意爬虫"
+      ],
+      "oml_read": true
+    },
+    "event_evidence": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "具体情报: www.61house.com 解析 IP: - 情报标签: [u'\\\\u81ea\\\\u5b9a\\\\u4e49-Telnet\\\\u8d26\\\\u53f7\\\\u7206\\\\u7834']",
+        "",
+        "url路径: www.hniu.cn/system/resource/code/news/click/dynclicks.jsp?clickid=3475&owner=1560488765&clicktype=wbnews 状态码: 0 请求头: GET /system/resource/code/news/click/dynclicks.jsp?clic…"
+      ],
+      "oml_read": true
+    },
+    "event_risk_level": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "event_risk_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "勒索病毒"
+      ],
+      "oml_read": false
+    },
+    "event_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        5,
+        6
+      ],
+      "sample_values": [
+        "暴力破解",
+        "WebShell",
+        "Powershell执行"
+      ],
+      "oml_read": true
+    },
+    "file_count": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "5"
+      ],
+      "oml_read": false
+    },
+    "file_ctime": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "file_md5": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "7e5432f32a3b6f25666e0cc9acff00bf",
+        "4e23253a63fd146399ac1bf79102e807"
+      ],
+      "oml_read": true
+    },
+    "file_path": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4,
+        5
+      ],
+      "sample_values": [
+        "c:\\\\users\\\\administrator\\\\desktop\\\\domaintool\\\\x64\\\\childproc\\\\test_le9mwv.exe",
+        "c:\\\\users\\\\fc\\\\desktop\\\\tr-shopbot\\\\7e5432f32a3b6f25666e0cc9acff00bf",
+        "c:\\\\wamp\\\\www\\\\0dcbe4048a94e115fab3ee73722b2322.php"
+      ],
+      "oml_read": true
+    },
+    "file_size": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "29760"
+      ],
+      "oml_read": true
+    },
+    "file_type": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "find_type": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        5,
+        6
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "firstTime": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "1788331409",
+        "1788307700",
+        "1788292341"
+      ],
+      "oml_read": false
+    },
+    "first_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "2026-09-02T02:11:29",
+        "2026-09-02T02:38:39",
+        "2026-09-02T07:30:01"
+      ],
+      "oml_read": true
+    },
+    "found_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "2026-09-02T01:40:20",
+        "2026-09-01T16:10:03.062",
+        "2026-09-02T02:03:34"
+      ],
+      "oml_read": true
+    },
+    "hash_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "81b896841bbefd342beb3706ae0d0a14",
+        "7734be75e51244f5ba2388099ed40bca",
+        "b64173f3c738990ec88d919e6d2b0e86"
+      ],
+      "oml_read": true
+    },
+    "hole_ids": {
+      "runtime_types": [
+        "{'array': 'digit'}"
+      ],
+      "observed_records": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "sample_values": [
+        "[{\"meta\":\"digit\",\"name\":\"hole_ids\",\"value\":{\"Digit\":13100589}}]",
+        "[{\"meta\":\"digit\",\"name\":\"hole_ids\",\"value\":{\"Digit\":13100556}}]",
+        "[{\"meta\":\"digit\",\"name\":\"hole_ids\",\"value\":{\"Digit\":13050044}},{\"meta\":\"digit\",\"name\":\"hole_ids\",\"value\":{\"Digit\":13050045}},{\"meta\":\"digit\",\"name\":\"hole_ids\",\"value\":{\"Digit\":130…"
+      ],
+      "oml_read": true
+    },
+    "hole_ids[0]": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        8,
+        18
+      ],
+      "sample_values": [
+        "141000061",
+        "13050044"
+      ],
+      "oml_read": false
+    },
+    "hostName": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "",
+        "localhost.localdomain",
+        "WIN-9AGA2I0JI9N"
+      ],
+      "oml_read": true
+    },
+    "hostRisk": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "1.1.1.1(Asset1)",
+        "172.17.8.2(DMZ区)",
+        "10.26.1.230(内网IP范围)"
+      ],
+      "oml_read": true
+    },
+    "host_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "sangfor",
+        "WIN-VKGJD337IDL",
+        "DESKTOP-ARRA948"
+      ],
+      "oml_read": true
+    },
+    "invasion_stage": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "6",
+        "3",
+        "2"
+      ],
+      "oml_read": true
+    },
+    "ioc": {
+      "runtime_types": [
+        "{'array': 'auto'}",
+        "{'array': 'chars'}"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "[{\"meta\":\"chars\",\"name\":\"ioc\",\"value\":{\"Chars\":\"www.61house.com\"}}]",
+        "[]"
+      ],
+      "oml_read": true
+    },
+    "ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "iplist": {
+      "runtime_types": [
+        "chars",
+        "ip"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "is_read": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "is_white": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "last_access_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1788348765"
+      ],
+      "oml_read": false
+    },
+    "last_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "1788315089",
+        "1788332140",
+        "1788332490"
+      ],
+      "oml_read": true
+    },
+    "linkage_status": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "log_ids[0]": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "8407928572688269324",
+        "6252140443322351808",
+        "6252163938806726848"
+      ],
+      "oml_read": false
+    },
+    "log_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "2026-09-02T06:43:29",
+        "2026-09-02T00:54:07",
+        "2026-09-02T00:54:06"
+      ],
+      "oml_read": true
+    },
+    "match_pros[0]": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "powershell.exe"
+      ],
+      "oml_read": false
+    },
+    "mining_stage": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "misreport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "module_file[0]/ctime": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1788314614"
+      ],
+      "oml_read": false
+    },
+    "module_file[0]/desc": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "module_file[0]/md5": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "a7e3841e2be78e876ece1cc7959d810b"
+      ],
+      "oml_read": false
+    },
+    "module_file[0]/path": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "c:\\\\users\\\\administrator\\\\desktop\\\\domaintool\\\\x64\\\\dll\\\\pcre2-8.dll"
+      ],
+      "oml_read": false
+    },
+    "module_file[0]/sign": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "Sangfor Technologies Inc."
+      ],
+      "oml_read": false
+    },
+    "module_file[0]/size": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "430848"
+      ],
+      "oml_read": false
+    },
+    "module_file[0]/state": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": false
+    },
+    "module_file[0]/type": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": false
+    },
+    "module_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "感染恶意文件",
+        "感染病毒",
+        "脆弱性风险"
+      ],
+      "oml_read": true
+    },
+    "module_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "204",
+        "201",
+        "208"
+      ],
+      "oml_read": true
+    },
+    "module_type_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "账号攻击",
+        "服务探测",
+        "黑客工具"
+      ],
+      "oml_read": true
+    },
+    "msg_count": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "msg_sub_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "4",
+        "12"
+      ],
+      "oml_read": true
+    },
+    "msg_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "209",
+        "94"
+      ],
+      "oml_read": true
+    },
+    "multi_deal_status": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0",
+        "30"
+      ],
+      "oml_read": true
+    },
+    "net_action": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "0",
+        "1",
+        "2"
+      ],
+      "oml_read": true
+    },
+    "parent_process": {
+      "runtime_types": [
+        "{'array': 'obj'}"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "[{\"meta\":\"obj\",\"name\":\"obj\",\"value\":{\"Obj\":{\"ctime\":{\"meta\":\"digit\",\"name\":\"ctime\",\"value\":{\"Digit\":1788314614}},\"desc\":{\"meta\":\"chars\",\"name\":\"desc\",\"value\":{\"Chars\":\"\"}},\"md5\":{…"
+      ],
+      "oml_read": true
+    },
+    "password_autofill": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "phishing_link": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "pri": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "principle": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "",
+        "Petya 勒索病毒釆用（CVE-2017-0199) RTF 漏洞进行钓鱼攻击，通过 EternalBlue（永恒之蓝）和 EternalRomance（永恒浪漫）漏洞横向传播，用户一旦感染，病毒会修改系统的 MBR 引导扇区，当电脑重启时，病毒代码会在 Windows 操作系统之前接管电脑，执行加密等恶意操作。当加密完成后，病毒要求受害者支付价值 30…",
+        "恶意扫描工具可以通过内置字典探测网站目录结构，发现网站安全漏洞。"
+      ],
+      "oml_read": true
+    },
+    "recordDate": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "20260902"
+      ],
+      "oml_read": true
+    },
+    "record_date": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "20260902"
+      ],
+      "oml_read": true
+    },
+    "relation": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13
+      ],
+      "sample_values": [
+        "{\\\"cond\\\":{\\\"hole_id\\\":\\\"${hole_ids}\\\",\\\"src_asset_id\\\":\\\"${suffer_asset_id}\\\"},\\\"from\\\":\\\"ngfw.security\\\",\\\"type\\\":\\\"es\\\"}",
+        "{\\\"cond\\\":{\\\"attack_state\\\":\\\"${attack_state}\\\",\\\"attack_type\\\":\\\"${attack_type}\\\",\\\"dst_asset_id\\\":\\\"${suffer_asset_id}\\\",\\\"hole_id\\\":\\\"${hole_ids}\\\",\\\"module_type\\\":\\\"${module_t…"
+      ],
+      "oml_read": true
+    },
+    "reliability": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "3",
+        "2"
+      ],
+      "oml_read": true
+    },
+    "risk_level": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "risk_type": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": true
+    },
+    "role": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "2",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "rsp_email": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "ruleId": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "117830036",
+        "117900011",
+        "117900001"
+      ],
+      "oml_read": true
+    },
+    "save_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "1788364665000"
+      ],
+      "oml_read": false
+    },
+    "scan_count": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "0",
+        ""
+      ],
+      "oml_read": true
+    },
+    "scan_eng": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "scan_success": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "scan_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "serv_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "SSH"
+      ],
+      "oml_read": true
+    },
+    "server_sensative_directory": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "session_token": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "solution": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "1、确认该主机是否为 DNS 服务器或域控服务器（DNS 代理），如果是请将该主机 IP 添加到失陷主机白名单即可；2、推荐使用深信服 EDR 专杀工具进行病毒查杀：<a href=\\\"http://edr.sangfor.com.cn/tool/SfabAntiBot.zip\\\"target=\\\"_blank\\\">http://edr.sangfor.c…",
+        "1、可联动aES-EDR设备对主机存在的病毒文件进行处置，aES-EDR会将威胁文件进行隔离（备份到隔离区，并将本地文件删除）",
+        "1.建议修改成字母、数字、特殊字符间两者或三者组合且长度大于8位的密码。"
+      ],
+      "oml_read": true
+    },
+    "src_branch_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "2",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "src_branch_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "DMZ区",
+        "内网IP范围"
+      ],
+      "oml_read": true
+    },
+    "src_host": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "src_ip": {
+      "runtime_types": [
+        "ip"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "src_mac_addr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "src_port": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "0",
+        ""
+      ],
+      "oml_read": true
+    },
+    "stage": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "4",
+        "6",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "state": {
+      "runtime_types": [
+        "chars",
+        "digit"
+      ],
+      "observed_records": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "未处理",
+        "11",
+        "已处理"
+      ],
+      "oml_read": true
+    },
+    "status_code": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        13
+      ],
+      "sample_values": [
+        "404"
+      ],
+      "oml_read": true
+    },
+    "sub_attack_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "勒索",
+        "普通病毒",
+        "弱口令"
+      ],
+      "oml_read": true
+    },
+    "sub_attack_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "1",
+        "0",
+        "7"
+      ],
+      "oml_read": true
+    },
+    "sub_attack_type_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "口令暴力破解",
+        "",
+        "普通病毒"
+      ],
+      "oml_read": true
+    },
+    "suffer_asset_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "5",
+        "119"
+      ],
+      "oml_read": true
+    },
+    "suffer_branch_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "16",
+        "2"
+      ],
+      "oml_read": true
+    },
+    "suffer_branch_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "Asset1",
+        "DMZ区"
+      ],
+      "oml_read": true
+    },
+    "suffer_classify1_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "suffer_classify1_id_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "服务器"
+      ],
+      "oml_read": true
+    },
+    "suffer_classify_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "10000",
+        "11300"
+      ],
+      "oml_read": true
+    },
+    "suffer_country": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "未知",
+        "中国"
+      ],
+      "oml_read": true
+    },
+    "suffer_ip": {
+      "runtime_types": [
+        "ip"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "suffer_port": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "58669",
+        "8008",
+        "8080"
+      ],
+      "oml_read": true
+    },
+    "suffer_province": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "未知",
+        "上海市"
+      ],
+      "oml_read": true
+    },
+    "suggest": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "1、确认该主机是否是正常业务需要，如果是，将该主机 IP 添加到全局白名单即可；\\\\2、确认该行为是否内部同事人为操作，如果是，根据组织内部规章制度进行处理；\\\\3、排除以上两种情况，则该主机可能已被黑客控制沦为肉鸡，可参考以下方法处理：\\\\（1）不要打开来自未知或未经证明的发件人的电子邮件，不要运行邮件中的附件文件；\\\\（2）不要点击电子邮件中的不明链接…",
+        "1. 升级业务系统版本至最新版本。\\\\n\\\\n2. 使用下一代防火墙新建一条安全防护策略，启用Web应用防护功能",
+        "1. 请修改应用程序代码，勿在网页请求参数中传递目录访问标识符。\\\\n\\\\n2. 使用下一代防火墙新建一条安全防护策略，启用Web应用防护功能。"
+      ],
+      "oml_read": true
+    },
+    "suspect_level": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "2",
+        "3"
+      ],
+      "oml_read": true
+    },
+    "symbol": {
+      "runtime_types": [
+        "symbol"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "anti_bfa",
+        "adv_threat_log",
+        "botnet"
+      ],
+      "oml_read": false
+    },
+    "tag": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "中威胁病毒文件（aES-EDR）",
+        "高威胁病毒文件（aES-EDR）",
+        "Web弱口令"
+      ],
+      "oml_read": true
+    },
+    "tag[0]": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "Petya"
+      ],
+      "oml_read": false
+    },
+    "tag[1]": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "勒索病毒"
+      ],
+      "oml_read": false
+    },
+    "tags": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "命中自定义威胁情报指标",
+        "爬虫BaiduSpider扫描",
+        "YisouSpider网站恶意爬虫"
+      ],
+      "oml_read": true
+    },
+    "tampered_url": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "threat_define": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "sample_values": [
+        "68",
+        "36"
+      ],
+      "oml_read": false
+    },
+    "threat_file": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "Suspicious.Win32.Save.a",
+        "faker.tjl.Backdoor.PHP"
+      ],
+      "oml_read": true
+    },
+    "threat_level": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "3",
+        "2"
+      ],
+      "oml_read": true
+    },
+    "threat_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "powershell脚本执行"
+      ],
+      "oml_read": true
+    },
+    "threat_process": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "c:\\\\windows\\\\system32\\\\windowspowershell\\\\v1.0\\\\powershell.exe"
+      ],
+      "oml_read": true
+    },
+    "threat_process_params": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "powershell.exe -ExecutionPolicy Restricted -Command  $Res = 0; $Infs = Get-Item -Path ($env:WinDir + '\\\\inf\\\\*.inf'); foreach ($Inf in $Infs) { $Data = Get-Content $Inf.FullName; …"
+      ],
+      "oml_read": true
+    },
+    "time": {
+      "runtime_types": [
+        "digit",
+        "ignore",
+        "time"
+      ],
+      "observed_records": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        18
+      ],
+      "sample_values": [
+        "1788313220",
+        "1788314614",
+        "1788335066"
+      ],
+      "oml_read": true
+    },
+    "time2": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        8,
+        18
+      ],
+      "sample_values": [
+        "2026-09-02T10:12:15",
+        "2026-09-02T09:10:00"
+      ],
+      "oml_read": false
+    },
+    "unhandle_file_count": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "5"
+      ],
+      "oml_read": false
+    },
+    "update_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "2026-09-02T15:00:49",
+        "2026-09-02T15:07:10",
+        "2026-09-02T09:12:07"
+      ],
+      "oml_read": true
+    },
+    "updated_at": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        18
+      ],
+      "sample_values": [
+        "1788315099",
+        "1788332163",
+        "1788332521"
+      ],
+      "oml_read": true
+    },
+    "upstream_traffic": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "url": {
+      "runtime_types": [
+        "chars",
+        "{'array': 'chars'}"
+      ],
+      "observed_records": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        "",
+        "[{\"meta\":\"chars\",\"name\":\"url\",\"value\":{\"Chars\":\"www.hniu.cn/system/resource/code/news/click/dynclicks.jsp?clickid=3475&owner=1560488765&clicktype=wbnews\"}},{\"meta\":\"chars\",\"name\":…",
+        "[{\"meta\":\"chars\",\"name\":\"url\",\"value\":{\"Chars\":\"hniu.cn/system/resource/code/news/click/dynclicks.jsp?clickid=8501&owner=1560488765&clicktype=wbnews\"}},{\"meta\":\"chars\",\"name\":\"url…"
+      ],
+      "oml_read": true
+    },
+    "url[0]": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        18
+      ],
+      "sample_values": [
+        "http://10.0.0.20/../../etc/passwd"
+      ],
+      "oml_read": false
+    },
+    "user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "faker_tjl"
+      ],
+      "oml_read": true
+    },
+    "virus_db_version": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "virus_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "Suspicious.Win32.Save.a"
+      ],
+      "oml_read": true
+    },
+    "virus_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "木马病毒"
+      ],
+      "oml_read": true
+    },
+    "vulnerability_description": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "vulnerability_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9,
+        14,
+        15,
+        16,
+        17
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": false
+    },
+    "x_forwarded_for": {
+      "runtime_types": [
+        "{'array': 'chars'}"
+      ],
+      "observed_records": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "sample_values": [
+        "[{\"meta\":\"chars\",\"name\":\"x_forwarded_for\",\"value\":{\"Chars\":\"11.0.27.5\"}},{\"meta\":\"chars\",\"name\":\"x_forwarded_for\",\"value\":{\"Chars\":\"11.0.27.5\"}},{\"meta\":\"chars\",\"name\":\"x_forwarde…",
+        "[{\"meta\":\"chars\",\"name\":\"x_forwarded_for\",\"value\":{\"Chars\":\"11.0.27.5\"}}]"
+      ],
+      "oml_read": true
+    },
+    "x_forwarded_for[0]": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        18
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": false
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "symbol",
+        "_",
+        "chars",
+        "_id",
+        "agent_id",
+        "att_src",
+        "att_times",
+        "detail[0]/att_times",
+        "detail[0]/duration",
+        "detail[0]/found_time",
+        "detail[0]/freeze_user_time",
+        "detail[0]/serv_type",
+        "detail[0]/succ_freeze",
+        "detail[0]/user",
+        "detail[1]/att_times",
+        "detail[1]/duration",
+        "detail[1]/found_time",
+        "detail[1]/freeze_user_time",
+        "detail[1]/serv_type",
+        "detail[1]/succ_freeze",
+        "detail[1]/user",
+        "detail[2]/att_times",
+        "detail[2]/duration",
+        "detail[2]/found_time",
+        "detail[2]/freeze_user_time",
+        "detail[2]/serv_type",
+        "detail[2]/succ_freeze",
+        "detail[2]/user",
+        "detail[3]/att_times",
+        "detail[3]/duration",
+        "detail[3]/found_time",
+        "detail[3]/freeze_user_time",
+        "detail[3]/serv_type",
+        "detail[3]/succ_freeze",
+        "detail[3]/user",
+        "event_type",
+        "found_time",
+        "host_name",
+        "iplist",
+        "serv_type",
+        "state",
+        "time",
+        "user",
+        "_"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "symbol",
+        "_",
+        "chars",
+        "_id/$oid",
+        "agent_id",
+        "alert_describe",
+        "alert_id",
+        "alert_level",
+        "attck_msg[0]/attck_id",
+        "attck_msg[0]/count",
+        "details",
+        "found_time",
+        "host_name",
+        "iplist",
+        "match_pros[0]",
+        "risk_type",
+        "save_time",
+        "_"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "symbol",
+        "_",
+        "chars",
+        "_id",
+        "agent_id",
+        "count",
+        "current_process",
+        "domain_name",
+        "event_risk_level",
+        "event_risk_type",
+        "file_count",
+        "file_path",
+        "found_time",
+        "last_access_time",
+        "module_file[0]/ctime",
+        "module_file[0]/desc",
+        "iplist",
+        "module_file[0]/md5",
+        "module_file[0]/path",
+        "module_file[0]/sign",
+        "module_file[0]/size",
+        "module_file[0]/state",
+        "module_file[0]/type",
+        "parent_process",
+        "state",
+        "time",
+        "unhandle_file_count",
+        "_"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "symbol",
+        "_",
+        "chars",
+        "_id",
+        "agent_id",
+        "create_time",
+        "file_md5",
+        "file_path",
+        "found_time",
+        "host_name",
+        "iplist",
+        "risk_level",
+        "state",
+        "threat_file",
+        "time",
+        "virus_name",
+        "virus_type",
+        "_"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "symbol",
+        "_",
+        "chars",
+        "_id",
+        "agent_id",
+        "detect_engine",
+        "event_type",
+        "file_ctime",
+        "file_md5",
+        "file_path",
+        "file_size",
+        "file_type",
+        "find_type",
+        "found_time",
+        "host_name",
+        "iplist",
+        "state",
+        "threat_file",
+        "time",
+        "virus_db_version",
+        "_"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "symbol",
+        "_",
+        "chars",
+        "_id",
+        "agent_id",
+        "endpoint",
+        "event_type",
+        "find_type",
+        "found_time",
+        "host_name",
+        "iplist",
+        "scan_eng",
+        "state",
+        "threat_name",
+        "threat_process",
+        "threat_process_params",
+        "time",
+        "_"
+      ]
+    },
+    {
+      "line_no": 7,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "symbol",
+        "_",
+        "_"
+      ]
+    },
+    {
+      "line_no": 8,
+      "status": "OK",
+      "fields": [
+        "time",
+        "time2",
+        "symbol",
+        "access_ip",
+        "alert_id",
+        "analyze_suggest",
+        "asset_direction",
+        "attack_asset_id",
+        "attack_branch_id",
+        "attack_branch_name",
+        "attack_classify1_id",
+        "attack_classify1_id_name",
+        "attack_classify_id",
+        "attack_country",
+        "attack_direction",
+        "attack_ip",
+        "attack_port",
+        "attack_province",
+        "attack_state",
+        "attack_type",
+        "attack_type_name",
+        "brief",
+        "count",
+        "created_at",
+        "damage",
+        "dev_id",
+        "dev_name_ori",
+        "emergency",
+        "engine",
+        "event_desc",
+        "event_evidence",
+        "first_time",
+        "hash_id",
+        "hole_ids[0]",
+        "invasion_stage",
+        "ioc",
+        "is_read",
+        "is_white",
+        "last_time",
+        "linkage_status",
+        "log_ids[0]",
+        "mining_stage",
+        "misreport",
+        "module_type",
+        "module_type_name",
+        "multi_deal_status",
+        "net_action",
+        "principle",
+        "record_date",
+        "relation",
+        "reliability",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suffer_asset_id",
+        "suffer_branch_id",
+        "suffer_branch_name",
+        "suffer_classify1_id",
+        "suffer_classify1_id_name",
+        "suffer_classify_id",
+        "suffer_country",
+        "suffer_ip",
+        "suffer_port",
+        "suffer_province",
+        "suggest",
+        "tags",
+        "updated_at",
+        "_"
+      ]
+    },
+    {
+      "line_no": 9,
+      "status": "OK",
+      "fields": [
+        "time",
+        "symbol",
+        "access_ip",
+        "asset_id",
+        "attachment",
+        "attack_count",
+        "attack_state",
+        "attack_time",
+        "branchId",
+        "branch_name",
+        "brief",
+        "classify1_id",
+        "classify_id",
+        "count",
+        "data_collection_size",
+        "data_collection_time",
+        "dealStatus",
+        "detectEngine",
+        "directory_browsing",
+        "domain_name",
+        "downstream_traffic",
+        "dst_host",
+        "dst_ip",
+        "dst_mac_addr",
+        "dst_port",
+        "email_from",
+        "email_to",
+        "emergency",
+        "eventKey",
+        "eventType",
+        "event_content",
+        "event_evidence",
+        "firstTime",
+        "hostName",
+        "hostRisk",
+        "ip",
+        "log_time",
+        "module_name",
+        "msg_count",
+        "msg_sub_type",
+        "msg_type",
+        "multi_deal_status",
+        "password_autofill",
+        "phishing_link",
+        "principle",
+        "recordDate",
+        "role",
+        "rsp_email",
+        "ruleId",
+        "scan_count",
+        "scan_success",
+        "scan_time",
+        "server_sensative_directory",
+        "session_token",
+        "solution",
+        "src_host",
+        "src_ip",
+        "src_mac_addr",
+        "src_port",
+        "stage",
+        "sub_attack_name",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suspect_level",
+        "tag[0]",
+        "tag[1]",
+        "tampered_url",
+        "threat_level",
+        "upstream_traffic",
+        "url",
+        "vulnerability_description",
+        "vulnerability_name",
+        "_"
+      ]
+    },
+    {
+      "line_no": 10,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "update_time",
+        "symbol",
+        "access_ip",
+        "alert_id",
+        "analyze_suggest",
+        "asset_direction",
+        "attack_asset_id",
+        "attack_branch_id",
+        "attack_branch_name",
+        "attack_classify1_id",
+        "attack_classify1_id_name",
+        "attack_classify_id",
+        "attack_country",
+        "attack_direction",
+        "attack_ip",
+        "attack_port",
+        "attack_province",
+        "attack_state",
+        "attack_type",
+        "attack_type_name",
+        "brief",
+        "count",
+        "created_at",
+        "damage",
+        "dev_id",
+        "dev_name_ori",
+        "emergency",
+        "engine",
+        "event_desc",
+        "event_evidence",
+        "first_time",
+        "hash_id",
+        "hole_ids",
+        "invasion_stage",
+        "ioc",
+        "is_read",
+        "is_white",
+        "last_time",
+        "linkage_status",
+        "log_ids[0]",
+        "mining_stage",
+        "misreport",
+        "module_type",
+        "module_type_name",
+        "multi_deal_status",
+        "net_action",
+        "principle",
+        "record_date",
+        "relation",
+        "reliability",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suffer_asset_id",
+        "suffer_branch_id",
+        "suffer_branch_name",
+        "suffer_classify1_id",
+        "suffer_classify1_id_name",
+        "suffer_classify_id",
+        "suffer_country",
+        "suffer_ip",
+        "suffer_port",
+        "suffer_province",
+        "suggest",
+        "tags",
+        "threat_define",
+        "updated_at",
+        "url",
+        "x_forwarded_for",
+        "_"
+      ]
+    },
+    {
+      "line_no": 11,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "update_time",
+        "symbol",
+        "access_ip",
+        "alert_id",
+        "analyze_suggest",
+        "asset_direction",
+        "attack_asset_id",
+        "attack_branch_id",
+        "attack_branch_name",
+        "attack_classify1_id",
+        "attack_classify1_id_name",
+        "attack_classify_id",
+        "attack_country",
+        "attack_direction",
+        "attack_ip",
+        "attack_port",
+        "attack_province",
+        "attack_state",
+        "attack_type",
+        "attack_type_name",
+        "brief",
+        "count",
+        "created_at",
+        "damage",
+        "dev_id",
+        "dev_name_ori",
+        "emergency",
+        "engine",
+        "event_desc",
+        "event_evidence",
+        "first_time",
+        "hash_id",
+        "hole_ids",
+        "invasion_stage",
+        "ioc",
+        "is_read",
+        "is_white",
+        "last_time",
+        "linkage_status",
+        "log_ids[0]",
+        "mining_stage",
+        "misreport",
+        "module_type",
+        "module_type_name",
+        "multi_deal_status",
+        "net_action",
+        "principle",
+        "record_date",
+        "relation",
+        "reliability",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suffer_asset_id",
+        "suffer_branch_id",
+        "suffer_branch_name",
+        "suffer_classify1_id",
+        "suffer_classify1_id_name",
+        "suffer_classify_id",
+        "suffer_country",
+        "suffer_ip",
+        "suffer_port",
+        "suffer_province",
+        "suggest",
+        "tags",
+        "threat_define",
+        "updated_at",
+        "url",
+        "x_forwarded_for",
+        "_"
+      ]
+    },
+    {
+      "line_no": 12,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "update_time",
+        "symbol",
+        "access_ip",
+        "alert_id",
+        "analyze_suggest",
+        "asset_direction",
+        "attack_asset_id",
+        "attack_branch_id",
+        "attack_branch_name",
+        "attack_classify1_id",
+        "attack_classify1_id_name",
+        "attack_classify_id",
+        "attack_country",
+        "attack_direction",
+        "attack_ip",
+        "attack_port",
+        "attack_province",
+        "attack_state",
+        "attack_type",
+        "attack_type_name",
+        "brief",
+        "count",
+        "created_at",
+        "damage",
+        "dev_id",
+        "dev_name_ori",
+        "emergency",
+        "engine",
+        "event_desc",
+        "event_evidence",
+        "first_time",
+        "hash_id",
+        "hole_ids",
+        "invasion_stage",
+        "ioc",
+        "is_read",
+        "is_white",
+        "last_time",
+        "linkage_status",
+        "log_ids[0]",
+        "mining_stage",
+        "misreport",
+        "module_type",
+        "module_type_name",
+        "multi_deal_status",
+        "net_action",
+        "principle",
+        "record_date",
+        "relation",
+        "reliability",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suffer_asset_id",
+        "suffer_branch_id",
+        "suffer_branch_name",
+        "suffer_classify1_id",
+        "suffer_classify1_id_name",
+        "suffer_classify_id",
+        "suffer_country",
+        "suffer_ip",
+        "suffer_port",
+        "suffer_province",
+        "suggest",
+        "tags",
+        "threat_define",
+        "updated_at",
+        "url",
+        "x_forwarded_for",
+        "_"
+      ]
+    },
+    {
+      "line_no": 13,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "update_time",
+        "symbol",
+        "access_ip",
+        "alert_id",
+        "analyze_suggest",
+        "asset_direction",
+        "attack_asset_id",
+        "attack_branch_id",
+        "attack_branch_name",
+        "attack_classify1_id",
+        "attack_classify1_id_name",
+        "attack_classify_id",
+        "attack_country",
+        "attack_direction",
+        "attack_ip",
+        "attack_port",
+        "attack_province",
+        "attack_state",
+        "attack_type",
+        "attack_type_name",
+        "brief",
+        "count",
+        "created_at",
+        "damage",
+        "dev_id",
+        "dev_name_ori",
+        "emergency",
+        "engine",
+        "event_desc",
+        "event_evidence",
+        "first_time",
+        "hash_id",
+        "hole_ids",
+        "invasion_stage",
+        "ioc",
+        "is_read",
+        "is_white",
+        "last_time",
+        "linkage_status",
+        "log_ids[0]",
+        "mining_stage",
+        "misreport",
+        "module_type",
+        "module_type_name",
+        "multi_deal_status",
+        "net_action",
+        "principle",
+        "record_date",
+        "relation",
+        "reliability",
+        "status_code",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suffer_asset_id",
+        "suffer_branch_id",
+        "suffer_branch_name",
+        "suffer_classify1_id",
+        "suffer_classify1_id_name",
+        "suffer_classify_id",
+        "suffer_country",
+        "suffer_ip",
+        "suffer_port",
+        "suffer_province",
+        "suggest",
+        "tags",
+        "threat_define",
+        "updated_at",
+        "url",
+        "x_forwarded_for",
+        "_"
+      ]
+    },
+    {
+      "line_no": 14,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "update_time",
+        "symbol",
+        "access_ip",
+        "alert_ids[0]",
+        "attachment",
+        "attack_count",
+        "attack_state",
+        "attack_time",
+        "branchId",
+        "branch_name",
+        "brief",
+        "classify1_id",
+        "classify_id",
+        "count",
+        "data_collection_size",
+        "data_collection_time",
+        "dealStatus",
+        "detectEngine",
+        "directory_browsing",
+        "domain_name",
+        "downstream_traffic",
+        "dst_branch_id",
+        "dst_branch_name",
+        "dst_host",
+        "dst_ip",
+        "dst_mac_addr",
+        "dst_port",
+        "email_from",
+        "email_to",
+        "emergency",
+        "eventKey",
+        "eventType",
+        "event_content",
+        "event_evidence",
+        "firstTime",
+        "hostName",
+        "hostRisk",
+        "ip",
+        "log_time",
+        "module_name",
+        "msg_count",
+        "msg_sub_type",
+        "msg_type",
+        "password_autofill",
+        "phishing_link",
+        "principle",
+        "recordDate",
+        "role",
+        "rsp_email",
+        "ruleId",
+        "scan_count",
+        "scan_success",
+        "scan_time",
+        "server_sensative_directory",
+        "session_token",
+        "solution",
+        "src_branch_id",
+        "src_branch_name",
+        "src_host",
+        "src_ip",
+        "src_mac_addr",
+        "src_port",
+        "stage",
+        "sub_attack_name",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suspect_level",
+        "tag",
+        "tampered_url",
+        "threat_level",
+        "upstream_traffic",
+        "url",
+        "vulnerability_description",
+        "vulnerability_name",
+        "_"
+      ]
+    },
+    {
+      "line_no": 15,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "update_time",
+        "symbol",
+        "access_ip",
+        "alert_ids[0]",
+        "attachment",
+        "attack_count",
+        "attack_state",
+        "attack_time",
+        "branchId",
+        "branch_name",
+        "brief",
+        "classify1_id",
+        "classify_id",
+        "count",
+        "data_collection_size",
+        "data_collection_time",
+        "dealStatus",
+        "detectEngine",
+        "directory_browsing",
+        "domain_name",
+        "downstream_traffic",
+        "dst_branch_id",
+        "dst_branch_name",
+        "dst_host",
+        "dst_ip",
+        "dst_mac_addr",
+        "dst_port",
+        "email_from",
+        "email_to",
+        "emergency",
+        "eventKey",
+        "eventType",
+        "event_content",
+        "event_evidence",
+        "firstTime",
+        "hostName",
+        "hostRisk",
+        "ip",
+        "log_time",
+        "module_name",
+        "msg_count",
+        "msg_sub_type",
+        "msg_type",
+        "password_autofill",
+        "phishing_link",
+        "principle",
+        "recordDate",
+        "role",
+        "rsp_email",
+        "ruleId",
+        "scan_count",
+        "scan_success",
+        "scan_time",
+        "server_sensative_directory",
+        "session_token",
+        "solution",
+        "src_branch_id",
+        "src_branch_name",
+        "src_host",
+        "src_ip",
+        "src_mac_addr",
+        "src_port",
+        "stage",
+        "sub_attack_name",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suspect_level",
+        "tag",
+        "tampered_url",
+        "threat_level",
+        "upstream_traffic",
+        "url",
+        "vulnerability_description",
+        "vulnerability_name",
+        "_"
+      ]
+    },
+    {
+      "line_no": 16,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "update_time",
+        "symbol",
+        "access_ip",
+        "alert_ids[0]",
+        "attachment",
+        "attack_count",
+        "attack_state",
+        "attack_time",
+        "branchId",
+        "branch_name",
+        "brief",
+        "classify1_id",
+        "classify_id",
+        "count",
+        "data_collection_size",
+        "data_collection_time",
+        "dealStatus",
+        "detectEngine",
+        "directory_browsing",
+        "domain_name",
+        "downstream_traffic",
+        "dst_branch_id",
+        "dst_branch_name",
+        "dst_host",
+        "dst_ip",
+        "dst_mac_addr",
+        "dst_port",
+        "email_from",
+        "email_to",
+        "emergency",
+        "eventKey",
+        "eventType",
+        "event_content",
+        "event_evidence",
+        "firstTime",
+        "hostName",
+        "hostRisk",
+        "ip",
+        "log_time",
+        "module_name",
+        "msg_count",
+        "msg_sub_type",
+        "msg_type",
+        "password_autofill",
+        "phishing_link",
+        "principle",
+        "recordDate",
+        "role",
+        "rsp_email",
+        "ruleId",
+        "scan_count",
+        "scan_success",
+        "scan_time",
+        "server_sensative_directory",
+        "session_token",
+        "solution",
+        "src_branch_id",
+        "src_branch_name",
+        "src_host",
+        "src_ip",
+        "src_mac_addr",
+        "src_port",
+        "stage",
+        "sub_attack_name",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suspect_level",
+        "tag",
+        "tampered_url",
+        "threat_level",
+        "upstream_traffic",
+        "url",
+        "vulnerability_description",
+        "vulnerability_name",
+        "_"
+      ]
+    },
+    {
+      "line_no": 17,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "update_time",
+        "symbol",
+        "access_ip",
+        "alert_ids[0]",
+        "attachment",
+        "attack_count",
+        "attack_state",
+        "attack_time",
+        "branchId",
+        "branch_name",
+        "brief",
+        "classify1_id",
+        "classify_id",
+        "count",
+        "data_collection_size",
+        "data_collection_time",
+        "dealStatus",
+        "detectEngine",
+        "directory_browsing",
+        "domain_name",
+        "downstream_traffic",
+        "dst_branch_id",
+        "dst_branch_name",
+        "dst_host",
+        "dst_ip",
+        "dst_mac_addr",
+        "dst_port",
+        "email_from",
+        "email_to",
+        "emergency",
+        "eventKey",
+        "eventType",
+        "event_content",
+        "event_evidence",
+        "firstTime",
+        "hostName",
+        "hostRisk",
+        "ip",
+        "log_time",
+        "module_name",
+        "msg_count",
+        "msg_sub_type",
+        "msg_type",
+        "password_autofill",
+        "phishing_link",
+        "principle",
+        "recordDate",
+        "role",
+        "rsp_email",
+        "ruleId",
+        "scan_count",
+        "scan_success",
+        "scan_time",
+        "server_sensative_directory",
+        "session_token",
+        "solution",
+        "src_branch_id",
+        "src_branch_name",
+        "src_host",
+        "src_ip",
+        "src_mac_addr",
+        "src_port",
+        "stage",
+        "sub_attack_name",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suspect_level",
+        "tag",
+        "tampered_url",
+        "threat_level",
+        "upstream_traffic",
+        "url",
+        "vulnerability_description",
+        "vulnerability_name",
+        "_"
+      ]
+    },
+    {
+      "line_no": 18,
+      "status": "OK",
+      "fields": [
+        "time",
+        "time2",
+        "symbol",
+        "access_ip",
+        "alert_id",
+        "analyze_suggest",
+        "asset_direction",
+        "attack_asset_id",
+        "attack_branch_id",
+        "attack_branch_name",
+        "attack_classify1_id",
+        "attack_classify_id",
+        "attack_country",
+        "attack_direction",
+        "attack_ip",
+        "attack_port",
+        "attack_province",
+        "attack_state",
+        "attack_type",
+        "attack_type_name",
+        "brief",
+        "count",
+        "created_at",
+        "damage",
+        "dev_id",
+        "dev_name_ori",
+        "emergency",
+        "engine",
+        "event_desc",
+        "event_evidence",
+        "first_time",
+        "hash_id",
+        "hole_ids[0]",
+        "invasion_stage",
+        "ioc",
+        "is_read",
+        "last_time",
+        "linkage_status",
+        "log_ids[0]",
+        "misreport",
+        "module_type",
+        "module_type_name",
+        "multi_deal_status",
+        "net_action",
+        "principle",
+        "record_date",
+        "reliability",
+        "sub_attack_type",
+        "sub_attack_type_name",
+        "suffer_asset_id",
+        "suffer_branch_id",
+        "suffer_branch_name",
+        "suffer_classify1_id",
+        "suffer_classify1_id_name",
+        "suffer_classify_id",
+        "suffer_country",
+        "suffer_ip",
+        "suffer_port",
+        "suffer_province",
+        "suggest",
+        "tags",
+        "updated_at",
+        "url[0]",
+        "x_forwarded_for[0]",
+        "_"
+      ]
+    }
+  ]
+}

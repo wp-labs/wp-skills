@@ -1,0 +1,751 @@
+{
+  "package": "jhpt_api_access_log",
+  "wpl": "models/wpl/jhpt_api_access_log/parse.wpl",
+  "sample": "data/in_dat/jhpt_api_access_log/gen.dat",
+  "sample_sha256": "2433f2301e6bdeea8a7c3567c94a2eb48ed146441d04fae589eb486063922901",
+  "input_count": 1,
+  "parse_ok": 1,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "jhpt_api_access_log": []
+  },
+  "fields": {
+    "access_key": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "mock_access_key_20260428165900_07"
+      ],
+      "oml_read": true
+    },
+    "access_pwd": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "mock_access_pwd_20260428165900_07"
+      ],
+      "oml_read": true
+    },
+    "api_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "api_mock_00001007"
+      ],
+      "oml_read": true
+    },
+    "api_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "法人基础信息"
+      ],
+      "oml_read": true
+    },
+    "api_name_z": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "法人基础信息"
+      ],
+      "oml_read": true
+    },
+    "api_source_org_code": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "a1a96efd-4b35-4a79-bbf3-a3ab2c60c85e"
+      ],
+      "oml_read": true
+    },
+    "api_source_org_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "18f66f2a73b741f1ba7da3cf28b15384"
+      ],
+      "oml_read": true
+    },
+    "api_source_org_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "区大数据中心"
+      ],
+      "oml_read": true
+    },
+    "api_source_user_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "api_source_user_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "application_org": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "区市场监管局"
+      ],
+      "oml_read": true
+    },
+    "application_org_code": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "app_org_code_mock_003"
+      ],
+      "oml_read": true
+    },
+    "application_org_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "app_org_id_mock_003"
+      ],
+      "oml_read": true
+    },
+    "application_table": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "application_table_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "application_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "Wed Sep 2 16:59:00 CST 2026"
+      ],
+      "oml_read": true
+    },
+    "application_user_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "app_user_mock_0007"
+      ],
+      "oml_read": true
+    },
+    "application_username": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "王五"
+      ],
+      "oml_read": true
+    },
+    "cmpl_req_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2026-09-02T16:59:08"
+      ],
+      "oml_read": true
+    },
+    "created_at": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2026-09-02T16:59:10"
+      ],
+      "oml_read": true
+    },
+    "deal_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "deal_mock_0007"
+      ],
+      "oml_read": true
+    },
+    "deal_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "王五"
+      ],
+      "oml_read": true
+    },
+    "deal_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "Tue Apr 28"
+      ],
+      "oml_read": true
+    },
+    "dstr_cd": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "310112"
+      ],
+      "oml_read": true
+    },
+    "dstr_nme": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "闵行区"
+      ],
+      "oml_read": true
+    },
+    "jhpt_delete": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "jhpt_update_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2026-09-02T16:59:09"
+      ],
+      "oml_read": true
+    },
+    "log_desc": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "大数据资源平台日志"
+      ],
+      "oml_read": true
+    },
+    "log_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "mock-7d-20260428110332895-07"
+      ],
+      "oml_read": true
+    },
+    "log_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2026-09-02T16:59:10"
+      ],
+      "oml_read": true
+    },
+    "log_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "jhpt_api_access_log"
+      ],
+      "oml_read": true
+    },
+    "log_type_indx": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "5"
+      ],
+      "oml_read": true
+    },
+    "ot_org_z": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "区大数据中心"
+      ],
+      "oml_read": true
+    },
+    "raw_msg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "{\\\"api_id\\\": \\\"api_mock_00001007\\\", \\\"log_id\\\": \\\"mock-7d-20260428110332895-07\\\", \\\"deal_id\\\": \\\"deal_mock_0007\\\", \\\"dstr_cd\\\": \\\"310112\\\", \\\"req_nme\\\": \\\"市场监管业务系统\\\", \\\"api_name\\\"…"
+      ],
+      "oml_read": true
+    },
+    "req_data": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "table=mock_exchange_table; params={task_id=20260428165900, page_no=2, page_size=20}"
+      ],
+      "oml_read": true
+    },
+    "req_data_ext": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "application/json;charset=UTF-8"
+      ],
+      "oml_read": true
+    },
+    "req_ipadr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "32.1.10.187"
+      ],
+      "oml_read": true
+    },
+    "req_nme": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "市场监管业务系统"
+      ],
+      "oml_read": true
+    },
+    "resp_ipadr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "32.101.71.117"
+      ],
+      "oml_read": true
+    },
+    "resp_nme": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "共享交换平台"
+      ],
+      "oml_read": true
+    },
+    "resv_info": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "签名校验失败"
+      ],
+      "oml_read": true
+    },
+    "rqmt_nbr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "XQ0310112003600007"
+      ],
+      "oml_read": true
+    },
+    "rslt_cnt": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "8"
+      ],
+      "oml_read": true
+    },
+    "rslt_datas": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "7"
+      ],
+      "oml_read": true
+    },
+    "rslt_indx": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "strt_req_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2026-09-02T16:59:00"
+      ],
+      "oml_read": true
+    },
+    "sys_id_z": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "sys-mock-008"
+      ],
+      "oml_read": true
+    },
+    "sys_name_z": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "市场监管业务系统"
+      ],
+      "oml_read": true
+    },
+    "table_orgname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "区市场监管局"
+      ],
+      "oml_read": true
+    },
+    "table_sysname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "市场监管业务系统"
+      ],
+      "oml_read": true
+    },
+    "updated_at": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2026-09-02T16:59:10"
+      ],
+      "oml_read": true
+    },
+    "user_nme": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "wangwu"
+      ],
+      "oml_read": true
+    },
+    "warp_parse_table": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "tbl_log_data_usage_org"
+      ],
+      "oml_read": true
+    },
+    "wp_source_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "postgres"
+      ],
+      "oml_read": false
+    },
+    "wp_src_key": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "postgres_jhpt_api_access_log"
+      ],
+      "oml_read": false
+    },
+    "wp_src_val": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "postgres"
+      ],
+      "oml_read": false
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "access_key",
+        "access_pwd",
+        "api_id",
+        "api_name",
+        "api_name_z",
+        "api_source_org_code",
+        "api_source_org_id",
+        "api_source_org_name",
+        "api_source_user_id",
+        "api_source_user_name",
+        "application_org",
+        "application_org_code",
+        "application_org_id",
+        "application_table",
+        "application_table_id",
+        "application_time",
+        "application_user_id",
+        "application_username",
+        "cmpl_req_time",
+        "created_at",
+        "deal_id",
+        "deal_name",
+        "deal_time",
+        "dstr_cd",
+        "dstr_nme",
+        "jhpt_delete",
+        "jhpt_update_time",
+        "log_desc",
+        "log_id",
+        "log_time",
+        "log_type",
+        "log_type_indx",
+        "ot_org_z",
+        "raw_msg",
+        "req_data",
+        "req_data_ext",
+        "req_ipadr",
+        "req_nme",
+        "resp_ipadr",
+        "resp_nme",
+        "resv_info",
+        "rqmt_nbr",
+        "rslt_cnt",
+        "rslt_datas",
+        "rslt_indx",
+        "strt_req_time",
+        "sys_id_z",
+        "sys_name_z",
+        "table_orgname",
+        "table_sysname",
+        "updated_at",
+        "user_nme",
+        "warp_parse_table",
+        "wp_source_type",
+        "wp_src_key",
+        "wp_src_val"
+      ]
+    }
+  ]
+}
