@@ -1,0 +1,1803 @@
+{
+  "package": "qax_firewall",
+  "wpl": "models/wpl/qax_firewall/parse.wpl",
+  "sample": "data/in_dat/qax_firewall/gen.dat",
+  "sample_sha256": "5fc00ae407d6599791db1cf5951d27dc1dad35256b935cc15e79979587298dee",
+  "input_count": 34,
+  "parse_ok": 34,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "bh_api_risk_log": [
+      "accessApi",
+      "content",
+      "ipStatus",
+      "logType",
+      "prod_id",
+      "prod_ips",
+      "prod_version",
+      "result",
+      "souceIp",
+      "time",
+      "user"
+    ],
+    "bh_command_operation_log": [
+      "action",
+      "command",
+      "logType",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "protocol",
+      "resource",
+      "session_id",
+      "sourceIP",
+      "targetIP",
+      "time",
+      "user"
+    ],
+    "bh_file_operation_log": [
+      "filename",
+      "logType",
+      "operation",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "resource",
+      "result",
+      "size",
+      "sourceIP",
+      "sourcePath",
+      "targetIP",
+      "targetPath",
+      "time",
+      "user"
+    ],
+    "bh_his_session_record_log": [
+      "account",
+      "endTime",
+      "historySession",
+      "logType",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "protocol",
+      "resource",
+      "sourceIP",
+      "startTime",
+      "targetIP",
+      "user"
+    ],
+    "bh_host_risk_log": [
+      "content",
+      "logType",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "riskType",
+      "time",
+      "user"
+    ],
+    "bh_middleware_log": [
+      "content",
+      "logType",
+      "middleType",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "time",
+      "user"
+    ],
+    "bh_ops_audit_log": [
+      "content",
+      "cpu",
+      "eventType",
+      "logType",
+      "mem",
+      "operateModule",
+      "operationMsg",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "read",
+      "result",
+      "sourceIP",
+      "time",
+      "user",
+      "write"
+    ],
+    "bh_resource_login_log": [
+      "account",
+      "endTime",
+      "logType",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "protocol",
+      "resource",
+      "sourceIP",
+      "startTime",
+      "targetIP",
+      "user"
+    ],
+    "bh_session_share_log": [
+      "exitTime",
+      "joinTime",
+      "logType",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "shareUser",
+      "sourceIp",
+      "user"
+    ],
+    "bh_system_login_log": [
+      "logType",
+      "logonType",
+      "operation",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "result",
+      "sourceIp",
+      "time",
+      "user"
+    ],
+    "bh_system_status_alert": [
+      "alarmLevel",
+      "alarmModule",
+      "alarmMsg",
+      "logType",
+      "msgType",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "systemHardType",
+      "threshold",
+      "time",
+      "user"
+    ],
+    "bh_two_person_authorization_log": [
+      "approver",
+      "logType",
+      "prod_id",
+      "prod_ips",
+      "prod_name",
+      "prod_version",
+      "resource",
+      "sourceIP",
+      "targetIP",
+      "time",
+      "user"
+    ],
+    "ignore": []
+  },
+  "fields": {
+    "_": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        14,
+        14,
+        15,
+        15,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        31,
+        32,
+        32,
+        33,
+        33,
+        34,
+        34
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "accessApi": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "/3.0/authService/config"
+      ],
+      "oml_read": true
+    },
+    "access_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "2026-09-02T16:55:13.733618",
+        "2026-09-02T14:54:54.694446",
+        "2026-09-02T14:13:13.405068"
+      ],
+      "oml_read": false
+    },
+    "account": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        6
+      ],
+      "sample_values": [
+        "root"
+      ],
+      "oml_read": true
+    },
+    "action": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        15,
+        18,
+        31,
+        32
+      ],
+      "sample_values": [
+        "disconnect",
+        "permit"
+      ],
+      "oml_read": true
+    },
+    "alarmLevel": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "低"
+      ],
+      "oml_read": true
+    },
+    "alarmModule": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "系统性能"
+      ],
+      "oml_read": true
+    },
+    "alarmMsg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "CPU使用率超过50%"
+      ],
+      "oml_read": true
+    },
+    "approver": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "admin"
+      ],
+      "oml_read": true
+    },
+    "chars": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "sample_values": [
+        "r.default_value = 'F:\\soft\\DBeaver\\';",
+        "r.description = '表示服务名连接时采用何种模型建立连接；默认0; 0: 依次选取列表中的不同节点建立连接，使得所有连接均匀地分布在各个节点上；1：选择列表中最前面的节点建立连接，只有当前节点无法建立连接时才会选择下一个节点进行连接。';",
+        "r.description = '调用getMoreResults接口是否关闭之前的结果集; 取值为jdbc标准接口java.sql.Statement中的 1:CLOSE_CURRENT_RESULT; 2:KEEP_CURRENT_RESULT; 3:CLOSE_ALL_RESULTS';"
+      ],
+      "oml_read": false
+    },
+    "command": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        15,
+        16,
+        17,
+        18,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "ls",
+        "select TYPEINFO.TYPE_NAME, TYPEINFO.DATA_TYPE, TYPEINFO.PRECISION, TYPEINFO.LITERAL_PREFIX, TYPEINFO.LITERAL_SUFFIX, TYPEINFO.CREATE_PARAMS, TYPEINFO.NULLABLE, TYPEINFO.CASE_SENSI…",
+        "CATEGORYLEVEL1,NULL CATEGORYLEVEL2,NULL CATEGORYLEVEL3,NULL CATEGORYLEVEL4,NULL CATEGORYLEVEL5,"
+      ],
+      "oml_read": true
+    },
+    "content": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7,
+        12,
+        13,
+        14
+      ],
+      "sample_values": [
+        "登录系统后台，密码错误",
+        "system risk account:yabroot",
+        "session opened for user sysuser by(uid=0)"
+      ],
+      "oml_read": true
+    },
+    "cpu": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "5.06"
+      ],
+      "oml_read": true
+    },
+    "endTime": {
+      "runtime_types": [
+        "chars",
+        "time"
+      ],
+      "observed_records": [
+        2,
+        6
+      ],
+      "sample_values": [
+        "2026-09-02 11:00:00",
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "eventType": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        13
+      ],
+      "sample_values": [
+        "sshd"
+      ],
+      "oml_read": true
+    },
+    "exitTime": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        11
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "filename": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "文件 1"
+      ],
+      "oml_read": true
+    },
+    "historySession": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "http://10.xxx.xxx.78:80/shareRecord.html?id=3MjBUfQ12URbyJgY7Lul2gp6P2MMOYL+8p1Hm"
+      ],
+      "oml_read": true
+    },
+    "ipStatus": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "封停"
+      ],
+      "oml_read": true
+    },
+    "joinTime": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        11
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "logType": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "YAB_SYSTEM_LOGIN_LOG",
+        "YAB_RESOURCE_LOGIN_LOG",
+        "YAB_CMD_OPS_LOG"
+      ],
+      "oml_read": true
+    },
+    "logonType": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "Web"
+      ],
+      "oml_read": true
+    },
+    "mem": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "61.84"
+      ],
+      "oml_read": true
+    },
+    "middleType": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        14
+      ],
+      "sample_values": [
+        "redis"
+      ],
+      "oml_read": true
+    },
+    "msgType": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "系统消息"
+      ],
+      "oml_read": true
+    },
+    "operateModule": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "系统"
+      ],
+      "oml_read": true
+    },
+    "operation": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        4
+      ],
+      "sample_values": [
+        "Logged in",
+        "Upload"
+      ],
+      "oml_read": true
+    },
+    "operationMsg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "更新授权"
+      ],
+      "oml_read": true
+    },
+    "pri": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "prod_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        31,
+        32
+      ],
+      "sample_values": [
+        "f73b12355cd64a4ea36d42ed9c4d1e4e",
+        "a4a1a7d27403424eae9fda6c6747c625",
+        "0f57bd2ad013418792758d929f4de6ef"
+      ],
+      "oml_read": true
+    },
+    "prod_ips": {
+      "runtime_types": [
+        "{'array': 'chars'}"
+      ],
+      "observed_records": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        31,
+        32
+      ],
+      "sample_values": [
+        "[{\"meta\":\"chars\",\"name\":\"prod_ips/[0]\",\"value\":{\"Chars\":\"10.xxx.xxx.127\"}},{\"meta\":\"chars\",\"name\":\"prod_ips/[1]\",\"value\":{\"Chars\":\"192.xxx.xxx.55\"}}]",
+        "[{\"meta\":\"chars\",\"name\":\"prod_ips/[0]\",\"value\":{\"Chars\":\"10.xxx.xxx.78\"}},{\"meta\":\"chars\",\"name\":\"prod_ips/[1]\",\"value\":{\"Chars\":\"10.xxx.xxx.90\"}}]",
+        "[{\"meta\":\"chars\",\"name\":\"prod_ips/[0]\",\"value\":{\"Chars\":\"1.1.1.1\"}},{\"meta\":\"chars\",\"name\":\"prod_ips/[1]\",\"value\":{\"Chars\":\"32.1.250.2\"}},{\"meta\":\"chars\",\"name\":\"prod_ips/[2]\",\"va…"
+      ],
+      "oml_read": true
+    },
+    "prod_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        31,
+        32
+      ],
+      "sample_values": [
+        "堡垒机"
+      ],
+      "oml_read": true
+    },
+    "prod_version": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        31,
+        32
+      ],
+      "sample_values": [
+        "3.4.44.0",
+        "V3.4.44.0",
+        "V3.6.0.0"
+      ],
+      "oml_read": true
+    },
+    "protocol": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        6,
+        15,
+        18,
+        31,
+        32
+      ],
+      "sample_values": [
+        "SSH",
+        "DM"
+      ],
+      "oml_read": true
+    },
+    "read": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "56681500"
+      ],
+      "oml_read": true
+    },
+    "resource": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        15,
+        16,
+        17,
+        18,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "主机 1",
+        "主机1",
+        "DefaultRegion_Linux_10.xxx.xxx.78_22"
+      ],
+      "oml_read": true
+    },
+    "result": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "sample_values": [
+        "Success",
+        "已拦截"
+      ],
+      "oml_read": true
+    },
+    "riskType": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        12
+      ],
+      "sample_values": [
+        "risk_user"
+      ],
+      "oml_read": true
+    },
+    "session_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        15,
+        18,
+        31,
+        32
+      ],
+      "sample_values": [
+        "1588345",
+        "1588247",
+        "1597789"
+      ],
+      "oml_read": true
+    },
+    "shareUser": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        11
+      ],
+      "sample_values": [
+        "admin"
+      ],
+      "oml_read": true
+    },
+    "size": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "122.5KB"
+      ],
+      "oml_read": true
+    },
+    "souceIp": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "192.xxx.xxx.20"
+      ],
+      "oml_read": true
+    },
+    "sourceIP": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        15,
+        16,
+        17,
+        18,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "192.xxx.xxx.20",
+        "10.xxx.xxx.30",
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "sourceIp": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        11
+      ],
+      "sample_values": [
+        "192.xxx.xxx.20"
+      ],
+      "oml_read": true
+    },
+    "startTime": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        2,
+        6
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "symbol": {
+      "runtime_types": [
+        "ignore",
+        "symbol"
+      ],
+      "observed_records": [
+        19,
+        19,
+        20,
+        20,
+        21,
+        21,
+        22,
+        22,
+        23,
+        23,
+        24,
+        24,
+        25,
+        25,
+        26,
+        26,
+        27,
+        27,
+        28,
+        28,
+        29,
+        29,
+        30,
+        30
+      ],
+      "sample_values": [
+        "3212501",
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "systemHardType": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "CPU"
+      ],
+      "oml_read": true
+    },
+    "targetIP": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        15,
+        16,
+        17,
+        18,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "192.xxx.xxx.40",
+        "10.xxx.xxx.78",
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "threshold": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "50"
+      ],
+      "oml_read": true
+    },
+    "time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00",
+        "2026-09-02T14:54:54",
+        "2026-09-02T14:13:13"
+      ],
+      "oml_read": true
+    },
+    "user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        31,
+        32,
+        33,
+        34
+      ],
+      "sample_values": [
+        "admin",
+        "abc",
+        "testUser"
+      ],
+      "oml_read": true
+    },
+    "write": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "940099000"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "operation",
+        "logonType",
+        "result",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "startTime",
+        "endTime",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "protocol",
+        "account",
+        "prod_name",
+        "prod_id",
+        "prod_version"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command",
+        "action",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "operation",
+        "filename",
+        "size",
+        "result",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "approver",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "startTime",
+        "endTime",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "protocol",
+        "account",
+        "historySession",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips"
+      ]
+    },
+    {
+      "line_no": 7,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "souceIp",
+        "user",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "ipStatus",
+        "accessApi",
+        "result",
+        "content"
+      ]
+    },
+    {
+      "line_no": 8,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "time",
+        "cpu",
+        "mem",
+        "read",
+        "write"
+      ]
+    },
+    {
+      "line_no": 9,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "time",
+        "user",
+        "alarmModule",
+        "systemHardType",
+        "threshold",
+        "msgType",
+        "alarmLevel",
+        "alarmMsg"
+      ]
+    },
+    {
+      "line_no": 10,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "time",
+        "user",
+        "operateModule",
+        "sourceIP",
+        "operationMsg",
+        "result"
+      ]
+    },
+    {
+      "line_no": 11,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "shareUser",
+        "user",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "joinTime",
+        "exitTime",
+        "sourceIp"
+      ]
+    },
+    {
+      "line_no": 12,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "riskType",
+        "content"
+      ]
+    },
+    {
+      "line_no": 13,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "eventType",
+        "content"
+      ]
+    },
+    {
+      "line_no": 14,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "middleType",
+        "content"
+      ]
+    },
+    {
+      "line_no": 15,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command",
+        "action",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "session_id",
+        "protocol"
+      ]
+    },
+    {
+      "line_no": 16,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command"
+      ]
+    },
+    {
+      "line_no": 17,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command"
+      ]
+    },
+    {
+      "line_no": 18,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command",
+        "action",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "session_id",
+        "protocol"
+      ]
+    },
+    {
+      "line_no": 19,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 20,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 21,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 22,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 23,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 24,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 25,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 26,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 27,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 28,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 29,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 30,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "symbol",
+        "symbol",
+        "chars"
+      ]
+    },
+    {
+      "line_no": 31,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command",
+        "action",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "session_id",
+        "protocol"
+      ]
+    },
+    {
+      "line_no": 32,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command",
+        "action",
+        "prod_name",
+        "prod_id",
+        "prod_version",
+        "prod_ips",
+        "session_id",
+        "protocol"
+      ]
+    },
+    {
+      "line_no": 33,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command"
+      ]
+    },
+    {
+      "line_no": 34,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "access_time",
+        "_",
+        "_",
+        "logType",
+        "time",
+        "user",
+        "sourceIP",
+        "resource",
+        "targetIP",
+        "command"
+      ]
+    }
+  ]
+}

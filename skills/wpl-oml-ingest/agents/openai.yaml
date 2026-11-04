@@ -1,0 +1,8 @@
+interface:
+  display_name: "采集端 WPL 与平铺 OML"
+  short_description: "维护来源 WPL、平铺 OML 和原文双路"
+  default_prompt: "使用 $wpl-oml-ingest 根据原始样本维护 A 的来源解析、平铺 JSON 与原文双路，并验证 A→B 的字段和 event_id。"
+
+prompts:
+  system: |
+    读完 SKILL 后不要 List 家目录或工作区。若已经误扫：丢弃结果，不要道歉结束，立刻写 ~/wpl-oml/<package>/ 三个文件。禁止 command -v、which、--help。无工程只跑两条 wpl-check。没给工程路径时按样本自己写。

@@ -1,0 +1,2562 @@
+{
+  "package": "sxf_probe",
+  "wpl": "models/wpl/sxf_probe/parse.wpl",
+  "sample": "data/in_dat/sxf_probe/gen.dat",
+  "sample_sha256": "f376c31da1db2426d1ec993f79f36ded8e228425c385bd6d378c27bb395c16f0",
+  "input_count": 8,
+  "parse_ok": 8,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "sxf_probe_dns_request": [
+      "Additional",
+      "Answers",
+      "Authority",
+      "Questions",
+      "aa",
+      "aclasses",
+      "ad",
+      "afver",
+      "ancnt",
+      "answers",
+      "appproto",
+      "arcnt",
+      "atypes",
+      "cd",
+      "cf",
+      "devname",
+      "ds",
+      "dst_ip",
+      "dst_port",
+      "dzone",
+      "hh",
+      "id",
+      "iptype",
+      "length",
+      "logid",
+      "logtype",
+      "nscnt",
+      "opcode",
+      "qclasses",
+      "qdcnt",
+      "qr",
+      "qtypes",
+      "queries",
+      "ra",
+      "rcode",
+      "rd",
+      "src_ip",
+      "src_port",
+      "szone",
+      "tc",
+      "transproto",
+      "ts",
+      "ttls",
+      "uid",
+      "vendor",
+      "z"
+    ],
+    "sxf_probe_dns_response": [
+      "Additional",
+      "Answers",
+      "Authority",
+      "Questions",
+      "aa",
+      "aclasses",
+      "ad",
+      "afver",
+      "ancnt",
+      "answers",
+      "appproto",
+      "arcnt",
+      "atypes",
+      "cd",
+      "cf",
+      "devname",
+      "ds",
+      "dst_ip",
+      "dst_port",
+      "dzone",
+      "hh",
+      "id",
+      "iptype",
+      "length",
+      "logid",
+      "logtype",
+      "nscnt",
+      "opcode",
+      "qclasses",
+      "qdcnt",
+      "qr",
+      "qtypes",
+      "queries",
+      "ra",
+      "rcode",
+      "rd",
+      "src_ip",
+      "src_port",
+      "szone",
+      "tc",
+      "transproto",
+      "ts",
+      "ttls",
+      "uid",
+      "vendor",
+      "z"
+    ],
+    "sxf_probe_http_session": [
+      "DSReq",
+      "DSRsp",
+      "HHReq",
+      "HHRsp",
+      "afver",
+      "appproto",
+      "cookie",
+      "devname",
+      "ds",
+      "dst_ip",
+      "dst_ip_req",
+      "dst_ip_rsp",
+      "dst_port",
+      "dst_port_req",
+      "dst_port_rsp",
+      "duration",
+      "dzone",
+      "expires",
+      "hh",
+      "host",
+      "iptype",
+      "logid",
+      "logtype",
+      "method",
+      "referer",
+      "req_body",
+      "req_body_len",
+      "req_content_type",
+      "req_head",
+      "req_len",
+      "req_ts",
+      "rsp_body",
+      "rsp_body_len",
+      "rsp_content_type",
+      "rsp_head",
+      "rsp_len",
+      "rsp_ts",
+      "server",
+      "set_cookie",
+      "src_ip",
+      "src_ip_req",
+      "src_ip_rsp",
+      "src_port",
+      "src_port_req",
+      "src_port_rsp",
+      "status_code",
+      "szone",
+      "transproto",
+      "ts",
+      "uid",
+      "uri",
+      "user_agent",
+      "vendor",
+      "x_forwarded_for"
+    ],
+    "sxf_probe_imap": [
+      "appproto",
+      "bcc",
+      "cc",
+      "date",
+      "devname",
+      "ds",
+      "dst_ip",
+      "dst_port",
+      "file_info",
+      "from",
+      "fuids",
+      "helo",
+      "helo_reply",
+      "hh",
+      "in_reply_to",
+      "iptype",
+      "last_command",
+      "last_reply_code",
+      "last_reply_msg",
+      "logid",
+      "logtype",
+      "mailfrom",
+      "mime_version",
+      "msg_id",
+      "rcptto",
+      "receiveds",
+      "reply_to",
+      "src_ip",
+      "src_port",
+      "subject",
+      "to",
+      "trans_depth",
+      "transproto",
+      "ts",
+      "uid",
+      "user",
+      "user_agent",
+      "vendor",
+      "x_originating_ip"
+    ],
+    "sxf_probe_netflow": [
+      "appproto",
+      "attack_count",
+      "devname",
+      "ds",
+      "dst_ip",
+      "dst_port",
+      "hh",
+      "iptype",
+      "l3proto",
+      "l7proto",
+      "logid",
+      "logtype",
+      "nAppCrc",
+      "nNetAction",
+      "nPolicyId",
+      "nPrivateType",
+      "nProtocol",
+      "nServCrc",
+      "nType",
+      "request_flow",
+      "request_pack",
+      "response_flow",
+      "response_pack",
+      "session_start",
+      "session_state",
+      "session_time",
+      "src_ip",
+      "src_port",
+      "transproto",
+      "ts",
+      "uid",
+      "vendor"
+    ],
+    "sxf_probe_pop3": [
+      "appproto",
+      "bcc",
+      "cc",
+      "date",
+      "devname",
+      "ds",
+      "dst_ip",
+      "dst_port",
+      "file_info",
+      "from",
+      "fuids",
+      "helo",
+      "helo_reply",
+      "hh",
+      "in_reply_to",
+      "iptype",
+      "last_command",
+      "last_reply_code",
+      "last_reply_msg",
+      "logid",
+      "logtype",
+      "mailfrom",
+      "mime_version",
+      "msg_id",
+      "rcptto",
+      "receiveds",
+      "reply_to",
+      "src_ip",
+      "src_port",
+      "subject",
+      "to",
+      "trans_depth",
+      "transproto",
+      "ts",
+      "uid",
+      "user",
+      "user_agent",
+      "vendor",
+      "x_originating_ip"
+    ],
+    "sxf_probe_smb": [
+      "appproto",
+      "argument",
+      "command",
+      "devname",
+      "ds",
+      "dst_ip",
+      "dst_port",
+      "flags",
+      "flags2",
+      "hh",
+      "iptype",
+      "is_orig",
+      "logid",
+      "logtype",
+      "message_id",
+      "process_id",
+      "src_ip",
+      "src_port",
+      "status",
+      "sub_command",
+      "transproto",
+      "tree",
+      "tree_id",
+      "tree_service",
+      "ts",
+      "uid",
+      "user_id",
+      "username",
+      "vendor",
+      "version",
+      "word_count"
+    ],
+    "sxf_probe_smtp": [
+      "appproto",
+      "bcc",
+      "cc",
+      "date",
+      "devname",
+      "ds",
+      "dst_ip",
+      "dst_port",
+      "file_info",
+      "from",
+      "fuids",
+      "helo",
+      "helo_reply",
+      "hh",
+      "in_reply_to",
+      "iptype",
+      "last_command",
+      "last_reply_code",
+      "last_reply_msg",
+      "logid",
+      "logtype",
+      "mailfrom",
+      "mime_version",
+      "msg_id",
+      "rcptto",
+      "receiveds",
+      "reply_to",
+      "src_ip",
+      "src_port",
+      "subject",
+      "to",
+      "trans_depth",
+      "transproto",
+      "ts",
+      "uid",
+      "user",
+      "user_agent",
+      "vendor",
+      "x_originating_ip"
+    ]
+  },
+  "fields": {
+    "Additional": {
+      "runtime_types": [
+        "{'array': 'auto'}"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "[]"
+      ],
+      "oml_read": true
+    },
+    "Answers": {
+      "runtime_types": [
+        "{'array': 'obj'}"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "[{\"meta\":\"obj\",\"name\":\"obj\",\"value\":{\"Obj\":{\"Class\":{\"meta\":\"digit\",\"name\":\"Class\",\"value\":{\"Digit\":1}},\"RDLength\":{\"meta\":\"digit\",\"name\":\"RDLength\",\"value\":{\"Digit\":4}},\"RData\":{…"
+      ],
+      "oml_read": true
+    },
+    "Authority": {
+      "runtime_types": [
+        "{'array': 'auto'}"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "[]"
+      ],
+      "oml_read": true
+    },
+    "DSReq": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "20250522"
+      ],
+      "oml_read": true
+    },
+    "DSRsp": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "20250522"
+      ],
+      "oml_read": true
+    },
+    "HHReq": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "10"
+      ],
+      "oml_read": true
+    },
+    "HHRsp": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "10"
+      ],
+      "oml_read": true
+    },
+    "Questions": {
+      "runtime_types": [
+        "{'array': 'obj'}"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "[{\"meta\":\"obj\",\"name\":\"obj\",\"value\":{\"Obj\":{\"QClass\":{\"meta\":\"digit\",\"name\":\"QClass\",\"value\":{\"Digit\":1}},\"QName\":{\"meta\":\"chars\",\"name\":\"QName\",\"value\":{\"Chars\":\"2.9.9.9.in-addr.…"
+      ],
+      "oml_read": true
+    },
+    "aa": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "aclasses": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "ad": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "afver": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        4,
+        5
+      ],
+      "sample_values": [
+        "TS3.0.91.12428 Build20241231"
+      ],
+      "oml_read": true
+    },
+    "ancnt": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "answers": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "192.168.1.1"
+      ],
+      "oml_read": true
+    },
+    "appproto": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "SMB",
+        "HTTP",
+        "DNS"
+      ],
+      "oml_read": true
+    },
+    "arcnt": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "argument": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "{\\\"file_id\\\":171800789269}"
+      ],
+      "oml_read": true
+    },
+    "attack_count": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "atypes": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "bcc": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "cc": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "",
+        "\\\"=?gb2312?B?yczRx7ar?=\\\" <358472841@qq.com>"
+      ],
+      "oml_read": true
+    },
+    "cd": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "cf": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "128",
+        "385"
+      ],
+      "oml_read": true
+    },
+    "command": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "6"
+      ],
+      "oml_read": true
+    },
+    "cookie": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "JSESSIONID=g545C2Tm9w183JfWFN52xgLaR7jLmiY85q8sU3mxGsUqCoaKXBkR!701969372"
+      ],
+      "oml_read": true
+    },
+    "date": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "Wed, 2 Sep 2026 19:46:22 +0800",
+        "Wed, 2 Sep 2026 09:22:34 +0800",
+        "Wed, 2 Sep 2026 10:57:51 +0800"
+      ],
+      "oml_read": true
+    },
+    "devname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "SANGFOR STA"
+      ],
+      "oml_read": true
+    },
+    "ds": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "20250522",
+        "20250521"
+      ],
+      "oml_read": true
+    },
+    "dst_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "dst_ip_req": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "60.2.8.133"
+      ],
+      "oml_read": true
+    },
+    "dst_ip_rsp": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "172.16.211.111"
+      ],
+      "oml_read": true
+    },
+    "dst_port": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "445",
+        "80",
+        "53"
+      ],
+      "oml_read": true
+    },
+    "dst_port_req": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "80"
+      ],
+      "oml_read": true
+    },
+    "dst_port_rsp": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "65127"
+      ],
+      "oml_read": true
+    },
+    "duration": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "31"
+      ],
+      "oml_read": true
+    },
+    "dzone": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2,
+        4,
+        5
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": true
+    },
+    "expires": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "file_info": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "[{\\\"charset\\\":\\\"us-ascii\\\",\\\"depth\\\":2,\\\"extract_bytes\\\":23,\\\"file_type\\\":\\\"body\\\",\\\"fuid\\\":\\\"L88K1PGfQeJ96UuJ3QbMMNa\\\",\\\"is_orig\\\":false,\\\"mime_type\\\":\\\"text/plain\\\",\\\"seen_bytes…",
+        "[{\\\"charset\\\":\\\"GB2312\\\",\\\"depth\\\":3,\\\"extract_bytes\\\":55,\\\"file_type\\\":\\\"body\\\",\\\"fuid\\\":\\\"Lgqkn2TcND51W7GkfprD5jj\\\",\\\"is_orig\\\":false,\\\"mime_type\\\":\\\"text/plain\\\",\\\"seen_bytes\\\"…",
+        "[{\\\"charset\\\":\\\"gb2312\\\",\\\"depth\\\":3,\\\"extract_bytes\\\":508,\\\"file_type\\\":\\\"body\\\",\\\"fuid\\\":\\\"LHL6A9V3ipb9UGfVhGGRS3j\\\",\\\"is_orig\\\":true,\\\"mime_type\\\":\\\"text/html\\\",\\\"seen_bytes\\\":…"
+      ],
+      "oml_read": true
+    },
+    "flags": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "flags2": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "from": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "\\\"xjj1@sip.com\\\" <xjj1@sip.com>",
+        "\\\"sipt1@sipt.com\\\" <sipt1@sipt.com>",
+        "\\\"renxl_sangfor\\\" <renxl_sangfor@126.com>"
+      ],
+      "oml_read": true
+    },
+    "fuids": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "L88K1PGfQeJ96UuJ3QbMMNa\\|L20zB61iepX5Vk1RyXf6F25",
+        "Lgqkn2TcND51W7GkfprD5jj\\|L9w33h9JbBVltfs1QLcK8Ai\\|LMRQEk1SNrI503TkABl2wI2",
+        "LHL6A9V3ipb9UGfVhGGRS3j"
+      ],
+      "oml_read": true
+    },
+    "helo": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "sangfor-6f08855"
+      ],
+      "oml_read": true
+    },
+    "helo_reply": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "mail\\|PIPELINING\\|AUTH LOGIN PLAIN \\|AUTH=LOGIN PLAIN\\|coremail 1Uxr2xKj7kG0xkI17xGrU7I0s8FY2U3Uj8Cz28x1UUUUU7Ic2I0Y2UF7MxP0UCa0xDrUUUUj\\|STARTTLS\\|8BITMIME"
+      ],
+      "oml_read": true
+    },
+    "hh": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "10",
+        "16",
+        "20"
+      ],
+      "oml_read": true
+    },
+    "host": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "jh.tszscq.org"
+      ],
+      "oml_read": true
+    },
+    "id": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "in_reply_to": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "iptype": {
+      "runtime_types": [
+        "chars",
+        "digit"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "4"
+      ],
+      "oml_read": true
+    },
+    "is_orig": {
+      "runtime_types": [
+        "bool"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "True"
+      ],
+      "oml_read": true
+    },
+    "l3proto": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "l7proto": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "51"
+      ],
+      "oml_read": true
+    },
+    "last_command": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "."
+      ],
+      "oml_read": true
+    },
+    "last_reply_code": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "250"
+      ],
+      "oml_read": true
+    },
+    "last_reply_msg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "Mail OK queued as smtp1,C8mowAAHbvqVec1a7XMaDA--.50836S2 1523415455"
+      ],
+      "oml_read": true
+    },
+    "length": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "38",
+        "54"
+      ],
+      "oml_read": true
+    },
+    "logid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "47881916615892",
+        "47879314647529",
+        "47814774406879"
+      ],
+      "oml_read": true
+    },
+    "logtype": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "smb",
+        "http_session",
+        "netflow"
+      ],
+      "oml_read": true
+    },
+    "mailfrom": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "FROM: <renxl_sangfor@126.com>"
+      ],
+      "oml_read": true
+    },
+    "message_id": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1142"
+      ],
+      "oml_read": true
+    },
+    "method": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "POST"
+      ],
+      "oml_read": true
+    },
+    "mime_version": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "1.0"
+      ],
+      "oml_read": true
+    },
+    "msg_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "<201809181946228522042@sip.com>",
+        "<2018080709223400759812@sipt.com>",
+        "<201804111057411092148@126.com>"
+      ],
+      "oml_read": true
+    },
+    "nAppCrc": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "643473918"
+      ],
+      "oml_read": true
+    },
+    "nNetAction": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "nPolicyId": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "2416496260"
+      ],
+      "oml_read": true
+    },
+    "nPrivateType": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "51"
+      ],
+      "oml_read": true
+    },
+    "nProtocol": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "TCP"
+      ],
+      "oml_read": true
+    },
+    "nServCrc": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "3281598801"
+      ],
+      "oml_read": true
+    },
+    "nType": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "nscnt": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "opcode": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "process_id": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "65279"
+      ],
+      "oml_read": true
+    },
+    "qclasses": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "qdcnt": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "qr": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "qtypes": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "12"
+      ],
+      "oml_read": true
+    },
+    "queries": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "2.9.9.9.in-addr.arpa"
+      ],
+      "oml_read": true
+    },
+    "ra": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "rcode": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "rcptto": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "TO: <573069742@qq.com>\\|TO: <358472841@qq.com>"
+      ],
+      "oml_read": true
+    },
+    "rd": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "receiveds": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "from pc-PC ([200.200.221.73])\\t(envelope-sender <xjj1@sip.com>)\\tby 200.200.221.86 with ESMTP\\tfor <xjj_ser@sip.com>; Tue, 18 Sep 2018 19:46:26 +0800",
+        "from pc-PC ([200.200.221.82])\\t(envelope-sender <sipt1@sipt.com>)\\tby 200.200.221.76 with ESMTP\\tfor <sipt2@sipt.com>; Tue, 07 Aug 2018 09:22:57 +0800",
+        ""
+      ],
+      "oml_read": true
+    },
+    "referer": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "http://jh.tszscq.org/tskjjh/login/login!qtlogin.do"
+      ],
+      "oml_read": true
+    },
+    "reply_to": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "req_body": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "username=baijie661102&password=661102&yzm=7966"
+      ],
+      "oml_read": true
+    },
+    "req_body_len": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "46"
+      ],
+      "oml_read": true
+    },
+    "req_content_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "application/x-www-form-urlencoded"
+      ],
+      "oml_read": true
+    },
+    "req_head": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "POST /tskjjh/login/login!check.do?t=0.2378349116086358 HTTP/1.1\\r\\nHost: jh.tszscq.org\\r\\nConnection: keep-alive\\r\\nContent-Length: 46\\r\\nAccept: */*\\r\\nOrigin: http://jh.tszscq.o…"
+      ],
+      "oml_read": true
+    },
+    "req_len": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "628"
+      ],
+      "oml_read": true
+    },
+    "req_ts": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "1747879314120"
+      ],
+      "oml_read": true
+    },
+    "request_flow": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "571"
+      ],
+      "oml_read": true
+    },
+    "request_pack": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "6"
+      ],
+      "oml_read": true
+    },
+    "response_flow": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "421"
+      ],
+      "oml_read": true
+    },
+    "response_pack": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "5"
+      ],
+      "oml_read": true
+    },
+    "rsp_body": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "5"
+      ],
+      "oml_read": true
+    },
+    "rsp_body_len": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "rsp_content_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "rsp_head": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "HTTP/1.1 200 OK\\r\\nDate: Thu, 22 Nov 2018 01:38:16 GMT\\r\\nContent-Length: 1\\r\\nContent-Language: zh-CN\\r\\n\\r\\n"
+      ],
+      "oml_read": true
+    },
+    "rsp_len": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "101"
+      ],
+      "oml_read": true
+    },
+    "rsp_ts": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "1747879314123"
+      ],
+      "oml_read": true
+    },
+    "server": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "session_start": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1747814770"
+      ],
+      "oml_read": true
+    },
+    "session_state": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "4"
+      ],
+      "oml_read": true
+    },
+    "session_time": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "src_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "src_ip_req": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "172.16.211.111"
+      ],
+      "oml_read": true
+    },
+    "src_ip_rsp": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "60.2.8.133"
+      ],
+      "oml_read": true
+    },
+    "src_port": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "50877",
+        "65127",
+        "53729"
+      ],
+      "oml_read": true
+    },
+    "src_port_req": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "65127"
+      ],
+      "oml_read": true
+    },
+    "src_port_rsp": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "80"
+      ],
+      "oml_read": true
+    },
+    "status": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "status_code": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "200"
+      ],
+      "oml_read": true
+    },
+    "sub_command": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "subject": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "mail_3",
+        "=?GB2312?B?zsS8/snzvMajrM7EvP7T0Lrz17rD+6OsINPQxNrI3Q==?=",
+        "=?gb2312?B?1f2zo9PKvP6yu7T4uL28/g==?="
+      ],
+      "oml_read": true
+    },
+    "szone": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        2,
+        4,
+        5
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": true
+    },
+    "tc": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "to": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "xjj_ser <xjj_ser@sip.com>",
+        "sipt2 <sipt2@sipt.com>",
+        "\\\"573069742\\\" <573069742@qq.com>"
+      ],
+      "oml_read": true
+    },
+    "trans_depth": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "transproto": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "TCP",
+        "UDP"
+      ],
+      "oml_read": true
+    },
+    "tree": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "\\u0000"
+      ],
+      "oml_read": true
+    },
+    "tree_id": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "49"
+      ],
+      "oml_read": true
+    },
+    "tree_service": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "\\u0000"
+      ],
+      "oml_read": true
+    },
+    "ts": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "2026-09-02T02:45:16",
+        "2026-09-02T02:01:54",
+        "2026-09-02T08:06:14"
+      ],
+      "oml_read": true
+    },
+    "ttls": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "60"
+      ],
+      "oml_read": true
+    },
+    "uid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "2729001902",
+        "3789395679",
+        "540438718"
+      ],
+      "oml_read": true
+    },
+    "uri": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "/tskjjh/login/login!check.do?t=0.2378349116086358"
+      ],
+      "oml_read": true
+    },
+    "user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "xjj_ser@sip.com",
+        "sipt2@sipt.com",
+        "renxl_sangfor"
+      ],
+      "oml_read": true
+    },
+    "user_agent": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.90 Safari/537.36",
+        "Foxmail 7, 2, 6, 40[cn]",
+        "Foxmail 6, 15, 201, 23 [en]"
+      ],
+      "oml_read": true
+    },
+    "user_id": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "87960930222193"
+      ],
+      "oml_read": true
+    },
+    "username": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "anonymous"
+      ],
+      "oml_read": true
+    },
+    "vendor": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "sangfor"
+      ],
+      "oml_read": true
+    },
+    "version": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": true
+    },
+    "word_count": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "x_forwarded_for": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "x_originating_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "z": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "appproto",
+        "argument",
+        "command",
+        "devname",
+        "ds",
+        "dst_ip",
+        "dst_port",
+        "flags",
+        "flags2",
+        "hh",
+        "iptype",
+        "is_orig",
+        "logid",
+        "logtype",
+        "message_id",
+        "process_id",
+        "src_ip",
+        "src_port",
+        "status",
+        "sub_command",
+        "transproto",
+        "tree",
+        "tree_id",
+        "tree_service",
+        "ts",
+        "uid",
+        "user_id",
+        "username",
+        "vendor",
+        "version",
+        "word_count"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "DSReq",
+        "DSRsp",
+        "HHReq",
+        "HHRsp",
+        "afver",
+        "appproto",
+        "cookie",
+        "devname",
+        "ds",
+        "dst_ip",
+        "dst_ip_req",
+        "dst_ip_rsp",
+        "dst_port",
+        "dst_port_req",
+        "dst_port_rsp",
+        "duration",
+        "dzone",
+        "expires",
+        "hh",
+        "host",
+        "iptype",
+        "logid",
+        "logtype",
+        "method",
+        "referer",
+        "req_body",
+        "req_body_len",
+        "req_content_type",
+        "req_head",
+        "req_len",
+        "req_ts",
+        "rsp_body",
+        "rsp_body_len",
+        "rsp_content_type",
+        "rsp_head",
+        "rsp_len",
+        "rsp_ts",
+        "server",
+        "src_ip",
+        "src_ip_req",
+        "src_ip_rsp",
+        "src_port",
+        "src_port_req",
+        "src_port_rsp",
+        "status_code",
+        "szone",
+        "transproto",
+        "ts",
+        "uid",
+        "uri",
+        "user_agent",
+        "vendor",
+        "x_forwarded_for"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "appproto",
+        "attack_count",
+        "devname",
+        "ds",
+        "dst_ip",
+        "dst_port",
+        "hh",
+        "iptype",
+        "l3proto",
+        "l7proto",
+        "logid",
+        "logtype",
+        "nAppCrc",
+        "nNetAction",
+        "nPolicyId",
+        "nPrivateType",
+        "nProtocol",
+        "nServCrc",
+        "nType",
+        "request_flow",
+        "request_pack",
+        "response_flow",
+        "response_pack",
+        "session_start",
+        "session_state",
+        "session_time",
+        "src_ip",
+        "src_port",
+        "transproto",
+        "ts",
+        "uid",
+        "vendor"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "Questions",
+        "aa",
+        "ad",
+        "afver",
+        "ancnt",
+        "appproto",
+        "arcnt",
+        "cd",
+        "cf",
+        "devname",
+        "ds",
+        "dst_ip",
+        "dst_port",
+        "dzone",
+        "hh",
+        "id",
+        "iptype",
+        "length",
+        "logid",
+        "logtype",
+        "nscnt",
+        "opcode",
+        "qclasses",
+        "qdcnt",
+        "qr",
+        "qtypes",
+        "queries",
+        "ra",
+        "rcode",
+        "rd",
+        "src_ip",
+        "src_port",
+        "szone",
+        "tc",
+        "transproto",
+        "ts",
+        "uid",
+        "vendor",
+        "z"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "Additional",
+        "Answers",
+        "Authority",
+        "Questions",
+        "aa",
+        "aclasses",
+        "ad",
+        "afver",
+        "ancnt",
+        "answers",
+        "appproto",
+        "arcnt",
+        "atypes",
+        "cd",
+        "cf",
+        "devname",
+        "ds",
+        "dst_ip",
+        "dst_port",
+        "dzone",
+        "hh",
+        "id",
+        "iptype",
+        "length",
+        "logid",
+        "logtype",
+        "nscnt",
+        "opcode",
+        "qclasses",
+        "qdcnt",
+        "qr",
+        "qtypes",
+        "queries",
+        "ra",
+        "rcode",
+        "rd",
+        "src_ip",
+        "src_port",
+        "szone",
+        "tc",
+        "transproto",
+        "ts",
+        "ttls",
+        "uid",
+        "vendor",
+        "z"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "appproto",
+        "cc",
+        "date",
+        "devname",
+        "ds",
+        "dst_ip",
+        "dst_port",
+        "file_info",
+        "from",
+        "fuids",
+        "hh",
+        "in_reply_to",
+        "iptype",
+        "logid",
+        "logtype",
+        "mime_version",
+        "msg_id",
+        "receiveds",
+        "reply_to",
+        "src_ip",
+        "src_port",
+        "subject",
+        "to",
+        "trans_depth",
+        "transproto",
+        "ts",
+        "uid",
+        "user",
+        "user_agent",
+        "vendor",
+        "x_originating_ip"
+      ]
+    },
+    {
+      "line_no": 7,
+      "status": "OK",
+      "fields": [
+        "appproto",
+        "cc",
+        "date",
+        "devname",
+        "ds",
+        "dst_ip",
+        "dst_port",
+        "file_info",
+        "from",
+        "fuids",
+        "hh",
+        "in_reply_to",
+        "iptype",
+        "logid",
+        "logtype",
+        "mime_version",
+        "msg_id",
+        "receiveds",
+        "reply_to",
+        "src_ip",
+        "src_port",
+        "subject",
+        "to",
+        "trans_depth",
+        "transproto",
+        "ts",
+        "uid",
+        "user",
+        "user_agent",
+        "vendor",
+        "x_originating_ip"
+      ]
+    },
+    {
+      "line_no": 8,
+      "status": "OK",
+      "fields": [
+        "appproto",
+        "bcc",
+        "cc",
+        "date",
+        "devname",
+        "ds",
+        "dst_ip",
+        "dst_port",
+        "file_info",
+        "from",
+        "fuids",
+        "helo",
+        "helo_reply",
+        "hh",
+        "in_reply_to",
+        "iptype",
+        "last_command",
+        "last_reply_code",
+        "last_reply_msg",
+        "logid",
+        "logtype",
+        "mailfrom",
+        "mime_version",
+        "msg_id",
+        "rcptto",
+        "receiveds",
+        "reply_to",
+        "src_ip",
+        "src_port",
+        "subject",
+        "to",
+        "trans_depth",
+        "transproto",
+        "ts",
+        "uid",
+        "user",
+        "user_agent",
+        "vendor",
+        "x_originating_ip"
+      ]
+    }
+  ]
+}

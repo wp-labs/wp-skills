@@ -1,0 +1,153 @@
+// OML 骨架：所有 package 统一的段落顺序。<<...>> 为必须替换的槽位，// [可选] 为按证据取舍的段落。
+// behavior.layer/type/operation/outcome 的取值依据 references/behavior-judgement.md 与 org-desc.md；
+// 按日志类别的取值表仍待规范设计者提供，在此之前槽位必须写出依据，不得凭感觉填。
+name : <<rule 名，即 rule 头 / 之后的部分>>
+rule : <<package>>/<<rule 名>>
+---
+// 注意：语句行尾不得带 // 注释（引擎会把注释并入下一语句报 invalid symbol），注释必须独占一行。
+// 注意：每深一层缩进 4 个空格，同一对象的成员对齐，}; 与打开语句对齐。
+// 注意：sip、dip 各自存在时都要有 GeoIP 查询（__dip_* 与 __sip_* 同构）。
+// 注意：geo/system/organization 写在 endpoint 里面，不抽成 __obj/__opt，不用 skip_empty。
+// 注意：tenant_id 直接写常量，不定义 __tenant_id。
+// ---- 1. __ 临时值：每个必须被后续消费；同一来源值只归一一次 ----
+__now = Now::time();
+__device_ip: ip = read(wp_src_ip);
+// 无时区文本=8；Unix 时间戳=0
+__occur_time = pipe read(<<来源时间字段>>) | Time::to_ts_zone(8, ms);
+// [可选] 无 IP 语义则整段删除
+__sip: ip = read(<<源 IP 字段>>);
+__dip: ip = read(<<目的 IP 字段>>);
+// GeoIP 先 intranet_replace；资产查询（__*_asset_*）不要 intranet_replace
+__sip_ip_num = pipe @__sip | intranet_replace("202.106.0.0") | ip_to_biguint;
+__sip_country_code, __sip_country_name, __sip_province_name, __sip_city_name, __sip_continent_name, __sip_latitude, __sip_longitude = select country_iso_code, country_name, province_name, city_name, continent_name, latitude, longitude from geo.ip_geo where start_ip_num <= @__sip_ip_num and end_ip_num >= @__sip_ip_num order by start_ip_num desc limit 1;
+__sip_asset_num = pipe @__sip | ip_to_biguint;
+__sip_asset_id, __sip_asset_name, __sip_asset_type, __sip_system_id, __sip_system_name, __sip_company_name = select asset_id, asset_name, asset_type, system_id, system_name, company_name from asset.v_asset_subject_exclude_biz where start_ip_num <= @__sip_asset_num and end_ip_num >= @__sip_asset_num order by start_ip_num desc limit 1;
+// sip+dip 同时存在才计算
+__direction = access_direct(@__sip, @__dip) | on_fail('unknown');
+__log_id = read(<<来源日志 id 字段；没有则 wp_event_id>>);
+// 复合表达式（fmt/管道/calc）先绑定到 __ 变量，对象成员里只 read：
+__subject_ref_id = fmt("endpoint::{__sip}", @__sip);
+__object_ref_id = fmt("endpoint::{__dip}", @__dip);
+__evidence_ref = fmt("source_record:{__log_id}", @__log_id);
+__outcome = match read(<<结果/动作字段>>) {
+    chars(<<来源值>>) => chars(<<allowed|denied|success|failed|observed|unknown>>);
+    _ => chars(unknown);
+};
+
+// ---- 2. meta ----
+meta = object {
+    schema_version = chars("2.0");
+        event_id = read(wp_event_id);
+    occur_time = read(__occur_time);
+    ingest_time = pipe @__now | Time::to_ts_ms;
+    parse_time = pipe @__now | Time::to_ts_ms;
+    mapping_id = chars(<<vendor>>.<<log_type>>.behavior.v1);
+    data_source = object {
+        vendor = chars(<<vendor>>);
+        product = chars(<<product>>);
+        category = chars(<<auth|network|audit|system|alert>>);
+        instance_id = read(__device_ip);
+    };
+    source_record = object {
+        log_id = read(__log_id);
+        log_type = read(log_type);
+        log_name = read(log_desc);
+        record_kind = chars(<<activity|finding|inventory|state|remediation>>);
+    };
+};
+event_kind = chars(behavior);
+
+// ---- 3. behavior ----
+behavior = object {
+    layer = chars(<<network|system|application>>);
+    type = chars(<<appear|read|change|disappear|flow>>);
+    operation = chars(<<归属上述类型的动作名>>);
+    outcome = read(__outcome);
+};
+
+// ---- 4. subject / object：身份缺失则整段省略，不写空对象、不写占位 ref_id ----
+subject = object {
+    ref_id = read(__subject_ref_id);
+    entity_type = chars(endpoint);
+    endpoint = object {
+        ip = read(__sip);
+        asset_id = read(__sip_asset_id);
+        asset_name = read(__sip_asset_name);
+        asset_type = read(__sip_asset_type);
+        geo = object {
+            country_code = read(__sip_country_code);
+            country = read(__sip_country_name);
+            province = read(__sip_province_name);
+            city = read(__sip_city_name);
+            continent_name = read(__sip_continent_name);
+            latitude = read(__sip_latitude);
+            longitude = read(__sip_longitude);
+        };
+        system = object {
+            id = read(__sip_system_id);
+            name = read(__sip_system_name);
+        };
+        organization = object {
+            name = read(__sip_company_name);
+        };
+    };
+};
+// object = object { ref_id = read(__object_ref_id); ... };   // 同 subject 结构
+
+// ---- 5. carriers [可选]：只有真实承载关系才写；没有就整段省略 ----
+
+// ---- 6. facets [可选]：只用已登记的领域键 ----
+facets = object {
+    network = object {
+        direction = read(__direction);
+    };
+};
+
+// ---- 7. observation [可选] ----
+// 检测类：action = detect，断言完整；非检测类放行/阻断：action = record，断言只放 conclusion。
+observation = object {
+    observation_id = read(wp_event_id);
+    observer = object {
+        ref_id = chars(application::<<product>>);
+        entity_type = chars(application);
+        application = object {
+            name = chars(<<product>>);
+        };
+    };
+    action = chars(<<record|detect|assess>>);
+    assertion = object {
+        title = read(<<告警标题字段>>);
+        rule = read(<<规则字段>>);
+        conclusion = read(<<处置结论字段>>);
+        severity = read(<<严重度字段>>);
+    };
+    evidence_refs = array {
+        read(__evidence_ref);
+    };
+};
+
+// ---- 8. extensions：只放未被上面任何位置消费的来源字段 ----
+extensions = object {
+    source_private = object {
+        <<字段名>> = read(<<字段名>>);
+    };
+};
+
+// ---- 9. 五个顶层兼容字段（逐级 is_empty 兜底到空字符串；读原始字段，不读带 ip 类型的 __ 变量）----
+attacker_entity = match read(<<攻击者/源 IP 原始字段>>) {
+    is_empty() => chars("");
+    _ => read(<<攻击者/源 IP 原始字段>>);
+};
+victim_entity = match read(<<受害者/目的 IP 原始字段>>) {
+    is_empty() => chars("");
+    _ => read(<<受害者/目的 IP 原始字段>>);
+};
+attacker_ip = match read(<<攻击者/源 IP 原始字段>>) {
+    is_empty() => chars("");
+    _ => read(<<攻击者/源 IP 原始字段>>);
+};
+victim_ip = match read(<<受害者/目的 IP 原始字段>>) {
+    is_empty() => chars("");
+    _ => read(<<受害者/目的 IP 原始字段>>);
+};
+occur_time = read(__occur_time);

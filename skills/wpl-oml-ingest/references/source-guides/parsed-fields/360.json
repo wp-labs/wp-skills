@@ -1,0 +1,2285 @@
+{
+  "package": "360",
+  "wpl": "models/wpl/360/parse.wpl",
+  "sample": "data/in_dat/360/gen.dat",
+  "sample_sha256": "5b3c1b7fb1967cafe5b962ed5e2575eae5a10c9c7d2486832ed09f1d1c16782a",
+  "input_count": 10,
+  "parse_ok": 10,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "360_active_defense_log": [
+      "asset_username",
+      "attack_ip",
+      "attack_mac",
+      "attack_machine",
+      "attack_process",
+      "clientip",
+      "computername",
+      "ctime",
+      "dst_process",
+      "hips_desc",
+      "hips_result_type",
+      "hips_subtype",
+      "hips_type",
+      "id",
+      "intercept_time",
+      "lan_type",
+      "m2",
+      "plat_id",
+      "record_tm",
+      "risk_file",
+      "risk_ip",
+      "risk_opt",
+      "risk_url",
+      "src_process",
+      "src_process_md5",
+      "sysmaclist",
+      "username"
+    ],
+    "360_device_audit": [
+      "ctime",
+      "plat_id",
+      "send_time"
+    ],
+    "360_edr_hotpatch_intercept_log": [
+      "ctime",
+      "id",
+      "mtime",
+      "plat_id",
+      "rule_id"
+    ],
+    "360_exthost_device_violation_log": [
+      "ctime",
+      "id",
+      "ltime",
+      "plat_id"
+    ],
+    "360_exthost_netcontrol_illegal_net_log": [
+      "ctime",
+      "ltime",
+      "mtime",
+      "plat_id",
+      "report_status"
+    ],
+    "360_exthost_sdmgr_virus_log": [
+      "ctime",
+      "file_create_time",
+      "file_modify_time",
+      "file_path",
+      "found_time",
+      "handle_time",
+      "ltime",
+      "mtime",
+      "plat_id"
+    ],
+    "360_gtmaphenixdb_dlp_outfile_audit_log": [
+      "create_time",
+      "plat_id",
+      "send_time"
+    ],
+    "360_leakfix_system_log": [
+      "ctime",
+      "ltime",
+      "mtime",
+      "plat_id",
+      "publishdate"
+    ],
+    "360_netconnect_audit": [
+      "ctime",
+      "send_time",
+      "send_time_end"
+    ],
+    "ignore": []
+  },
+  "fields": {
+    "action": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "阻断"
+      ],
+      "oml_read": true
+    },
+    "action_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "09/02/26-11:00:00.000000"
+      ],
+      "oml_read": true
+    },
+    "asset_departmentname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "asset_username": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_values": [
+        "hsakdjklas#@$%阿利克水泥钉金卡三年",
+        "",
+        "hsakdjklas使用人"
+      ],
+      "oml_read": true
+    },
+    "attack_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "attack_mac": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "attack_machine": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "attack_process": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "attack_protocol": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": false
+    },
+    "audit_filename": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "syslog.zip"
+      ],
+      "oml_read": true
+    },
+    "center_city": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "北京市"
+      ],
+      "oml_read": false
+    },
+    "center_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "center_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "本地中心"
+      ],
+      "oml_read": false
+    },
+    "client_group_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        10
+      ],
+      "sample_values": [
+        "21"
+      ],
+      "oml_read": true
+    },
+    "client_group_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        10
+      ],
+      "sample_values": [
+        "qsl"
+      ],
+      "oml_read": true
+    },
+    "client_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "qiushilong-PC"
+      ],
+      "oml_read": true
+    },
+    "clientip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "cmp_loginuser": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        8,
+        10
+      ],
+      "sample_values": [
+        "qiushilong"
+      ],
+      "oml_read": true
+    },
+    "computername": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_values": [
+        "qiushilong-PC",
+        "WIN-LA077DIBHRH",
+        "kevintest的Mac"
+      ],
+      "oml_read": true
+    },
+    "content_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "count_byte": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "771"
+      ],
+      "oml_read": true
+    },
+    "create_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "ctime": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00",
+        "2026-09-02T18:24:01",
+        "2026-09-02T03:00:00"
+      ],
+      "oml_read": true
+    },
+    "deal_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7,
+        8
+      ],
+      "sample_values": [
+        "blockandalarm",
+        "nothing",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "deleted": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "description": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "DESKTOP-SKNR6QR上尝试有线无线网卡共用"
+      ],
+      "oml_read": true
+    },
+    "device_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "device_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "便携设备"
+      ],
+      "oml_read": true
+    },
+    "devicemodel": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "download_file": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "download_flag": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "download_string": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "dst_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "dst_port": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "8080"
+      ],
+      "oml_read": true
+    },
+    "dst_process": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "",
+        "c:\\\\windows\\\\fonts\\\\taskhost.exe"
+      ],
+      "oml_read": true
+    },
+    "duration": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "duration_num": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "event_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "b563ea44-abd9-43e8-b44e-793bd11f1804"
+      ],
+      "oml_read": true
+    },
+    "event_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "wired_wifi_together_banned"
+      ],
+      "oml_read": true
+    },
+    "file_create_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "file_modify_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "file_path": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "C:\\\\Users\\\\qiushilong\\\\Desktop\\\\FD样本\\\\FD样本\\\\Trojan..Win32.Emotet.BE\\\\787B03FEB0BD3BBF3BE3F5AEDDF8C64D"
+      ],
+      "oml_read": true
+    },
+    "found_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "group_id": {
+      "runtime_types": [
+        "chars",
+        "digit"
+      ],
+      "observed_records": [
+        2,
+        6,
+        8
+      ],
+      "sample_values": [
+        "40",
+        "5",
+        "21"
+      ],
+      "oml_read": true
+    },
+    "group_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7,
+        8
+      ],
+      "sample_values": [
+        "zyy",
+        "qsl"
+      ],
+      "oml_read": true
+    },
+    "handle_mode": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "manual"
+      ],
+      "oml_read": true
+    },
+    "handle_result": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4,
+        5
+      ],
+      "sample_values": [
+        "0",
+        "未处理的病毒"
+      ],
+      "oml_read": true
+    },
+    "handle_result_detail": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "未处理的病毒"
+      ],
+      "oml_read": true
+    },
+    "handle_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "hips_desc": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "360文档保护已经开启",
+        "进程创建"
+      ],
+      "oml_read": true
+    },
+    "hips_result_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "0",
+        "4"
+      ],
+      "oml_read": true
+    },
+    "hips_subtype": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "hips_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "2",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "hit_layer": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_values": [
+        "71",
+        "85756950",
+        "09f054a8-aaa1-40d9-b545-57adc7786dcf"
+      ],
+      "oml_read": true
+    },
+    "ignoredate": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "illegal_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "dns"
+      ],
+      "oml_read": true
+    },
+    "inactivity": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5,
+        7,
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "incept_byte": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "211"
+      ],
+      "oml_read": true
+    },
+    "installdate": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "2026-09-02 11:00:00"
+      ],
+      "oml_read": true
+    },
+    "intercept_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00",
+        "2026-09-02T18:49:59"
+      ],
+      "oml_read": true
+    },
+    "ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "is_xc": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": true
+    },
+    "kbid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "KB5012170"
+      ],
+      "oml_read": true
+    },
+    "lan_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "local_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6,
+        7
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "ltime": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        5,
+        6,
+        7,
+        9
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00",
+        "2026-09-02T03:00:00"
+      ],
+      "oml_read": true
+    },
+    "m2": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_values": [
+        "a17f1890bb3e71a61d8be6fe71d71b73fa02c41e2914",
+        "f5c9f237a1bcf5c9923f7606ffda9c0c170993b12b40",
+        "e56c345a91c17c571900b5c913da87229b14bf21059b"
+      ],
+      "oml_read": true
+    },
+    "mac": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        6,
+        10
+      ],
+      "sample_values": [
+        "00:0C:29:91:5C:4F",
+        "E4-54-E8-43-1D-39"
+      ],
+      "oml_read": true
+    },
+    "mac_address": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "00:0c:29:8d:c6:74"
+      ],
+      "oml_read": true
+    },
+    "manufacturer": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "Kingston"
+      ],
+      "oml_read": true
+    },
+    "md5": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "787b03feb0bd3bbf3be3f5aeddf8c64d"
+      ],
+      "oml_read": true
+    },
+    "mtime": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        4,
+        5,
+        7,
+        9
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "name_md5": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "3d87ad735bbf64e096acd98814424e4a"
+      ],
+      "oml_read": true
+    },
+    "object_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "object_port": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "8080"
+      ],
+      "oml_read": true
+    },
+    "opartion_details": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "[{\\\"detailcontextone\\\":\\\"syslog\\\",\\\"detailcontexttwo\\\":\\\"\\\",\\\"detailhitcount\\\":\\\"出现1次\\\",\\\"detailrule\\\":\\\"手动添加1\\\",\\\"detailtype\\\":\\\"关键字匹配\\\"}]"
+      ],
+      "oml_read": true
+    },
+    "opartion_detailsshow": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "[{\\\"showcontext\\\":\\\"syslog\\\",\\\"showrule\\\":\\\"手动添加1\\\",\\\"showtype\\\":\\\"关键字匹配\\\"}]"
+      ],
+      "oml_read": true
+    },
+    "operate_result": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "operation_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "os_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        6
+      ],
+      "sample_values": [
+        "Windows 10 Pro"
+      ],
+      "oml_read": true
+    },
+    "pid_value": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "plant_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        10
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "plat_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "sample_values": [
+        "1",
+        "4",
+        "2"
+      ],
+      "oml_read": true
+    },
+    "platform_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "platform_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "Windows"
+      ],
+      "oml_read": true
+    },
+    "processname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "360hotfix.exe"
+      ],
+      "oml_read": true
+    },
+    "processname_path": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "C:\\\\program files (x86)\\\\360\\\\360safe"
+      ],
+      "oml_read": true
+    },
+    "protocol": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4,
+        10
+      ],
+      "sample_values": [
+        "tcp",
+        "6"
+      ],
+      "oml_read": true
+    },
+    "public_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "publishdate": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "record_tm": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00",
+        "2026-09-02T00:00:00"
+      ],
+      "oml_read": true
+    },
+    "regular_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "手动添加1"
+      ],
+      "oml_read": true
+    },
+    "repair_suggestions": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "report_status": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "reported_data_ide": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "reported_to": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "risk_file": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "risk_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "risk_opt": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "",
+        "进程创建"
+      ],
+      "oml_read": true
+    },
+    "risk_url": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "rule_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "1000014"
+      ],
+      "oml_read": true
+    },
+    "rule_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "ApacheStruts2远程代码执行漏洞攻击(S2_057)"
+      ],
+      "oml_read": true
+    },
+    "rule_version": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "01"
+      ],
+      "oml_read": true
+    },
+    "scan_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "scan_mode": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "18"
+      ],
+      "oml_read": true
+    },
+    "scan_time": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "1788318000"
+      ],
+      "oml_read": true
+    },
+    "secret_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        8
+      ],
+      "sample_values": [
+        "内部"
+      ],
+      "oml_read": true
+    },
+    "send_byte": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "560"
+      ],
+      "oml_read": true
+    },
+    "send_time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        3,
+        8,
+        10
+      ],
+      "sample_values": [
+        "2026-09-02T03:00:00",
+        "2026-09-02T11:00:00"
+      ],
+      "oml_read": true
+    },
+    "send_time_end": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "2026-09-02T03:00:00"
+      ],
+      "oml_read": true
+    },
+    "server_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "www.baidu.com"
+      ],
+      "oml_read": true
+    },
+    "severitylevel": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "高危漏洞"
+      ],
+      "oml_read": true
+    },
+    "severitylevel_detail": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "source_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "source_log_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_values": [
+        "active_defense_log",
+        "device_audit",
+        "360edr_hotpatch_intercept_log"
+      ],
+      "oml_read": false
+    },
+    "source_port": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        10
+      ],
+      "sample_values": [
+        "50435"
+      ],
+      "oml_read": true
+    },
+    "src_ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "src_port": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "36938"
+      ],
+      "oml_read": true
+    },
+    "src_process": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "",
+        "c:\\\\windows\\\\system32\\\\cmd.exe"
+      ],
+      "oml_read": true
+    },
+    "src_process_md5": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2
+      ],
+      "sample_values": [
+        "",
+        "ad7b9c14083b52bc532fba5948342b98"
+      ],
+      "oml_read": true
+    },
+    "status": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "unrepaired"
+      ],
+      "oml_read": true
+    },
+    "status_code": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "summary": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "sysiplist": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7
+      ],
+      "sample_values": [
+        "192.168.180.237;fe80::4b1f:a89:585b:e1a0%ens33"
+      ],
+      "oml_read": true
+    },
+    "sysmaclist": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "sample_values": [
+        "00:0C:29:91:5C:4F",
+        "14:A0:F8:9A:9B:F5",
+        "00:50:56:35:9e:b4"
+      ],
+      "oml_read": true
+    },
+    "threat_level": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "高危"
+      ],
+      "oml_read": true
+    },
+    "threat_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "ApacheStruts2远程代码执行漏洞攻击(S2_057)"
+      ],
+      "oml_read": true
+    },
+    "threat_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        4
+      ],
+      "sample_values": [
+        "远程代码执行"
+      ],
+      "oml_read": true
+    },
+    "trigger_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "2"
+      ],
+      "oml_read": true
+    },
+    "type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "unrepaired"
+      ],
+      "oml_read": true
+    },
+    "typename": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "新加卷"
+      ],
+      "oml_read": true
+    },
+    "updateid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        "33263bb7-a99d-45ec-93c2-2bbef2e97449"
+      ],
+      "oml_read": true
+    },
+    "username": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sample_values": [
+        "qiushilong",
+        "",
+        "root"
+      ],
+      "oml_read": true
+    },
+    "vendors": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        9
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "vid_value": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        ""
+      ],
+      "oml_read": true
+    },
+    "virus_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "100"
+      ],
+      "oml_read": true
+    },
+    "virus_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "Trojan.Win32.Emotet.BE"
+      ],
+      "oml_read": true
+    },
+    "virus_type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "其它"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "asset_username",
+        "attack_ip",
+        "attack_mac",
+        "attack_machine",
+        "attack_process",
+        "clientip",
+        "computername",
+        "ctime",
+        "dst_process",
+        "hips_desc",
+        "hips_result_type",
+        "hips_type",
+        "id",
+        "intercept_time",
+        "is_xc",
+        "lan_type",
+        "source_log_type",
+        "m2",
+        "plat_id",
+        "record_tm",
+        "risk_file",
+        "risk_ip",
+        "risk_opt",
+        "risk_url",
+        "src_process",
+        "src_process_md5",
+        "sysmaclist",
+        "username"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "asset_username",
+        "attack_ip",
+        "attack_mac",
+        "attack_machine",
+        "attack_process",
+        "attack_protocol",
+        "center_city",
+        "center_name",
+        "clientip",
+        "computername",
+        "ctime",
+        "dst_process",
+        "group_id",
+        "hips_desc",
+        "hips_result_type",
+        "hips_subtype",
+        "hips_type",
+        "id",
+        "intercept_time",
+        "is_xc",
+        "lan_type",
+        "source_log_type",
+        "m2",
+        "plat_id",
+        "record_tm",
+        "risk_file",
+        "risk_ip",
+        "risk_opt",
+        "risk_url",
+        "src_process",
+        "src_process_md5",
+        "sysmaclist",
+        "username"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "asset_username",
+        "client_group_id",
+        "client_group_name",
+        "clientip",
+        "cmp_loginuser",
+        "computername",
+        "ctime",
+        "device_id",
+        "device_type",
+        "devicemodel",
+        "id",
+        "is_xc",
+        "source_log_type",
+        "m2",
+        "mac",
+        "manufacturer",
+        "operation_type",
+        "pid_value",
+        "plant_id",
+        "plat_id",
+        "send_time",
+        "sysmaclist",
+        "typename",
+        "username",
+        "vid_value"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "action",
+        "action_time",
+        "clientip",
+        "computername",
+        "ctime",
+        "dst_ip",
+        "dst_port",
+        "handle_result",
+        "id",
+        "source_log_type",
+        "m2",
+        "mtime",
+        "protocol",
+        "rule_id",
+        "rule_name",
+        "rule_version",
+        "src_ip",
+        "src_port",
+        "sysmaclist",
+        "threat_level",
+        "threat_name",
+        "threat_type",
+        "username"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "asset_username",
+        "clientip",
+        "computername",
+        "content_type",
+        "ctime",
+        "file_create_time",
+        "file_modify_time",
+        "file_path",
+        "found_time",
+        "handle_mode",
+        "handle_result",
+        "handle_result_detail",
+        "handle_time",
+        "hit_layer",
+        "id",
+        "inactivity",
+        "is_xc",
+        "source_log_type",
+        "ltime",
+        "m2",
+        "md5",
+        "mtime",
+        "plat_id",
+        "scan_id",
+        "scan_mode",
+        "sysmaclist",
+        "trigger_type",
+        "username",
+        "virus_id",
+        "virus_name",
+        "virus_type"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "asset_username",
+        "clientip",
+        "computername",
+        "ctime",
+        "deal_type",
+        "description",
+        "event_type",
+        "group_id",
+        "id",
+        "is_xc",
+        "local_ip",
+        "source_log_type",
+        "ltime",
+        "m2",
+        "mac",
+        "os_type",
+        "plat_id",
+        "sysmaclist",
+        "username"
+      ]
+    },
+    {
+      "line_no": 7,
+      "status": "OK",
+      "fields": [
+        "asset_departmentname",
+        "asset_username",
+        "center_id",
+        "clientip",
+        "computername",
+        "ctime",
+        "deal_type",
+        "duration",
+        "duration_num",
+        "event_id",
+        "group_name",
+        "id",
+        "illegal_type",
+        "inactivity",
+        "is_xc",
+        "local_ip",
+        "source_log_type",
+        "ltime",
+        "m2",
+        "mac_address",
+        "mtime",
+        "plat_id",
+        "public_ip",
+        "report_status",
+        "reported_data_ide",
+        "reported_to",
+        "server_ip",
+        "sysiplist",
+        "sysmaclist",
+        "username"
+      ]
+    },
+    {
+      "line_no": 8,
+      "status": "OK",
+      "fields": [
+        "asset_username",
+        "audit_filename",
+        "client_name",
+        "clientip",
+        "cmp_loginuser",
+        "computername",
+        "create_time",
+        "deal_type",
+        "download_file",
+        "download_flag",
+        "download_string",
+        "group_id",
+        "group_name",
+        "id",
+        "ip",
+        "source_log_type",
+        "m2",
+        "opartion_details",
+        "opartion_detailsshow",
+        "operate_result",
+        "platform_id",
+        "platform_type",
+        "regular_name",
+        "scan_time",
+        "secret_name",
+        "send_time",
+        "username"
+      ]
+    },
+    {
+      "line_no": 9,
+      "status": "OK",
+      "fields": [
+        "asset_username",
+        "clientip",
+        "computername",
+        "ctime",
+        "deleted",
+        "id",
+        "ignoredate",
+        "inactivity",
+        "installdate",
+        "is_xc",
+        "kbid",
+        "source_log_type",
+        "ltime",
+        "m2",
+        "mtime",
+        "name",
+        "name_md5",
+        "plat_id",
+        "publishdate",
+        "repair_suggestions",
+        "severitylevel",
+        "severitylevel_detail",
+        "status",
+        "status_code",
+        "summary",
+        "sysmaclist",
+        "type",
+        "updateid",
+        "username",
+        "vendors"
+      ]
+    },
+    {
+      "line_no": 10,
+      "status": "OK",
+      "fields": [
+        "asset_username",
+        "client_group_id",
+        "client_group_name",
+        "clientip",
+        "cmp_loginuser",
+        "computername",
+        "count_byte",
+        "ctime",
+        "id",
+        "incept_byte",
+        "is_xc",
+        "source_log_type",
+        "m2",
+        "mac",
+        "object_ip",
+        "object_port",
+        "plant_id",
+        "plat_id",
+        "processname",
+        "processname_path",
+        "protocol",
+        "send_byte",
+        "send_time",
+        "send_time_end",
+        "source_ip",
+        "source_port",
+        "sysmaclist",
+        "username"
+      ]
+    }
+  ]
+}
