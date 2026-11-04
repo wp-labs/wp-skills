@@ -1,0 +1,352 @@
+{
+  "package": "dm_terminal",
+  "wpl": "models/wpl/dm_terminal/parse.wpl",
+  "sample": "data/in_dat/dm_terminal/gen.dat",
+  "sample_sha256": "84e6fba57f9ecf1d480551fa9ea8811f221ca871cc60b318bce06443de062e4e",
+  "input_count": 6,
+  "parse_ok": 6,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "dm_terminal_log": [
+      "action",
+      "alarm",
+      "auth_name",
+      "authtype",
+      "class",
+      "details",
+      "devid",
+      "devip",
+      "event",
+      "event_class_id",
+      "event_id",
+      "ip",
+      "ipaddr",
+      "level",
+      "log_id",
+      "macaddr",
+      "msg",
+      "name",
+      "port_name",
+      "result",
+      "time",
+      "timestamp",
+      "type",
+      "user"
+    ]
+  },
+  "fields": {
+    "alarm": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "auth_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3,
+        4
+      ],
+      "sample_values": [
+        "test"
+      ],
+      "oml_read": true
+    },
+    "authtype": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        3
+      ],
+      "sample_values": [
+        "本地认证"
+      ],
+      "oml_read": true
+    },
+    "details": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "交换机[10.1.100.2]的端口[FastEthernet1/0/9]发生DOWN操作",
+        "终端[10.1.100.2-E0:50:8B:3D:BC:5B]注册成功",
+        "用户[test]认证成功"
+      ],
+      "oml_read": true
+    },
+    "devid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "7bb0851bcb4cdfec3a5fcc662bdbad5e"
+      ],
+      "oml_read": true
+    },
+    "event_class_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "0x0100",
+        "0x0200",
+        "0x0300"
+      ],
+      "oml_read": true
+    },
+    "event_id": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "0x0501",
+        "0x0201",
+        "0x0301"
+      ],
+      "oml_read": true
+    },
+    "ip": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "ipaddr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sample_values": [
+        "11.0.27.5"
+      ],
+      "oml_read": true
+    },
+    "level": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "5"
+      ],
+      "oml_read": true
+    },
+    "macaddr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        5
+      ],
+      "sample_values": [
+        "E0:50:8B:3D:BC:5B"
+      ],
+      "oml_read": true
+    },
+    "name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        5
+      ],
+      "sample_values": [
+        "思科交换机",
+        "LI-PC",
+        "NAT设备"
+      ],
+      "oml_read": true
+    },
+    "port_name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "FastEthernet1/0/9"
+      ],
+      "oml_read": true
+    },
+    "time": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sample_values": [
+        "2026-09-02T03:00:00"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "devid",
+        "time",
+        "event_class_id",
+        "event_id",
+        "name",
+        "ipaddr",
+        "port_name",
+        "alarm",
+        "level",
+        "details"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "devid",
+        "time",
+        "event_class_id",
+        "event_id",
+        "name",
+        "ipaddr",
+        "macaddr",
+        "alarm",
+        "level",
+        "details"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "devid",
+        "time",
+        "event_class_id",
+        "event_id",
+        "auth_name",
+        "authtype",
+        "ipaddr",
+        "alarm",
+        "level",
+        "details"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "devid",
+        "time",
+        "event_class_id",
+        "event_id",
+        "auth_name",
+        "ipaddr",
+        "alarm",
+        "level",
+        "details"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "devid",
+        "time",
+        "event_class_id",
+        "event_id",
+        "name",
+        "ip",
+        "macaddr",
+        "alarm",
+        "level",
+        "details"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "devid",
+        "time",
+        "event_class_id",
+        "event_id",
+        "alarm",
+        "level",
+        "details"
+      ]
+    }
+  ]
+}

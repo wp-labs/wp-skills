@@ -1,0 +1,1306 @@
+{
+  "package": "leadsec",
+  "wpl": "models/wpl/leadsec/parse.wpl",
+  "sample": "data/in_dat/leadsec/gen.dat",
+  "sample_sha256": "7fa6c333e981afdc652dabaa6077117ac30de3300a9deeae3b3fe47d51832f87",
+  "input_count": 19,
+  "parse_ok": 19,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "leadsec_av": [
+      "action",
+      "app",
+      "date",
+      "destaddr",
+      "destport",
+      "destregion",
+      "devid",
+      "dname",
+      "dsp_msg",
+      "eventdetails",
+      "eventname",
+      "eventtype",
+      "from",
+      "fwlog",
+      "if",
+      "logtype",
+      "mod",
+      "protocol",
+      "repeated",
+      "severity",
+      "source_pri",
+      "srcaddr",
+      "srcport",
+      "srcregion",
+      "user",
+      "ver"
+    ],
+    "leadsec_ips": [
+      "action",
+      "app",
+      "date",
+      "destaddr",
+      "destport",
+      "destregion",
+      "devid",
+      "dname",
+      "dsp_msg",
+      "eventdetails",
+      "eventname",
+      "fwlog",
+      "if",
+      "logtype",
+      "protocol",
+      "repeated",
+      "severity",
+      "source_pri",
+      "srcaddr",
+      "srcport",
+      "srcregion",
+      "user"
+    ],
+    "leadsec_vh": [
+      "act",
+      "date",
+      "devid",
+      "dname",
+      "dsp_msg",
+      "fwlog",
+      "logtype",
+      "mod",
+      "result",
+      "source_pri",
+      "user",
+      "ver"
+    ],
+    "leadsec_vq": [
+      "action",
+      "date",
+      "destaddr",
+      "destport",
+      "devid",
+      "dname",
+      "eventname",
+      "eventtype",
+      "fwlog",
+      "logtype",
+      "mod",
+      "protocol",
+      "source_pri",
+      "srcaddr",
+      "srcport",
+      "ver"
+    ],
+    "leadsec_waf": [
+      "action",
+      "app",
+      "date",
+      "destaddr",
+      "destport",
+      "destregion",
+      "devid",
+      "dname",
+      "dsp_msg",
+      "eventdetails",
+      "eventname",
+      "fwlog",
+      "if",
+      "logtype",
+      "protocol",
+      "repeated",
+      "severity",
+      "source_pri",
+      "srcaddr",
+      "srcport",
+      "srcregion",
+      "user"
+    ]
+  },
+  "fields": {
+    "act": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "add",
+        "del",
+        "set"
+      ],
+      "oml_read": true
+    },
+    "action": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        19
+      ],
+      "sample_values": [
+        "drop",
+        "丢弃"
+      ],
+      "oml_read": true
+    },
+    "app": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        19
+      ],
+      "sample_values": [
+        "HTTP"
+      ],
+      "oml_read": true
+    },
+    "date": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "2026-09-02T11:00:00",
+        "2026-09-02T09:37:35",
+        "2026-09-02T09:32:26"
+      ],
+      "oml_read": true
+    },
+    "destaddr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        15,
+        19
+      ],
+      "sample_values": [
+        "119.84.71.211",
+        "211.152.122.22",
+        "172.168.1.102"
+      ],
+      "oml_read": true
+    },
+    "destport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        15,
+        19
+      ],
+      "sample_values": [
+        "80",
+        "25",
+        "61795"
+      ],
+      "oml_read": true
+    },
+    "destregion": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        19
+      ],
+      "sample_values": [
+        "CN-中国",
+        "英国"
+      ],
+      "oml_read": true
+    },
+    "devid": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "0",
+        "1"
+      ],
+      "oml_read": true
+    },
+    "dname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "Themis",
+        "themis"
+      ],
+      "oml_read": true
+    },
+    "dsp_msg": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "检测到攻击: sina_alert; 类型: UserDefine",
+        "add av policy",
+        "del av policy"
+      ],
+      "oml_read": true
+    },
+    "eventdetails": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        19
+      ],
+      "sample_values": [
+        "/1245758104/50/1300244013/0",
+        "/?yyy=zz%0aand%0dxxx=1",
+        "病毒库/病毒/avExample5.exe.a"
+      ],
+      "oml_read": true
+    },
+    "eventname": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        15,
+        19
+      ],
+      "sample_values": [
+        "UserDefine sina_alert",
+        "跨站脚本攻击",
+        "隔离文件 : email_2012_2_26_3_23_14_483926.eml"
+      ],
+      "oml_read": true
+    },
+    "eventtype": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        15,
+        19
+      ],
+      "sample_values": [
+        "IPS",
+        "WAF",
+        "病毒隔离"
+      ],
+      "oml_read": true
+    },
+    "from": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        17,
+        18
+      ],
+      "sample_values": [
+        "1.1.1.1",
+        "----"
+      ],
+      "oml_read": true
+    },
+    "fwlog": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "0"
+      ],
+      "oml_read": true
+    },
+    "if": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        19
+      ],
+      "sample_values": [
+        "市场部",
+        ""
+      ],
+      "oml_read": true
+    },
+    "info": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "ips",
+        "av",
+        "event"
+      ],
+      "oml_read": false
+    },
+    "logtype": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "16",
+        "9",
+        "29"
+      ],
+      "oml_read": true
+    },
+    "mod": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "ips",
+        "av",
+        "Web应用防护"
+      ],
+      "oml_read": true
+    },
+    "name": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "test"
+      ],
+      "oml_read": false
+    },
+    "obj": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        5,
+        6
+      ],
+      "sample_values": [
+        "端口服务",
+        "service"
+      ],
+      "oml_read": false
+    },
+    "pri": {
+      "runtime_types": [
+        "ignore"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "{}"
+      ],
+      "oml_read": false
+    },
+    "protocol": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        15,
+        19
+      ],
+      "sample_values": [
+        "TCP",
+        "SMTP"
+      ],
+      "oml_read": true
+    },
+    "repeated": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        19
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "result": {
+      "runtime_types": [
+        "chars",
+        "digit"
+      ],
+      "observed_records": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18
+      ],
+      "sample_values": [
+        "0",
+        "成功",
+        "失败"
+      ],
+      "oml_read": true
+    },
+    "severity": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        19
+      ],
+      "sample_values": [
+        "1",
+        "中",
+        "高"
+      ],
+      "oml_read": true
+    },
+    "source_pri": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "4",
+        "5"
+      ],
+      "oml_read": true
+    },
+    "srcaddr": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        15,
+        19
+      ],
+      "sample_values": [
+        "10.1.5.200",
+        "172.16.189.128",
+        "2.2.2.200"
+      ],
+      "oml_read": true
+    },
+    "srcport": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        15,
+        19
+      ],
+      "sample_values": [
+        "56085",
+        "3746",
+        "4026"
+      ],
+      "oml_read": true
+    },
+    "srcregion": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        14,
+        19
+      ],
+      "sample_values": [
+        "HOST",
+        "美国"
+      ],
+      "oml_read": true
+    },
+    "type": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        7,
+        8,
+        9
+      ],
+      "sample_values": [
+        "signature"
+      ],
+      "oml_read": false
+    },
+    "user": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        19
+      ],
+      "sample_values": [
+        "",
+        "administrator",
+        "root"
+      ],
+      "oml_read": true
+    },
+    "ver": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sample_values": [
+        "0.3.0"
+      ],
+      "oml_read": true
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "user",
+        "mod",
+        "eventtype",
+        "eventname",
+        "severity",
+        "dsp_msg",
+        "protocol",
+        "srcaddr",
+        "srcport",
+        "destaddr",
+        "destport",
+        "srcregion",
+        "destregion",
+        "app",
+        "repeated",
+        "eventdetails",
+        "action",
+        "if",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 2,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "name",
+        "result",
+        "dsp_msg",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 3,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "name",
+        "result",
+        "dsp_msg",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 4,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "name",
+        "result",
+        "dsp_msg",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 5,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "obj",
+        "result",
+        "dsp_msg",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 6,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "obj",
+        "result",
+        "dsp_msg",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 7,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "type",
+        "name",
+        "result",
+        "dsp_msg",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 8,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "type",
+        "name",
+        "result",
+        "dsp_msg",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 9,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "type",
+        "name",
+        "result",
+        "dsp_msg",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 10,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "dsp_msg",
+        "result",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 11,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "dsp_msg",
+        "result",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 12,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "dsp_msg",
+        "result",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 13,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "dsp_msg",
+        "result",
+        "user",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 14,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "user",
+        "mod",
+        "eventtype",
+        "eventname",
+        "severity",
+        "dsp_msg",
+        "protocol",
+        "srcaddr",
+        "srcport",
+        "destaddr",
+        "destport",
+        "srcregion",
+        "destregion",
+        "app",
+        "repeated",
+        "eventdetails",
+        "action",
+        "if",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 15,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "eventtype",
+        "eventname",
+        "mod",
+        "protocol",
+        "srcaddr",
+        "srcport",
+        "destaddr",
+        "destport",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 16,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "mod",
+        "act",
+        "result",
+        "user",
+        "dsp_msg",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 17,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "dsp_msg",
+        "result",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 18,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "from",
+        "mod",
+        "act",
+        "dsp_msg",
+        "result",
+        "fwlog"
+      ]
+    },
+    {
+      "line_no": 19,
+      "status": "OK",
+      "fields": [
+        "pri",
+        "info",
+        "devid",
+        "date",
+        "dname",
+        "logtype",
+        "source_pri",
+        "ver",
+        "user",
+        "mod",
+        "eventtype",
+        "eventname",
+        "severity",
+        "dsp_msg",
+        "protocol",
+        "srcaddr",
+        "srcport",
+        "destaddr",
+        "destport",
+        "srcregion",
+        "destregion",
+        "app",
+        "repeated",
+        "eventdetails",
+        "action",
+        "if",
+        "fwlog"
+      ]
+    }
+  ]
+}

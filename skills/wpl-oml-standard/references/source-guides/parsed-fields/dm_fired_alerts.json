@@ -1,0 +1,213 @@
+{
+  "package": "dm_fired_alerts",
+  "wpl": "models/wpl/dm_fired_alerts/parse.wpl",
+  "sample": "data/in_dat/dm_fired_alerts/gen.dat",
+  "sample_sha256": "7ecfba8981db31ad2fbb653749e37e43a75de95e974050a6616dad57fbc172c4",
+  "input_count": 1,
+  "parse_ok": 1,
+  "parse_fail": 0,
+  "parse_not_run": 0,
+  "wpl_rules": {
+    "dm_fired_alerts": [
+      "CREATE_TIME",
+      "EARLIEST_TIME",
+      "LATEST_TIME",
+      "LEVEL",
+      "RECORDING_TIME",
+      "STATUS",
+      "UPDATE_TIME"
+    ]
+  },
+  "fields": {
+    "ACTION_ID": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "a016e3ec83cf2b680183d05073b5007b"
+      ],
+      "oml_read": true
+    },
+    "ACTION_NAME": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "数据归集子系统-数据不可达"
+      ],
+      "oml_read": true
+    },
+    "APP_NAME": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "isoc"
+      ],
+      "oml_read": true
+    },
+    "CATEGORY": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "故障告警"
+      ],
+      "oml_read": true
+    },
+    "CONTENT": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "数据归集子系统-数据不可达:上次收数时间为18.12天以前"
+      ],
+      "oml_read": true
+    },
+    "ID": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "a016e3ec8585b5680185fc1cb6570143"
+      ],
+      "oml_read": true
+    },
+    "LATEST_TIME": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2026-09-02T06:00:18"
+      ],
+      "oml_read": true
+    },
+    "LEVEL": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "NAME": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "该数据源24小时未更新"
+      ],
+      "oml_read": true
+    },
+    "RECORDING_TIME": {
+      "runtime_types": [
+        "time"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "2026-09-02T06:00:18.261"
+      ],
+      "oml_read": true
+    },
+    "SOURCE_SCHEMA": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "ARCANA"
+      ],
+      "oml_read": true
+    },
+    "SOURCE_TABLE": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "FIRED_ALERTS"
+      ],
+      "oml_read": true
+    },
+    "STATUS": {
+      "runtime_types": [
+        "digit"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "1"
+      ],
+      "oml_read": true
+    },
+    "warp_parse_table": {
+      "runtime_types": [
+        "chars"
+      ],
+      "observed_records": [
+        1
+      ],
+      "sample_values": [
+        "FIRED_ALERTS"
+      ],
+      "oml_read": false
+    }
+  },
+  "records": [
+    {
+      "line_no": 1,
+      "status": "OK",
+      "fields": [
+        "ACTION_ID",
+        "ACTION_NAME",
+        "APP_NAME",
+        "CATEGORY",
+        "CONTENT",
+        "ID",
+        "LATEST_TIME",
+        "LEVEL",
+        "NAME",
+        "RECORDING_TIME",
+        "SOURCE_SCHEMA",
+        "SOURCE_TABLE",
+        "STATUS",
+        "warp_parse_table"
+      ]
+    }
+  ]
+}

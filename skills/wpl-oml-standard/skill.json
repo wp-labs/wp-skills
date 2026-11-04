@@ -1,0 +1,80 @@
+{
+  "name": "wpl-oml-standard",
+  "version": "1.0.0",
+  "display_name": "WPL + SDM2 标准 OML（完整链路）",
+  "description": "用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 标准 OML（含地理位置、资产富化），写入 ~/wpl-oml/<package>/ 并用 wpl-check 验证；不要先读取项目规范、样本或扫描目录。用户点名了目标工程和 package 时，才按其 org-desc.md 与 package 级 batch 门禁审计；用户说「全量」时按厂商补样本并统计命中。",
+  "author": "wp-labs",
+  "license": "MIT",
+  "platforms": [
+    "codex",
+    "claude-code"
+  ],
+  "categories": [
+    "log-parsing",
+    "wpl",
+    "oml",
+    "rule-authoring"
+  ],
+  "triggers": {
+    "keywords": [
+      "WPL",
+      "OML",
+      "parse.wpl",
+      "rule.wpl",
+      "wpl-check",
+      "WarpParse",
+      "$wpl-oml-standard",
+      "WarpParse 解析规则",
+      "WarpParse 富化模型"
+    ],
+    "patterns": [
+      "怎么写.*WPL",
+      "WPL.*语法",
+      "WarpParse.*解析规则",
+      "WarpParse.*富化模型",
+      "OML.*怎么写",
+      "修改.*parse\\.wpl",
+      "修改.*rule\\.wpl",
+      "wpl-check.*验证"
+    ]
+  },
+  "dependencies": {
+    "optional": [
+      {
+        "name": "wpl-check",
+        "description": "WPL 规则离线验证工具",
+        "url": "https://github.com/wp-labs/wpl-check"
+      },
+      {
+        "name": "wproj",
+        "description": "WarpParse 工程管理工具（用于集成验证）",
+        "url": "https://get.warpparse.ai"
+      }
+    ]
+  },
+  "resources": {
+    "docs": "https://docs.warpparse.ai",
+    "editor": "https://editor.warpparse.ai",
+    "github": "https://github.com/wp-labs"
+  },
+  "files": {
+    "skill": "SKILL.md",
+    "agents": {
+      "openai": "agents/openai.yaml"
+    },
+    "references": [
+      "references/new-standard.md",
+      "references/migration-sdm-event-behavior.md",
+      "references/workflow.md",
+      "references/wpl-oml-syntax.md",
+      "references/schemas/sdm-event-behavior-kafka.schema.json",
+      "references/contracts/event_operation_dictionary.json",
+      "references/contracts/031_sdm_event_behavior.sql",
+      "references/contracts/032_routine_load_sdm_event_behavior.sql",
+      "references/source-guides/",
+      "scripts/parse_wpl.py",
+      "scripts/check_pipeline.py",
+      "tests/test_pipeline.py"
+    ]
+  }
+}
