@@ -2,18 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://sdm2.local/schemas/sdm-event-behavior-kafka.schema.json",
   "title": "SDM2.0 Behavior Event Kafka Message",
-  "description": "SDM2 行为事件物理消息；五个顶层兼容字段必填，顶层 event_id 禁止。业务时间为 Unix 毫秒。",
+  "description": "简单版行为事件。业务时间只写 meta.occur_time，Unix 毫秒。不输出顶层 attacker_entity、victim_entity、attacker_ip、victim_ip、occur_time 和 event_id。",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "meta",
     "event_kind",
-    "behavior",
-    "attacker_entity",
-    "victim_entity",
-    "attacker_ip",
-    "victim_ip",
-    "occur_time"
+    "behavior"
   ],
   "properties": {
     "meta": {
@@ -824,22 +819,6 @@
           "description": "富化结果"
         }
       }
-    },
-    "attacker_entity": {
-      "type": "string"
-    },
-    "victim_entity": {
-      "type": "string"
-    },
-    "attacker_ip": {
-      "type": "string"
-    },
-    "victim_ip": {
-      "type": "string"
-    },
-    "occur_time": {
-      "type": "integer",
-      "minimum": 0
     }
   },
   "$defs": {

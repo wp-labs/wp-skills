@@ -1,0 +1,23 @@
+package nginx {
+    #[tag(log_desc: "容器 Nginx 访问日志", log_type: "container_nginx_access"), copy_event_parse(rule: "raw_log/raw_log")]
+    rule container_access {
+        (
+            json(
+                time_timestamp@date,
+                chars@filename,
+                chars@log:access_log,
+                ip@host_ip
+            ) | take(access_log) | json_unescape() | chars_replace("\\\"", "\"") | (
+                ip:remote_addr,
+                2*_,
+                time/clf:access_time<[,]>,
+                chars:request_line | (chars:request_method, chars:request_uri, chars:http_version),
+                digit:status,
+                digit:body_bytes_sent,
+                chars:http_referer",
+                chars:http_user_agent",
+                chars:extra_field
+            )
+        )
+    }
+}

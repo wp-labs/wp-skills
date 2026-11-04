@@ -1,0 +1,1 @@
+{"date": 1789901697.0, "filename": "/var/log/access.log", "log": "10.168.1.145 - - [20/Oct/2026:18:54:57 +0800] \\\"GET /index.html HTTP/1.1\\\" 200 1024 \\\"-\\\" \\\"Mozilla/5.0 (X11; Linux x86_64) SafeLine-CE/v9\\\" \\\"-\"", "host_ip": "10.168.0.122"}

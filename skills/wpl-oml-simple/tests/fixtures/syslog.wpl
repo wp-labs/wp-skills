@@ -1,0 +1,12 @@
+package linux_auth {
+    #[tag(log_desc: "Linux 认证 syslog", log_type: "linux_auth_syslog"), copy_event_parse(rule: "raw_log/raw_log")]
+    rule auth_syslog {
+        (
+            _:pri<<,>>,
+            time:log_time,
+            chars:host,
+            chars:proc\:,
+            chars:message\0
+        )
+    }
+}

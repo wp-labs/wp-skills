@@ -1,0 +1,40 @@
+name : nginx_access_log
+rule : nginx/access_log
+---
+__now = Now::time();
+__occur_time = pipe read(access_time) | Time::to_ts_zone(8, ms);
+__sip = read(remote_addr);
+__subject_ref_id = fmt("endpoint::{__sip}", @__sip);
+meta = object {
+    schema_version = chars("2.0");
+    tenant_id = chars("local-test-tenant");
+    event_id = read(wp_event_id);
+    occur_time = read(__occur_time);
+    ingest_time = pipe @__now | Time::to_ts_ms;
+    parse_time = pipe @__now | Time::to_ts_ms;
+    mapping_id = chars("nginx.access_log.behavior.v1");
+    source_record = object { log_type = read(log_type); log_name = read(log_desc); };
+};
+event_kind = chars(behavior);
+behavior = object { layer = chars(application); type = chars(read); outcome = chars(observed); };
+subject = object {
+    ref_id = read(__subject_ref_id);
+    entity_type = chars(endpoint);
+    endpoint = object { ip = read(remote_addr); };
+};
+facets = object {
+    http = object {
+        request = object { method = read(request_method); user_agent = read(http_user_agent); referer = read(http_referer); };
+        response = object { status_code = read(status); };
+    };
+};
+extensions = object {
+    source_private = object {
+        ident = read(ident);
+        remote_user = read(remote_user);
+        request_uri = read(request_uri);
+        http_version = read(http_version);
+        body_bytes_sent = read(body_bytes_sent);
+        extra_field = read(extra_field);
+    };
+};

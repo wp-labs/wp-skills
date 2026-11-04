@@ -1,0 +1,22 @@
+package nginx {
+    #[tag(log_desc: "Nginx 访问日志", log_type: "nginx_access_log"), copy_event_parse(rule: "raw_log/raw_log")]
+    rule access_log {
+        |unquote/unescape|
+        (
+            ip:remote_addr,
+            chars:ident,
+            chars:remote_user,
+            time/clf:access_time<[,]>,
+            chars:request_line | (
+                chars:request_method,
+                chars:request_uri,
+                chars:http_version
+            ),
+            digit:status,
+            digit:body_bytes_sent,
+            chars:http_referer,
+            chars:http_user_agent",
+            chars:extra_field
+        )
+    }
+}

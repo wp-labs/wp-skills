@@ -1,0 +1,23 @@
+name : linux_auth_syslog
+rule : linux_auth/auth_syslog
+---
+__now = Now::time();
+__occur_time = pipe read(log_time) | Time::to_ts_zone(8, ms);
+meta = object {
+    schema_version = chars("2.0");
+    tenant_id = chars("local-test-tenant");
+    event_id = read(wp_event_id);
+    occur_time = read(__occur_time);
+    ingest_time = pipe @__now | Time::to_ts_ms;
+    parse_time = pipe @__now | Time::to_ts_ms;
+    mapping_id = chars("linux_auth.auth_syslog.behavior.v1");
+    source_record = object { log_type = read(log_type); log_name = read(log_desc); };
+};
+event_kind = chars(behavior);
+behavior = object { layer = chars(system); type = chars(read); outcome = chars(observed); message = read(message); };
+extensions = object {
+    source_private = object {
+        host = read(host);
+        proc = read(proc);
+    };
+};

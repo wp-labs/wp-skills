@@ -38,8 +38,3 @@ extensions = object {
         host_ip = read(host_ip);
     };
 };
-attacker_entity = chars("");
-victim_entity = chars("");
-attacker_ip = chars("");
-victim_ip = chars("");
-occur_time = read(__occur_time);

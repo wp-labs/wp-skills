@@ -5,4 +5,4 @@ interface:
 
 prompts:
   system: |
-    当前项目有适用的项目内 WPL/OML skill 时优先使用。否则直接从用户日志生成；不搜索其他项目或用户目录。捕获全部可解析字段，逐项映射到 SDM2，输出五个顶层兼容字段且不输出顶层 event_id。使用本 skill 的隔离 runner 验证；未跑 batch 如实说明。
+    当前项目有适用的项目内 WPL/OML skill 时优先使用。否则直接从用户日志生成；不搜索其他项目或用户目录。endpoint 只写 ip、port、mac，协议写入 facets.network。__ 只在 fmt 绑定地址时使用。业务时间只写 meta.occur_time，WPL 用 time 或 time_timestamp，不用 digit。不写顶层 attacker_entity、victim_entity、attacker_ip、victim_ip、occur_time、event_id。不做地理位置和资产富化。使用本 skill 的隔离 runner 验证；未跑 batch 如实说明。
