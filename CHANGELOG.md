@@ -2,6 +2,16 @@
 
 本文件记录 `wpl-oml-standard`（分支 `skill/standard`）的变更。版本号同时记录在 `version.txt` 与 `skills/wpl-oml-standard/skill.json`。
 
+## 1.1.0
+
+同步官网运行日志与指标输出域。
+
+- 写规则时由用户点名规范（`app_log` / `infra_log` / 指标 / SDM2）；未点名默认 SDM2，不按样本形态自行换域。
+- 废止 `log_record`：运行日志改为 `runtime_log.app_log`（v2.0）与 `runtime_log.infra_log`（v1.0），目录见 `references/runtime-log-standard-catalog.md`。
+- 新增 Agent 指标帧规范（VictoriaMetrics 导入形状）与固定规则 `agent_uplink/agent_uplink_metrics_frame`。
+- SDM2 行为信封仍用 `sdm2-log-standard-catalog.md`，与运行日志、指标帧分域，禁止混写。
+- 补充 `oml-app-log` / `oml-infra-log` / `oml-metrics` 骨架，以及 app-log / infra-log JSON Schema 与 Doris DDL。
+
 ## 1.0.0
 
 首个正式版本。

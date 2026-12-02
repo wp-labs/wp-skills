@@ -1,6 +1,6 @@
 {
   "name": "wpl-oml-standard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "display_name": "WPL + SDM2 标准 OML（完整链路）",
   "description": "用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 标准 OML（含地理位置、资产富化），写入 ~/wpl-oml/<package>/ 并用 wpl-check 验证；不要先读取项目规范、样本或扫描目录。用户点名了目标工程和 package 时，才按其 org-desc.md 与 package 级 batch 门禁审计；用户说「全量」时按厂商补样本并统计命中。",
   "author": "wp-labs",
@@ -64,6 +64,9 @@
     },
     "references": [
       "references/new-standard.md",
+      "references/sdm2-log-standard-catalog.md",
+      "references/runtime-log-standard-catalog.md",
+      "references/metrics-standard-catalog.md",
       "references/migration-sdm-event-behavior.md",
       "references/workflow.md",
       "references/wpl-oml-syntax.md",
