@@ -84,6 +84,12 @@ description: 只做采集端：接收原始日志，编写来源 WPL 和平铺 O
 4. A 的 `ignore` 是主要过滤点。非 ignore 日志应同时产生平铺业务消息和原文消息，由 `topology/sinks/business.d/parsed.toml` 与 `raw.toml` 以 TCP JSON line 发送给 B。不要在 A 写 GeoIP、LDM2、资产或其他知识库查询。
 5. 新增字段时，按 `references/field-redaction.md` 判断是否需要脱敏，并保留下游关联必需的精确值。只约束新增字段，不批量回溯历史字段；不要在报告中写出真实凭据。
 
+## ref_id 分工
+
+A 不写 `ref_id`、`subject/object`、`carriers` 或任何 SDM 行为信封。A 只保证每条业务 OML 有 `dev_ip = read(wp_src_ip)`（旁路 `raw_log`、指标帧和各包 `ignore` 可无）。`dev_ip` 是采集设备地址，不代替行为主体、攻击者或对端 IP；日志正文里的 `src_ip`/`addr` 等保持原名平铺。
+
+本机 `endpoint::{dev_ip}`、观察者、主体受事均由 B 生成。A 只保留正文字段，不负责 `host`/`endpoint`/`application` 这类实体前缀。
+
 ## package 与标签约定
 
 - package 前只保留一行说明日志总类的注释；有 `#[...]` 时注释放在注解上方。rule 内不写解释性注释，具体日志内容用简洁的 `log_desc` 表达，不写“兜底”“按某字段路由”等实现细节。
