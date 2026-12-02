@@ -1,0 +1,43 @@
+// Agent 指标帧：VictoriaMetrics 导入形状。禁止写成 SDM2 行为信封或 app_log/infra_log。
+// 标签来源没有的键整行删除，不要补 chars("")。
+name : agent_uplink_metrics_frame
+rule : agent_uplink/agent_uplink_metrics_frame
+---
+metric = object {
+    __name__ = read(metric/__name__);
+    agent = read(metric/agent);
+    instance = read(metric/instance);
+    kind = read(metric/kind);
+    target_ref = read(metric/target_ref);
+    resource_ref = read(metric/resource_ref);
+    unit = read(metric/unit);
+    disk_role = read(metric/disk_role);
+    mountpoint = read(metric/mountpoint);
+    fstype = read(metric/fstype);
+    state = read(metric/state);
+    cpu = read(metric/cpu);
+    mode = read(metric/mode);
+    target_kind = read(metric/target_kind);
+    outcome = read(metric/outcome);
+    device = read(metric/device);
+    namespace = read(metric/namespace);
+    pod = read(metric/pod);
+    container = read(metric/container);
+    env = read(metric/env);
+    cluster = read(metric/cluster);
+    app = read(metric/app);
+    role = read(metric/role);
+    shard = read(metric/shard);
+    tier = read(metric/tier);
+    region = read(metric/region);
+    zone = read(metric/zone);
+    tenant_id = read(metric/tenant_id);
+    host_ip = read(metric/host_ip);
+    host_name = read(metric/host_name);
+    os = read(metric/os);
+    arch = read(metric/arch);
+    kernel = read(metric/kernel);
+    group = read(metric/group);
+};
+values = read(values);
+timestamps = read(timestamps);

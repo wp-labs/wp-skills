@@ -1,6 +1,6 @@
 {
   "name": "wpl-oml-enrich",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "display_name": "富化端 WPL 路由与标准 OML",
   "description": "只做富化端：接收采集端的平铺 JSON，按 log_type 编写 WPL 路由，编写 SDM2 标准 OML 并完成 GeoIP、LDM2、资产富化，验证业务与原文输出。原始协议解析和字段采集不在此处理。",
   "author": "wp-labs",
@@ -59,6 +59,9 @@
     },
     "references": [
       "references/new-standard.md",
+      "references/sdm2-log-standard-catalog.md",
+      "references/runtime-log-standard-catalog.md",
+      "references/metrics-standard-catalog.md",
       "references/wpl-oml-syntax.md",
       "references/contracts/",
       "references/source-guides/"

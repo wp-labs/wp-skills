@@ -1,6 +1,8 @@
 # SDM 2.0 逻辑字段与物理列目录
 
-来源：[SDM 行为日志标准](https://sdm.docs.dy-sec.com/pages/log-standard.html#mode-ref)，按 2026-09-20 官网页面内嵌机器目录 `DATA` 重新同步。本文件是 OML 建模和门禁的规范基线，不替代厂商 `org-desc.md`。
+来源：[SDM 行为日志标准](https://sdm.docs.dy-sec.com/pages/log-standard.html#mode-ref)，按 2026-09-20 官网页面内嵌机器目录 `DATA` 重新同步。本文件是 **SDM2 行为信封** OML 建模和门禁的规范基线，不替代厂商 `org-desc.md`。
+
+与运行日志、指标帧分域：应用/组件文本走 `runtime_log.app_log` / `runtime_log.infra_log`（见 `runtime-log-standard-catalog.md`）；Agent 指标帧走 VictoriaMetrics 形状（见 `metrics-standard-catalog.md`）。禁止把这三类写进 `sdm_event_behavior`，也禁止再用已废止的 `log_record`。
 
 本次官网目录统计：逻辑字段 60 个、物理列 39 个、对象类型 16 个、Facet 域 16 个、对象/Facet 类型总字段 106 个、断言字段 15 个、扩展对象 4 个。
 

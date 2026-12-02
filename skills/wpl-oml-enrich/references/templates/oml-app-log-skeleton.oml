@@ -1,0 +1,37 @@
+// runtime_log.app_log（v2.0）Kafka 物理载荷。禁止写成 SDM2 行为信封。
+// <<...>> 必须替换；来源没有的可选列整行删除。occur_time/ingest_time 输出 unix 毫秒整数。
+name : <<rule 名>>
+rule : <<package>>/<<rule 名>>
+---
+__now = Now::time();
+tenant_id = chars(dayu-sec);
+occur_time = pipe read(<<来源时间字段>>) | Time::to_ts_zone(<<0 或 8>>, ms);
+raw_id = read(<<追踪 ID；没有则 wp_event_id>>);
+seq = read(<<Agent seq 或文件偏移；没有则删除本行>>);
+ingest_time = pipe @__now | Time::to_ts_ms;
+schema_version = chars("2.0");
+log_domain = chars(<<business|platform|generic>>);
+deploy_mode = chars(<<k8s|docker|host|serverless|unknown>>);
+source_type = chars(<<container_stdout|file|systemd|syslog|tcp|http|otlp>>);
+log_source = read(<<采集源路径/unit/tag>>);
+env = chars(<<prod|staging|test|dev>>);
+cluster_name = read(<<基础设施集群名>>);
+namespace = read(<<逻辑分组或 k8s namespace>>);
+service_name = read(<<逻辑服务名；禁止 unknown>>);
+service_version = read(<<版本或镜像 tag>>);
+instance_id = read(<<按 deploy_mode 构成的实例锚点>>);
+host_name = read(<<宿主机名>>);
+host_ip = read(<<宿主机 IP>>);
+severity = chars(<<trace|debug|info|warn|error|fatal>>);
+trace_id = read(<<W3C trace_id，缺失回落 request_id>>);
+body = read(<<唯一正文>>);
+extra = object {
+    k8s = object {
+        pod_name = read(<<pod>>);
+        container_name = read(<<container>>);
+        container_image = read(<<image>>);
+    };
+    log = object {
+        iostream = read(<<stdout|stderr>>);
+    };
+};
