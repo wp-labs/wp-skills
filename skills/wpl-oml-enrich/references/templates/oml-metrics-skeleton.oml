@@ -1,4 +1,4 @@
-// Agent 指标帧：VictoriaMetrics 导入形状。禁止写成 SDM2 行为信封或 app_log/infra_log。
+// Agent 指标帧：VictoriaMetrics 导入形状。禁止写成 SDM2 行为信封或 log_record。
 // 标签来源没有的键整行删除，不要补 chars("")。
 name : agent_uplink_metrics_frame
 rule : agent_uplink/agent_uplink_metrics_frame

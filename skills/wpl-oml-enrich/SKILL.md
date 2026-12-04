@@ -29,8 +29,8 @@ description: 只做富化端：接收采集端的平铺 JSON，按 log_type 编�
 
 思考只做三步：看平铺 JSON → 写路由 WPL 和标准 OML → 验证。不要复述资料，不要列目录，不要写工作记录。
 
-1. WPL 用 `json(...)` 取已有平铺字段，`| f_chars_has(log_type, 值)` 路由。OML 默认按行为速查写 SDM2 信封；用户点名了 `app_log` / `infra_log` / 指标 时换对应骨架。
-2. 只允许再读：默认 `references/templates/oml-skeleton.oml`；用户点名了运行日志或指标时换对应骨架（形态拿不准再加 `references/form-recipes.md`），最多 2 个。
+1. WPL 用 `json(...)` 取已有平铺字段，`| f_chars_has(log_type, 值)` 路由。OML 默认按行为速查写 SDM2 信封；用户点名了 `log_record` / 指标 时换对应骨架。
+2. 只允许再读：默认 `references/templates/oml-skeleton.oml`；用户点名了 `log_record` 或指标时换对应骨架（形态拿不准再加 `references/form-recipes.md`），最多 2 个。
 3. 写入 `~/wpl-oml/<package>/`。`wpl-check` **不认** `#[tag]` / `#[copy_event_parse]`，检查时去掉注解。两条检查分开跑：
    - `wpl-check syntax <去注解的wpl>`
    - `wpl-check sample --print <去注解的wpl> sample.dat`
@@ -42,7 +42,7 @@ description: 只做富化端：接收采集端的平铺 JSON，按 log_type 编�
 
 ### 形态速查（细节见 `references/form-recipes.md`）
 
-采集端已平铺时，WPL 固定为 `( json(逐行字段...) | f_chars_has(log_type, 传输值) )`。若用户给的仍是原始日志，按下表写，不要去别的工程找 A 的输出。
+采集端已平铺时，WPL 固定为 `( json(逐行字段...) | f_chars_has(log_type, 传输值) )`。若用户给的仍是原始日志，按下表写，不要去别的工程找 ingest 的输出。
 
 | 样本特征 | 形态 | WPL |
 |---|---|---|
@@ -83,57 +83,56 @@ description: 只做富化端：接收采集端的平铺 JSON，按 log_type 编�
 | 报 invalid keyword 且指向 `#` | 去掉注解再查 | 不要改 `--rule` / `--auto` 反复试 |
 | 独立目录 `wpadm check` 报 load engine config failed | 预期失败，忽略 | 不要为此初始化工程 |
 
-# B：路由、富化与输出
+# enrich：路由、富化与输出
 
-此分支接收 A 通过 TCP JSON line 发送的业务消息和原文消息。只有用户点名了目标工程和 package 时，才读该仓库的 `readme.md`、`parse.wpl`、`adm.oml` 和平铺样本；否则只按用户粘贴的 JSON 和本 skill 资料编写。
+此分支接收 ingest 通过 TCP JSON line 发送的业务消息和原文消息。只有用户点名了目标工程和 package 时，才读该仓库的 `readme.md`、`parse.wpl`、`adm.oml` 和平铺样本；否则只按用户粘贴的 JSON 和本 skill 资料编写。
 
 ## 输出域分流
 
-写规则时以用户点名的规范为准。没点名就默认 SDM2，不要根据样本形态自行改走 `app_log` / `infra_log` / 指标，也不要为此询问用户。四套规范互不混写；旧 `log_record` 已废止。
+写规则时以用户点名的规范为准。没点名就默认 SDM2，不要根据样本形态自行改走 `log_record` / 指标，也不要为此询问用户。三套规范互不混写。`app_log` / `infra_log` 已合并回 `log_record`，点到旧名也按 `log_record` 写。
 
 用户说法识别（点名了才换域）：
 
 | 用户点名 | 输出域 | 规范与骨架 |
 |---|---|---|
 | 未点名；或 `sdm2` / SDM2 / 行为 / 安全行为 | `sdm2_log.sdm_event_behavior`（+ `raw_log` 1:1） | `references/sdm2-log-standard-catalog.md`、`templates/oml-skeleton.oml` |
-| `app_log` / 应用日志 | `runtime_log.app_log`（v2.0） | `references/runtime-log-standard-catalog.md`、`templates/oml-app-log-skeleton.oml` |
-| `infra_log` / 基础组件 / 组件日志 | `runtime_log.infra_log`（v1.0） | 同上 catalog、`templates/oml-infra-log-skeleton.oml` |
+| `log_record` / 运行日志 / `app_log` / `infra_log` / 应用日志 / 组件日志 | `runtime_log.log_record`（v2.0） | `references/runtime-log-standard-catalog.md`、`templates/oml-log-record-skeleton.oml` |
 | 指标 / metrics / `agent_uplink_metrics_frame` | VictoriaMetrics 导入形状 | `references/metrics-standard-catalog.md`、`templates/oml-metrics-skeleton.oml`；`name`/`rule` 固定 `agent_uplink_metrics_frame` / `agent_uplink/agent_uplink_metrics_frame` |
 
-运行日志与指标帧不要写 `meta`/`event_kind`/`behavior`，不要做 GeoIP/资产。指标帧不要补 `dev_ip`。高危 DDL / 鉴权失败仅在用户点名双出或同时点名 `infra_log` 与 SDM2 时一源双出，同一 `raw_id`。
+运行日志与指标帧不要写 `meta`/`event_kind`/`behavior`，不要做 GeoIP/资产。指标帧不要补 `dev_ip`。高危 DDL / 鉴权失败仅在用户点名双出或同时点名 `log_record` 与 SDM2 时一源双出，同一 `raw_id`。
 
 ## 编写规则
 
 - WPL 中 `json(...)` 的字段清单始终逐项换行，每行一个字段；即使只有 `schema`、`agent`、`ts`、`seq`、`family`、`unit` 这类公共头字段，也不要写成行内清单。
-1. B 的 WPL 用 `json()` 直接提取 A 已提供的平铺字段。单个 `log_type` 用 `f_chars_has(log_type, ...)`，一条规则接收多个传输值时用 `f_chars_in`。不要按 `type` 或 `wpl_rule` 路由，也不要引入 `__ab_*` 字段。按实际输入字段选 `chars`、`digit`、`array`、`time` 或 `time_timestamp`；时间类型需与 OML 转换一致。字段从 A 的 JSON 直接读取，不为常规 JSON 再套 `json_unescape`；只有真实 HTTP 等样本证明存在额外转义时才针对该字段解码。
-2. 业务 OML 按用户点名的输出域生成（未点名默认 SDM2 信封并在 B 完成 GeoIP、LDM2、资产富化）。点名运行日志则走 `app_log`/`infra_log` 扁平载荷；点名指标则走 `oml-metrics-skeleton.oml`。行为域先按本文件行为速查确认语义；无工程时不要读 `source-guides/`。地址被遮盖时不做 GeoIP。没有字段或知识库证据时说明缺口，不伪造富化值。
-3. `event_id` 必须从 A 消息传递至 B 业务事件和原文事件；不能重新生成。`dev_ip` 是采集设备地址，不拿它代替行为主体或攻击者地址。原文消息按 `raw_log` 路由并保留 `raw_msg` 原值；B 的 `ignore` 只用于扩展与兜底。
+1. enrich 的 WPL 用 `json()` 直接提取 ingest 已提供的平铺字段。单个 `log_type` 用 `f_chars_has(log_type, ...)`，一条规则接收多个传输值时用 `f_chars_in`。不要按 `type` 或 `wpl_rule` 路由，也不要引入 `__ab_*` 字段。按实际输入字段选 `chars`、`digit`、`array`、`time` 或 `time_timestamp`；时间类型需与 OML 转换一致。字段从 ingest 的 JSON 直接读取，不为常规 JSON 再套 `json_unescape`；只有真实 HTTP 等样本证明存在额外转义时才针对该字段解码。
+2. 业务 OML 按用户点名的输出域生成（未点名默认 SDM2 信封并在 enrich 完成 GeoIP、LDM2、资产富化）。点名运行日志则走 `log_record` 扁平载荷；点名指标则走 `oml-metrics-skeleton.oml`。行为域先按本文件行为速查确认语义；无工程时不要读 `source-guides/`。地址被遮盖时不做 GeoIP。没有字段或知识库证据时说明缺口，不伪造富化值。
+3. `event_id` 必须从 ingest 消息传递至 enrich 业务事件和原文事件；不能重新生成。`dev_ip` 是采集设备地址，不拿它代替行为主体或攻击者地址。原文消息按 `raw_log` 路由并保留 `raw_msg` 原值；enrich 的 `ignore` 只用于扩展与兜底。
 4. 数值 Unix 时间戳按其秒/毫秒单位转换，不附加本地时区；无时区的普通时间字符串按来源的本地时区解释。资产查询遇到同 IP 多条并列命中时需固定且有业务依据的排序，不能为了匹配某次旧输出而硬编码 IP。
 
 ## ref_id 规范
 
-B 生成全部 `ref_id`，A 只给 `dev_ip`，B 不读 `wp_src_ip`。
+enrich 生成全部 `ref_id`，ingest 只给 `dev_ip`，enrich 不读 `wp_src_ip`。
 
-1. 本机一句话：`__device_ref = fmt("endpoint::{dev_ip}", @dev_ip)`，不要先 `__device_ip = read(dev_ip)` 再 fmt。`meta.data_source.instance_id` 写 `read(dev_ip)`（纯 IP）；本机进信封时用 `read(__device_ref)`，详情 `endpoint.ip = read(dev_ip)`。除旁路 `raw_log`、指标帧外，业务 OML 都必须读 A 的 `dev_ip`。
+1. 本机一句话：`__device_ref = fmt("endpoint::{dev_ip}", @dev_ip)`，不要先 `__device_ip = read(dev_ip)` 再 fmt。`meta.data_source.instance_id` 写 `read(dev_ip)`（纯 IP）；本机进信封时用 `read(__device_ref)`，详情 `endpoint.ip = read(dev_ip)`。除旁路 `raw_log`、指标帧外，业务 OML 都必须读 ingest 的 `dev_ip`。
 2. 观察者写 `application::{agent}`（没有 `agent` 时用产品名）。观察者是软件，不用 `endpoint::{dev_ip}` 或 `device::`，避免与本机撞号。
 3. 本仓不使用 `host::`：没有稳定主机名，同一台机器不再开第二个前缀；`host` 仍属于 SDM，只是本仓没有它独立主键的场景。
 4. 原文通信 IP（`src_ip`/`dest_ip`/`addr`/`hostip` 等）有值才按行为语义写 subject/object，空或 `?` 就省略该实体，不用 `dev_ip` 冒充对端。exe/path/账号用 `process` / `file` / `account`。
 5. 本地系统事件且没有更好的受事时，object 用 `__device_ref`；同一 `ref_id` 只出现在 subject、object、carriers 其中一处。本机常用 `carrier_role=origin` + `__device_ref` 作承载；流量 sip/dip 已占满 subject/object 时，本机只留 `instance_id` 和 observer。
-6. 禁止：`__device_ip` 中转、`host::{hostname|agent}`、`option:[dev_ip, agent]`、伪造 A 没有的键（多数 audit 没有 `source_ip`）、observer 和本机共用 `endpoint::{dev_ip}`。
+6. 禁止：`__device_ip` 中转、`host::{hostname|agent}`、`option:[dev_ip, agent]`、伪造 ingest 没有的键（多数 audit 没有 `source_ip`）、observer 和本机共用 `endpoint::{dev_ip}`。
 
-## A/B 路由命名
+## ingest / enrich 路由命名
 
-- B 的 WPL package 与 A 的 package 对齐；主机 auditd 细类统一位于 `kernel_system_host` 包，`kernel_system_host_kernel` 放在 `kernel_system` 包；每条业务 rule 的名字和筛选的 A `log_type` 完全相同，不保留 `journald_json`、无具体含义的 `*_raw` 泛称，以及单独的 `auditd_marker` 或 `nftables_config_line` 等旧 package 命名；确实承载未结构化原文的规则可使用有明确语义的 `_raw` 后缀。相同 `log_type` 在 B 只能由一个目标业务规则接收。
+- enrich 的 WPL package 与 ingest 的 package 对齐；主机 auditd 细类统一位于 `kernel_system_host` 包，`kernel_system_host_kernel` 放在 `kernel_system` 包；每条业务 rule 的名字和筛选的 ingest `log_type` 完全相同，不保留 `journald_json`、无具体含义的 `*_raw` 泛称，以及单独的 `auditd_marker` 或 `nftables_config_line` 等旧 package 命名；确实承载未结构化原文的规则可使用有明确语义的 `_raw` 后缀。相同 `log_type` 在 enrich 只能由一个目标业务规则接收。
 - 单规则 OML 的目录、`name` 与 WPL rule 名一致：`models/oml/<package>/<完整 rule 名>/adm.oml`，头部 `rule : <package>/<完整 rule 名>`。通配 OML 留在 package 根目录。改名后同步检查 sink 的 OML 选择列表、样本和文档，并清除迁移遗留的空目录及只含 `.DS_Store` 的目录。
-- `raw_log/raw_log` 是独立技术规则，不按业务包重命名；原文输出保留 A 的 `event_id` 和 `raw_msg` 字节语义，不增加一层 JSON 转义。
+- `raw_log/raw_log` 是独立技术规则，不按业务包重命名；原文输出保留 ingest 的 `event_id` 和 `raw_msg` 字节语义，不增加一层 JSON 转义。
 
-B 的 WPL 匹配值、样本和输出路由必须与 A 同步；历史 `mapping_id` 是独立的稳定标识，不因传输 `log_type` 改名而重写。
+enrich 的 WPL 匹配值、样本和输出路由必须与 ingest 同步；历史 `mapping_id` 是独立的稳定标识，不因传输 `log_type` 改名而重写。
 
 ## 验证
 
-- A 的 `data/in_dat/gen.dat` 应包含全部 `models/wpl/**/sample.dat` 的完整非空原文。用这组输入验证 A→B 两路：业务和原文都能到 B，逐条关联的 `event_id` 完全相同，原文保持一致；按规则统计命中，确认没有漏掉新增类型。
+- ingest 的 `data/in_dat/gen.dat` 应包含全部 `models/wpl/**/sample.dat` 的完整非空原文。用这组输入验证 ingest→enrich 两路：业务和原文都能到 enrich，逐条关联的 `event_id` 完全相同，原文保持一致；按规则统计命中，确认没有漏掉新增类型。
 
-- 执行 `wpadm check --only-fail`，再用 A→B 的 `wparse daemon` 联调目标样本。检查业务条数、原文条数、ignore/default/miss/error、同一 `event_id`，以及原文内容无额外转义。
+- 执行 `wpadm check --only-fail`，再用 ingest→enrich 的 `wparse daemon` 联调目标样本。检查业务条数、原文条数、ignore/default/miss/error、同一 `event_id`，以及原文内容无额外转义。
 - 与原项目 `data/out_dat` 按 package 和稳定业务键配对比较，不能依赖输出顺序。逐字段区分运行时字段（如 `ingest_time`）、转义差异、缺失与显式 `null`、知识库命中差异和其他实质差异；对无法一致的行保留可人工分析的样本定位与字段值。
 - 修改时间或富化规则时重点核对 `occur_time`、源 IP 与目标 IP 的资产/GeoIP 对应关系。已知旧输出可能因资产视图并列命中而不稳定；报告原因和数量，不能把它隐瞒为完全一致。
 
@@ -142,7 +141,7 @@ B 的 WPL 匹配值、样本和输出路由必须与 A 同步；历史 `mapping_
 ## 支持资料
 
 - SDM2 行为信封：[`references/sdm2-log-standard-catalog.md`](references/sdm2-log-standard-catalog.md)、[`templates/oml-skeleton.oml`](references/templates/oml-skeleton.oml)
-- 运行日志 `app_log` / `infra_log`（取代 `log_record`）：[`references/runtime-log-standard-catalog.md`](references/runtime-log-standard-catalog.md)、[`templates/oml-app-log-skeleton.oml`](references/templates/oml-app-log-skeleton.oml)、[`templates/oml-infra-log-skeleton.oml`](references/templates/oml-infra-log-skeleton.oml)
+- 运行日志 `log_record`（v2.0 统一单表）：[`references/runtime-log-standard-catalog.md`](references/runtime-log-standard-catalog.md)、[`templates/oml-log-record-skeleton.oml`](references/templates/oml-log-record-skeleton.oml)
 - Agent 指标帧：[`references/metrics-standard-catalog.md`](references/metrics-standard-catalog.md)、[`templates/oml-metrics-skeleton.oml`](references/templates/oml-metrics-skeleton.oml)
 - 行为判定与物理信封：[`references/behavior-judgement.md`](references/behavior-judgement.md)、[`references/new-standard.md`](references/new-standard.md)
-- JSON Schema / DDL：[`references/contracts/`](references/contracts/)（含 `app-log.schema.json`、`infra-log.schema.json`、`020`/`021`/`030`/`031`）
+- JSON Schema / DDL：[`references/contracts/`](references/contracts/)（含 `log-record.schema.json`、`010_log_record.sql`、`011_routine_load_log_record.sql`）

@@ -1,6 +1,6 @@
 # Agent 指标帧规范（VictoriaMetrics 导入形状）
 
-本 skill 的指标输出域与运行日志、SDM2 行为信封分域：指标帧 **不是** `sdm_event_behavior`，也 **不是** `app_log` / `infra_log`。不要套 `meta` / `event_kind` / `behavior`，不要做 GeoIP / 资产富化，不要为指标补 `dev_ip`。
+本 skill 的指标输出域与运行日志、SDM2 行为信封分域：指标帧 **不是** `sdm_event_behavior`，也 **不是** `log_record`。不要套 `meta` / `event_kind` / `behavior`，不要做 GeoIP / 资产富化，不要为指标补 `dev_ip`。
 
 当前唯一落地规则：
 

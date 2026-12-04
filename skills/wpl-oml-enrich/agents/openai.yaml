@@ -1,7 +1,7 @@
 interface:
   display_name: "富化端 WPL 路由与标准 OML"
   short_description: "维护 log_type 路由、OML 富化和输出比对"
-  default_prompt: "使用 $wpl-oml-enrich 根据 A 的平铺 JSON 维护 B 的 WPL 路由与 OML 富化，并比对业务及原文输出。"
+  default_prompt: "使用 $wpl-oml-enrich 根据 ingest 的平铺 JSON 维护 enrich 的 WPL 路由与 OML 富化，并比对业务及原文输出。"
 
 prompts:
   system: |

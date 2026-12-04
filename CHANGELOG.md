@@ -2,6 +2,14 @@
 
 本文件记录 `wpl-oml-enrich`（分支 `skill/enrich`）的变更。版本号同时记录在 `version.txt` 与 `skills/wpl-oml-enrich/skill.json`。
 
+## 1.2.0
+
+运行日志改回统一单表 `runtime_log.log_record`（v2.0）。
+
+- `app_log` / `infra_log` 已合并；输出域只剩三套：SDM2、`log_record`、指标/metrics。
+- 用户点名 `app_log` / `infra_log` 时仍按 `log_record` 写，不拆表。
+- 同步官网 24 列、`log_domain`（含 `infra`）、`extra` 槽位，以及 `log-record.schema.json`、`010`/`011` DDL。
+
 ## 1.1.0
 
 同步官网运行日志与指标输出域。
@@ -16,7 +24,7 @@
 
 首个正式版本。
 
-- 从原 B 端规则 skill 拆出，只负责富化端：接收平铺 JSON，按 `log_type` 路由，生成 SDM2 标准 OML 并做地理位置、LDM2、资产富化。
+- 从原富化端规则 skill 拆出，只负责 enrich：接收平铺 JSON，按 `log_type` 路由，生成 SDM2 标准 OML 并做地理位置、LDM2、资产富化。
 - 约束 `event_id` 全程透传、原文不增加转义层、时间转换与资产并列命中的排序。
 - 验证以采集端输出联调，并与原项目输出按稳定键逐字段对比。
 - 新增“多个 skill 并存时”约定：同时装了多个 `wpl-oml-*` 且用户未点名时，先询问使用哪个。
