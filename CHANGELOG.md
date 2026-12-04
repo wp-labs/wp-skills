@@ -6,7 +6,7 @@
 
 首个正式版本。
 
-- 从原 A 端规则 skill 拆出，只负责采集端：来源 WPL、平铺 OML、业务与原文双路输出、传给富化端。
+- 从原采集端规则 skill 拆出，只负责 ingest：来源 WPL、平铺 OML、业务与原文双路输出、传给 enrich。
 - 约定 package、rule、`log_type` 命名与 `ignore` 过滤方式，约束 OML 字段顺序。
 - 内置 WPL 实测手册和新增字段脱敏检查。
 - 字段类型拿不准时默认 `chars`。

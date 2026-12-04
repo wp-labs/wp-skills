@@ -22,7 +22,7 @@
       "采集",
       "平铺",
       "原文",
-      "A→B",
+      "ingest",
       "$wpl-oml-ingest"
     ],
     "patterns": [

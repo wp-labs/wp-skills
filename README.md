@@ -24,7 +24,7 @@
 - 编写平铺 OML：只做简单映射和链路字段注入（`event_id`、`dev_ip`、`tenant_id`、`log_type`、`log_desc` 和原规则标签），不含地理位置、资产或任何知识库查询。
 - 保证非 ignore 日志同时产生业务消息和原文消息，两路使用同一个 `event_id`，并经 TCP JSON line 发送给富化端。
 - 约定 package、rule、`log_type` 的命名与 `ignore` 过滤方式，约束 OML 字段顺序。
-- 样本与验证：维护每个 package 的样本并汇总成批量输入，逐规则统计命中，核对 A→B 两路条数与 `event_id`。
+- 样本与验证：维护每个 package 的样本并汇总成批量输入，逐规则统计命中，核对 ingest→enrich 两路条数与 `event_id`。
 - 内置 WPL 实测手册和新增字段脱敏检查。
 
 **适合谁**：负责接入新日志来源的人。字段富化和标准化不在这里做。

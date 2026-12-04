@@ -1,7 +1,7 @@
 interface:
   display_name: "采集端 WPL 与平铺 OML"
   short_description: "维护来源 WPL、平铺 OML 和原文双路"
-  default_prompt: "使用 $wpl-oml-ingest 根据原始样本维护 A 的来源解析、平铺 JSON 与原文双路，并验证 A→B 的字段和 event_id。"
+  default_prompt: "使用 $wpl-oml-ingest 根据原始样本维护采集端来源解析、平铺 JSON 与原文双路，并验证 ingest→enrich 的字段和 event_id。"
 
 prompts:
   system: |
