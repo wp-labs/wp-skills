@@ -38,7 +38,7 @@ description: 用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 �
 思考只做三步，不要探索：看样本形态 → 套本文件里的写法 → 写文件并验证。不要复述资料，不要列目录，不要写工作记录。
 
 1. 从样本选一种形态（见下表），直接写 WPL/OML，package/rule 用短来源名。
-2. 只允许再读这些文件（最多 2 个，按需）：`references/form-recipes.md`；OML 默认 `references/templates/oml-skeleton.oml`（SDM2）。用户点名了 `app_log` / `infra_log` / 指标 时才换对应骨架。其他 `references/` 默认不读。
+2. 只允许再读这些文件（最多 2 个，按需）：`references/form-recipes.md`；OML 默认 `references/templates/oml-skeleton.oml`（SDM2）。用户点名了 `log_record` / 指标 时才换对应骨架。其他 `references/` 默认不读。
 3. 写入 `~/wpl-oml/<package>/` 三个文件。验证只跑两条，分开跑，不要用 `&&`：
    - `wpl-check` **不认** `#[tag]` / `#[copy_event_parse]`。检查时用去掉注解的副本（或临时去掉再写回）。最终交付的 `parse.wpl` 仍保留注解。
    - `wpl-check syntax <去注解的wpl>`
@@ -99,7 +99,7 @@ description: 用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 �
 | 每次 | 本 `SKILL.md` 的最短路径、形态速查、行为速查、CLI、输出域分流 |
 | 形态拿不准 | 只加 `references/form-recipes.md` |
 | 无工程写 OML（默认 SDM2） | 只加 `references/templates/oml-skeleton.oml` |
-| 用户点名 `app_log` / `infra_log` | `references/runtime-log-standard-catalog.md` + 对应骨架 |
+| 用户点名 `log_record` / 运行日志 | `references/runtime-log-standard-catalog.md` + `templates/oml-log-record-skeleton.oml` |
 | 用户点名指标 / metrics | `references/metrics-standard-catalog.md` + `templates/oml-metrics-skeleton.oml` |
 | 用户点名了目标工程 | 才读该 package 的 `parse.wpl` / `adm.oml` / `org-desc.md`，以及本 skill 的 Schema、`check_pipeline.py` |
 | 不要主动读 | `wpl-language.md`、`new-standard.md`、`workflow.md`、`behavior-judgement.md`、`sdm2-log-standard-catalog.md`、`source-guides/**`、contracts、字段归档 |
@@ -122,7 +122,7 @@ description: 用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 �
 
 # WPL/OML 规则技能
 
-本技能默认使用 SDM 行为事件物理载荷标准：必选 `meta`、`event_kind=behavior`、`behavior` 和五个顶层兼容字段，可选 `subject/object`、`carriers`、`facets`、`observation`、`extensions`。用户点名 `app_log` / `infra_log` / 指标 时改走对应输出域。旧平面字段（`roles_obj`、`facets_obj`、`source_finding_obj`、`extensions_obj`）、旧投影和旧 `interim-doris-v1` 校验不再作为生成或验证依据。
+本技能默认使用 SDM 行为事件物理载荷标准：必选 `meta`、`event_kind=behavior`、`behavior` 和五个顶层兼容字段，可选 `subject/object`、`carriers`、`facets`、`observation`、`extensions`。用户点名 `log_record` / 指标 时改走对应输出域。旧平面字段（`roles_obj`、`facets_obj`、`source_finding_obj`、`extensions_obj`）、旧投影和旧 `interim-doris-v1` 校验不再作为生成或验证依据。
 
 **口径优先级**：`references/schemas/sdm-event-behavior-kafka.schema.json` 与 `scripts/check_pipeline.py` 是可执行的最终口径；本文件与 `references/*.md` 必须与之一致。发现文档与 Schema/脚本冲突时，以 Schema/脚本为准并同步修正文档，不得按个人理解另立写法。仓库 `readme.md` 中的 `event_category`、`source_finding`、分类三字段等旧口径不再适用。
 
@@ -142,18 +142,17 @@ description: 用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 �
 
 ## 输出域分流
 
-写规则时以用户点名的规范为准。没点名就默认 SDM2，不要根据样本形态自行改走 `app_log` / `infra_log` / 指标，也不要为此询问用户。四套规范互不混写；旧 `log_record` 已废止。
+写规则时以用户点名的规范为准。没点名就默认 SDM2，不要根据样本形态自行改走 `log_record` / 指标，也不要为此询问用户。三套规范互不混写。`app_log` / `infra_log` 已合并回 `log_record`，点到旧名也按 `log_record` 写。
 
 用户说法识别（点名了才换域）：
 
 | 用户点名 | 输出域 | 规范与骨架 |
 |---|---|---|
 | 未点名；或 `sdm2` / SDM2 / 行为 / 安全行为 | `sdm2_log.sdm_event_behavior`（+ `raw_log` 1:1） | `references/sdm2-log-standard-catalog.md`、`templates/oml-skeleton.oml` |
-| `app_log` / 应用日志 | `runtime_log.app_log`（v2.0） | `references/runtime-log-standard-catalog.md`、`templates/oml-app-log-skeleton.oml` |
-| `infra_log` / 基础组件 / 组件日志 | `runtime_log.infra_log`（v1.0） | 同上 catalog、`templates/oml-infra-log-skeleton.oml` |
+| `log_record` / 运行日志 / `app_log` / `infra_log` / 应用日志 / 组件日志 | `runtime_log.log_record`（v2.0） | `references/runtime-log-standard-catalog.md`、`templates/oml-log-record-skeleton.oml` |
 | 指标 / metrics / `agent_uplink_metrics_frame` | VictoriaMetrics 导入形状 | `references/metrics-standard-catalog.md`、`templates/oml-metrics-skeleton.oml`；`name`/`rule` 固定 `agent_uplink_metrics_frame` / `agent_uplink/agent_uplink_metrics_frame` |
 
-运行日志与指标帧不要写 `meta`/`event_kind`/`behavior`，不要做 GeoIP/资产。高危 DDL / 鉴权失败仅在用户点名双出或同时点名 `infra_log` 与 SDM2 时一源双出，同一 `raw_id`。
+运行日志与指标帧不要写 `meta`/`event_kind`/`behavior`，不要做 GeoIP/资产。高危 DDL / 鉴权失败仅在用户点名双出或同时点名 `log_record` 与 SDM2 时一源双出，同一 `raw_id`。
 
 ## 场景路由
 
@@ -280,13 +279,13 @@ python3 .agents/skills/wpl-oml-standard/scripts/check_pipeline.py \
 - 总体流程和 I–N：[`references/workflow.md`](references/workflow.md)
 - 新物理行为标准：[`references/new-standard.md`](references/new-standard.md)
 - 官方逻辑字段与物理列目录（SDM2 行为信封）：[`references/sdm2-log-standard-catalog.md`](references/sdm2-log-standard-catalog.md)
-- 运行日志 `app_log` / `infra_log`（取代 `log_record`）：[`references/runtime-log-standard-catalog.md`](references/runtime-log-standard-catalog.md)、[`templates/oml-app-log-skeleton.oml`](references/templates/oml-app-log-skeleton.oml)、[`templates/oml-infra-log-skeleton.oml`](references/templates/oml-infra-log-skeleton.oml)
+- 运行日志 `log_record`（v2.0 统一单表）：[`references/runtime-log-standard-catalog.md`](references/runtime-log-standard-catalog.md)、[`templates/oml-log-record-skeleton.oml`](references/templates/oml-log-record-skeleton.oml)
 - Agent 指标帧：[`references/metrics-standard-catalog.md`](references/metrics-standard-catalog.md)、[`templates/oml-metrics-skeleton.oml`](references/templates/oml-metrics-skeleton.oml)
 - 迁移摘要：[`references/migration-sdm-event-behavior.md`](references/migration-sdm-event-behavior.md)
 - WPL 完整手册（实测语法、类型、时间、预处理、失败排查；写 WPL 前必读）：[`references/wpl-language.md`](references/wpl-language.md)
 - WPL/OML 语法与富化：[`references/wpl-oml-syntax.md`](references/wpl-oml-syntax.md)
 - 新增字段脱敏检查（只约束未来新增字段）：[`references/field-redaction.md`](references/field-redaction.md)
 - Kafka 物理行为 Schema：[`references/schemas/sdm-event-behavior-kafka.schema.json`](references/schemas/sdm-event-behavior-kafka.schema.json)
-- 官方行为枚举/操作、行为表 DDL/Routine Load，以及 `app_log`/`infra_log` Schema 与 DDL：[`references/contracts/`](references/contracts/)
+- 官方行为枚举/操作、行为表 DDL/Routine Load，以及 `log_record` Schema 与 DDL：[`references/contracts/`](references/contracts/)
 - 厂商源字段归档（含文档枚举、样本值和 `alert_cat_level` 补充证据）：[`references/source-guides/README.md`](references/source-guides/README.md)
 - 全量来源证据到 SDM2 目标映射：[`references/source-guides/sdm2-evidence-matrix.md`](references/source-guides/sdm2-evidence-matrix.md)

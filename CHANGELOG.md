@@ -2,6 +2,14 @@
 
 本文件记录 `wpl-oml-standard`（分支 `skill/standard`）的变更。版本号同时记录在 `version.txt` 与 `skills/wpl-oml-standard/skill.json`。
 
+## 1.2.0
+
+运行日志改回统一单表 `runtime_log.log_record`（v2.0）。
+
+- `app_log` / `infra_log` 已合并；输出域只剩三套：SDM2、`log_record`、指标/metrics。
+- 用户点名 `app_log` / `infra_log` 时仍按 `log_record` 写，不拆表。
+- 同步官网 24 列、`log_domain`（含 `infra`）、`extra` 槽位，以及 `log-record.schema.json`、`010`/`011` DDL。
+
 ## 1.1.0
 
 同步官网运行日志与指标输出域。
