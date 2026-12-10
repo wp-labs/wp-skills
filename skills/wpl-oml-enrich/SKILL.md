@@ -107,7 +107,7 @@ description: 只做富化端：接收采集端的平铺 JSON，按 log_type 编�
 1. enrich 的 WPL 用 `json()` 直接提取 ingest 已提供的平铺字段。单个 `log_type` 用 `f_chars_has(log_type, ...)`，一条规则接收多个传输值时用 `f_chars_in`。不要按 `type` 或 `wpl_rule` 路由，也不要引入 `__ab_*` 字段。按实际输入字段选 `chars`、`digit`、`array`、`time` 或 `time_timestamp`；时间类型需与 OML 转换一致。字段从 ingest 的 JSON 直接读取，不为常规 JSON 再套 `json_unescape`；只有真实 HTTP 等样本证明存在额外转义时才针对该字段解码。
 2. 业务 OML 按用户点名的输出域生成（未点名默认 SDM2 信封并在 enrich 完成 GeoIP、LDM2、资产富化）。点名运行日志则走 `log_record` 扁平载荷；点名指标则走 `oml-metrics-skeleton.oml`。行为域先按本文件行为速查确认语义；无工程时不要读 `source-guides/`。地址被遮盖时不做 GeoIP。没有字段或知识库证据时说明缺口，不伪造富化值。
 3. `event_id` 必须从 ingest 消息传递至 enrich 业务事件和原文事件；不能重新生成。`dev_ip` 是采集设备地址，不拿它代替行为主体或攻击者地址。原文消息按 `raw_log` 路由并保留 `raw_msg` 原值；enrich 的 `ignore` 只用于扩展与兜底。
-4. 数值 Unix 时间戳按其秒/毫秒单位转换，不附加本地时区；无时区的普通时间字符串按来源的本地时区解释。资产查询遇到同 IP 多条并列命中时需固定且有业务依据的排序，不能为了匹配某次旧输出而硬编码 IP。
+4. 三个时间字段分工固定，不得混用：`occur_time` 取日志自身发生时间（`log_time`、`observed_at`、`create_time` 等），无时区文本用 `Time::to_ts_zone(8, ms)`，Unix 秒用 `Time::from_ts(0) | Time::to_ts_ms(0)` 或 `Time::to_ts_zone(0, ms)`；`ingest_time` 固定 `read(now)`，取 A 侧入库时间；`parse_time` 固定 `pipe Now::time() | Time::to_ts_ms`，取 B 侧处理时间。`occur_time` 与 `ingest_time` 不得同读一个字段。跨目录类型不同时不套用：`log_time` 若在 WPL 声明为 `chars`，`Time::` 转换会静默失效，应改 `digit@log_time`。资产查询遇到同 IP 多条并列命中时需固定且有业务依据的排序，不能为了匹配某次旧输出而硬编码 IP。
 
 ## ref_id 规范
 

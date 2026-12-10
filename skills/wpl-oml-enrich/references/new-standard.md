@@ -115,7 +115,7 @@ Kafka Schema 中每个 `carriers[]` 项必须包含 `ref_id`、`entity_type`、`
 7. `observation.assertion` 来源检测；
 8. `extensions` 私有字段和富化结果。
 
-同一来源值先归一化到唯一 `__` 临时变量，顶层和对象都 `read` 该变量。没有证据的成员直接省略；尽量不用 `skip_empty`，不能用空对象或占位字段掩盖缺失。
+同一来源值只在需要变换时归一化到唯一 `__` 临时变量（`pipe`、`fmt`、`match`、`select`、类型标注、需复用的同一次取时），顶层和对象都 `read` 该变量。`__x = read(x)` 这类变量名与字段名相同的纯转手一律删除，消费处直接 `read(x)`。没有证据的成员直接省略；尽量不用 `skip_empty`，不能用空对象或占位字段掩盖缺失。
 
 ## 5. WPL 规则边界
 
