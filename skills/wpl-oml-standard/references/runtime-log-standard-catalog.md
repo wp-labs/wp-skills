@@ -27,7 +27,7 @@ Kafka 物理消息里 `occur_time` / `ingest_time` 是 **13 位 unix 毫秒正�
 
 `log_domain = infra` 时 `component_category`、`component_type` 必填；非 `infra` 时这两列不写（Kafka 可 `null`，OML 则省略键）。
 
-`extra` 约束：必须是纯嵌套 JSON 对象；禁止顶层点号字面量键；禁止重复已有标量列；禁止再存一份 `body`；禁止空串与空对象 `{}`。
+`extra` 约束：必须是纯嵌套 JSON 对象；禁止顶层点号字面量键；禁止重复已有标量列；禁止再存一份 `body`。槽位按条件输出：`extra.k8s` 只在 `deploy_mode = k8s` 时写，`extra.docker` 只在 `docker` 时写，`extra.http` 只在 `component_category = gateway` 时写；不适用的槽位省略该键。槽位内成员缺失时直接省略该成员，空对象 `{}` 允许保留。
 
 ---
 
@@ -41,7 +41,7 @@ Kafka 物理消息里 `occur_time` / `ingest_time` 是 **13 位 unix 毫秒正�
 | 2 | `occur_time` | DATETIME(3) | 是 | Key | 发生时间 UTC，分区键；Kafka 传 unix 毫秒 |
 | 3 | `raw_id` | VARCHAR(128) | 是 | Key | 追踪 ID，非去重键，非 SDM `event_id` |
 | 4 | `seq` | BIGINT | 否 | — | 同毫秒保序键（Agent 单调序号或文件偏移） |
-| 5 | `ingest_time` | DATETIME(3) | 否 | — | 进入平台时间 UTC；Kafka 缺省时 RL 以 `NOW(3)` 补齐 |
+| 5 | `ingest_time` | DATETIME(3) | 否 | — | 采集端进入平台时间 UTC，OML 写 `read(now)`（A 侧 `Now::time()` 输出）；Kafka 缺省时 RL 以 `NOW(3)` 补齐。不要用本端 `Now::time()`，那是 `parse_time` |
 | 6 | `schema_version` | VARCHAR(32) | 是 | — | 现行唯一值 `2.0` |
 | 7 | `log_domain` | VARCHAR(32) | 是 | 倒排 | `business` / `platform` / `infra` / `generic` |
 | 8 | `component_category` | VARCHAR(32) | 仅 infra | 倒排 | `database` / `cache` / `mq` / `gateway` / `search` / `storage` / `registry` / `other` |
@@ -105,6 +105,7 @@ Kafka 物理消息里 `occur_time` / `ingest_time` 是 **13 位 unix 毫秒正�
 | `extra.k8s` | `deploy_mode = k8s` | `pod_name`、`pod_uid`、`container_name`、`container_id`、`container_image`、`pod_ip` |
 | `extra.docker` | `deploy_mode = docker` | `container_name`、`container_id`、`container_image` |
 | `extra.log` | 通用 | `iostream`（stdout/stderr，不用于猜 severity）、`file.name`、`logger`、`thread`、`truncated` |
+| `extra.source` | 采集端来源元数据（全 domain 通用） | `family`、`log_type`、`source_time` |
 | `extra.process` | `deploy_mode = host` | `pid`、`executable`、`systemd_unit` |
 | `extra.trace` | 微服务/Web | `span_id`、`request_id` |
 | `extra.business` | `log_domain = business` | `entity_id`、`entity_type`、`stage`、`status`、`error_code` |
@@ -114,3 +115,5 @@ Kafka 物理消息里 `occur_time` / `ingest_time` 是 **13 位 unix 毫秒正�
 | `extra.cache` | `component_category = cache` | `db_index`、`key_prefix`、`command`、`duration_ms` |
 
 网关 HTTP 细节留在 `extra.http.*`，不要再升成独立标量列。数据库慢查询/报错性质写在 `extra.db.log_kind`，不要另造顶层 `log_kind`。
+
+`extra.source` 只放标量列装不下的采集端来源信息：采集族 `family`（如 `ApplicationLog`）、A 侧路由类型 `log_type`、应用自写的 `source_time`（与信封 `ts` 可能不同）。`unit` 已进 `log_source`、`agent` 已进 `instance_id`，不在此重复。

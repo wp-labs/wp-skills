@@ -202,7 +202,7 @@ description: 用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 �
 
 ## 新 OML 口径
 
-- 先定义唯一 `__` 临时归一化值，再让 `meta`、对象和 observation 复用；同一来源字段不得反复推导。不要写 `__a = read(__b)` 这种只转手一次的临时变量，消费处直接 `read(__b)`。
+- 先定义唯一 `__` 临时归一化值，再让 `meta`、对象和 observation 复用；同一来源字段不得反复推导。纯转手不建变量：`__x = read(x)`（变量名与字段名相同）必须删掉定义行，消费处直接 `read(x)`；`__a = read(__b)` 这种只转手一次的也必须内联为 `read(__b)`。`__` 只留给真实变换——`pipe` 转换、`fmt` 拼接、`match` 枚举归一、`select` 查询结果、类型标注（如 `__host_ip: ip`）和需复用的同一次取时。
 - `__` 不是隐藏旧字段的手段：每个临时值必须至少被一个后续标准对象、富化查询、方向计算或辅助投影真实消费；重复定义应删除，只有读取但没有消费者必须 `FAIL`。
 - `meta.mapping_id` 直接写 `chars(<package>.<log_type>.behavior.v2)`，版本固定 `v2`。禁止 `__mapping_id`。`meta.data_source.product` 与 `vendor` 一样直接 `chars(...)`，禁止 `__product = chars(...); product = read(__product);`。
 - `meta.source_record.log_type` 固定 `log_type = read(log_type);`，值是 WPL rule tag 注入的 `log_type`。源日志自己的类型键保持原名，不要捕获成 `log_type`。
@@ -210,7 +210,7 @@ description: 用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 �
 - 业务 JSON 规则必须逐字段平铺，禁止 `json()` 空参数整包接收。`ignore` 规则允许 `json()`。
 - 顶层保留五个兼容投影字段 `attacker_entity`、`victim_entity`、`attacker_ip`、`victim_ip`、`occur_time`；顶层 `event_id` 禁止输出。事件标识仍写入 `meta.event_id`，业务时间同时写入 `meta.occur_time` 和兼容字段 `occur_time`；攻击者和受害者实体写入标准对象及 `observation.assertion.attacker[]`、`observation.assertion.victim[]`。
 - 上述四个顶层兼容字段必须逐条输出，缺值时为 `chars("")`。对每个 WPL rule 先核对实际捕获字段，再追溯 OML 中 `__sip`、`__dip`、`__attacker_ip`、`__victim_ip` 等标准投影变量读取的**原始字段**；不能假定所有日志都叫 `src_ip`、`dest_ip`，也不能用这些带 `ip` 类型的临时变量给顶层兼容字段赋值。按本条日志实际存在的来源字段依次取值：`attacker_entity` 为攻击者 IP → 攻击者 host → 源 IP → 源 host → 空字符串；`victim_entity` 为受害者 IP → 受害者 host → 目的 IP → 目的 host → 空字符串；`attacker_ip` 为攻击者 IP → 源 IP → 空字符串；`victim_ip` 为受害者 IP → 目的 IP → 空字符串。每级用 `match read(原始字段) { is_empty() => 下一级或 chars(""); _ => read(原始字段); }` 处理空值，不依赖 `read(option:[...])` 判断空字符串。该兼容赋值与下文四类 IP 到标准对象、断言和富化的投影相互独立。
-- 业务 `occur_time` 必须来自原始时间并转为 Unix 毫秒；`ingest_time/parse_time` 才能使用 `Now::time()`。
+- 三个时间字段分工固定，不得混用：`occur_time` 取日志自身发生时间（`log_time`、`observed_at`、`create_time` 等）并转为 Unix 毫秒；`ingest_time` 取采集端入库时间，写 `read(now)`（A 侧 `Now::time()` 的输出）；`parse_time` 才是本端处理时间，写 `pipe Now::time() | Time::to_ts_ms`。`occur_time` 与 `ingest_time` 不得同读一个字段。
 - `behavior.outcome` 由样本或文档里的结果/动作证据推导（如拒绝、阻断、拦截 → `denied`，放行、成功 → `allowed`）。来源 action 保留原值，不能直接复制成外层 outcome；样本和文档都看不出结果时用 `unknown`，不要为此询问用户。
 - `event_kind` 当前唯一值为 `behavior`；`observation` 是行为事件的附属判断，不独立成事件，`state` 暂不启用。`behavior.layer` 按实际观测层次取 `network/system/application`，`behavior.type` 按官网五类闭集取 `appear/read/change/disappear/flow`，`behavior.operation` 是归属该五类的具体开放动作，`behavior.message` 只描述事实。`read` 表示原地访问，`flow` 表示跨边界或改变位置；结果按处置段 `allowed/denied`、执行段 `success/failed`、记录段 `observed/unknown` 三段语义选择，不能混用。
 - `category_code`、`category`、`confidence`、`default_alert_name` 是旧 `source_finding` 分类映射字段，不是 SDM2 行为或实体字段，因此新规范未明确要求时不查询或输出它们。但不能因此丢弃建模证据：先读厂商 `org-desc.md` 的字段枚举；若没有枚举，再按精确 `log_type` 查询 `models/knowledge/alert_cat_level/data.csv`，核对 `origin_alert_cat_*`、一/二级分类名称/编码和 `category_code/category`，并结合样本值参与计算 `behavior.layer/type/operation` 及有明确依据的 `outcome`。分类值只能约束候选行为语义，不能在缺少具体动作/结果证据时单独决定五类行为或 outcome。`entity_type` 可由日志类型标题、业务说明或明确枚举直接固定；具体 IP/host/process/file 字段用于补充实体详情和富化，不是确定类型的唯一前提。源 `virus_type/attack_type/rule_category` 等字段只有在与日志业务说明/枚举联合后明确指向实体种类时才可采用，否则再按文件路径/哈希、终端地址、进程名称/路径等实体证据确定 `file/endpoint/process`。`default_alert_name` 只能作为内部标题回退，不输出为断言字段。
@@ -240,7 +240,7 @@ description: 用户贴一条或多条原始日志，直接写出 WPL 和 SDM2 �
 | `meta.mapping_id` | `<vendor>.<log_type>.behavior.v<N>` 或 `v<N>.<M>`（如 `v2`、`v2.01`），直接写常量；首段沿用同包已有 OML 的前缀，新 package 用 package 名；语义变化必须递增版本，已发布的值不得改 | 格式 `FAIL` |
 | OML 头 | `name : <rule 名>`（rule 头 `/` 之后的部分），`rule : <package>/<rule>` 单行写在 `name` 之后；禁止通配符和逗号同行 | `name` 不符 `FAIL` |
 | `meta.source_record.record_kind` | 官方五值闭集：`activity`（行为/流量/审计/认证记录）、`finding`（来源检测/安全发现）、`inventory`（清单）、`state`（时点状态）、`remediation`（隔离/阻断/删除等处置记录） | 闭集 `FAIL` |
-| 业务时间 `occur_time` | 来源本地时间一律是北京时间：无时区文本用 `Time::to_ts_zone(8, ms)`；Unix 秒/毫秒时间戳用 `Time::to_ts_zone(0, ms)`（不偏移）；`ingest_time/parse_time` 用 `Now::time()` 经 `Time::to_ts_ms` | zone 只能是 0 或 8 |
+| 三个时间字段 | `occur_time` 取日志自身发生时间：无时区文本用 `Time::to_ts_zone(8, ms)`，Unix 秒/毫秒用 `Time::from_ts(0) \| Time::to_ts_ms(0)` 或 `Time::to_ts_zone(0, ms)`；`ingest_time` 固定 `read(now)`（采集端入库时间）；`parse_time` 固定 `pipe Now::time() \| Time::to_ts_ms`（本端处理时间） | zone 只能是 0 或 8；三者不得同源 |
 | 认证类结果 | 认证/登录是控制点判定，走处置段：成功 `allowed`、被拒/失败 `denied`，并按下条携带 `assertion.conclusion`；不写 `failed`。端口不通等无守门人的失败才是 `failed` | 需结论 |
 | 非检测类放行/阻断 | 防火墙放行/丢包、访问控制等没有检测判断的处置：`observation.action=record`，断言里**只放** `conclusion`；检测类才用 `detect/assess` 并带完整断言 | 多余字段 `FAIL` |
 | 四类 IP 与官方主客体 | 官方“主客体不等于攻击者/受害者”与本 skill 的四类 IP 固定投影不冲突：只有 sip/dip 时按发起/承受方写 subject/object；有 attacker/victim 时按上文“四类 IP 固定投影”分别写入 assertion，不反写事实层 | — |
